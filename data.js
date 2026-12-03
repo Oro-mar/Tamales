@@ -1,0 +1,165 @@
+/* Catálogo, mini-pantallas y textos (ES / EN) */
+
+/* Mini pantallas de teléfono para cada creación */
+window.CO_SCREENS = {
+  amor:{bg:"linear-gradient(180deg,#7A0F2E,#22040E)",c:"#FFEFF3",s:{es:"Para",en:"For"},t:{es:"Mi amor",en:"My love"},emo:"💝",pill:{es:"Girar la ruleta",en:"Spin the wheel"}},
+  mama:{bg:"linear-gradient(180deg,#5A1838,#3F0F27)",c:"#FFF4F7",s:{es:"Para ti",en:"For you"},t:{es:"Mamá",en:"Mom"},emo:"💐",pill:{es:"3 giros de regalo",en:"3 gift spins"}},
+  cumple:{bg:"linear-gradient(180deg,#3A1A5E,#0E0A18)",c:"#FFF7E6",s:{es:"Feliz cumple",en:"Happy birthday"},t:{es:"Karla",en:"Karla"},emo:"🥂",pill:{es:"Gira tu regalo",en:"Spin your gift"}},
+  papa:{bg:"linear-gradient(180deg,#1F3A5C,#0A1422)",c:"#FFF6E6",s:{es:"Para el mejor",en:"For the best"},t:{es:"Papá",en:"Dad"},emo:"🏆",pill:{es:"Gira y gana",en:"Spin & win"}},
+  cal:{bg:"linear-gradient(180deg,#0F1630,#1A2347)",c:"#F2F5FF",s:{es:"Para Mariana",en:"For Mariana"},t:{es:"24 días",en:"24 days"},doors:["#D7263D","#1B7A5A","#E9A93A","#3C5AA6"]},
+  ruleta:{bg:"linear-gradient(180deg,#7A0F2E,#22040E)",c:"#FFF4F7",s:{es:"Hazla tú",en:"DIY"},t:{es:"Tu ruleta",en:"Your wheel"},emo:"🎡",pill:{es:"Escribe tus premios",en:"Write your prizes"}},
+  yo:{bg:"linear-gradient(180deg,#FFF4F7,#F6D6DF)",c:"#5A1838",s:{es:"Hazlo tú",en:"DIY"},t:{es:"Tu calendario",en:"Your calendar"},emo:"✍️",pill:{es:"Llenar con ideas ✨",en:"Fill with ideas ✨"}},
+  taco:{bg:"linear-gradient(180deg,#0F4A44,#06201E)",c:"#F2FFFB",s:{es:"Los Primos",en:"Los Primos"},t:{es:"Gira y gana",en:"Spin & win"},emo:"🌮",pill:{es:"¡Girar ahora!",en:"Spin now!"}},
+  flor:{bg:"linear-gradient(180deg,#FFE3EC,#FFF6F8)",c:"#5A1530",s:{es:"Florería Pétalos",en:"Pétalos Florist"},t:{es:"San Valentín",en:"Valentine’s"},emo:"💐",pill:{es:"Girar la ruleta",en:"Spin the wheel"}},
+  salon:{bg:"linear-gradient(180deg,#5B1F3C,#8A4B68)",c:"#FFF7EE",s:{es:"Bella Rosa",en:"Bella Rosa"},t:{es:"Promos",en:"Deals"},doors:["#E58BA5","#C69A5A","#B33A62","#FFF7EE"]},
+  pan:{bg:"linear-gradient(180deg,#F4A6B8,#FFD66B)",c:"#4A2C21",s:{es:"Dulce Hogar",en:"Dulce Hogar"},t:{es:"Gira y gana",en:"Spin & win"},emo:"🥐",pill:{es:"⭐ 3/8 sellos",en:"⭐ 3/8 stamps"}}
+};
+
+/* Catálogo. price = número para ordenar; desde = true si es "Desde $X" */
+window.CO_ITEMS = [
+  {id:"ruleta",k:"ruleta",cat:"tarjetas",url:"https://claude.ai/artifact/EDLQ9a9CdjbAuKnndUy6ca",nuevo:true,price:9.99,desde:false,diy:true,
+   es:["Crea tu propia ruleta","Elige la ocasión y los colores, escribe tus premios, pruébala y recíbela al instante."],
+   en:["Create your own wheel","Pick the occasion and colors, write your prizes, try it and get it instantly."]},
+  {id:"amor",k:"amor",cat:"tarjetas",url:"https://claude.ai/artifact/J13N455iYM2Jx2dw7Xn6UU",nuevo:true,price:15,desde:true,
+   es:["San Valentín","Tarjeta que se abre con un mensaje de amor y una ruleta de vales románticos."],
+   en:["Valentine’s Day","A card that opens with a love note and a wheel of romantic coupons."]},
+  {id:"mama",k:"mama",cat:"tarjetas",url:"https://claude.ai/artifact/GNNitP11s2NivJLcaGqS6x",nuevo:true,price:15,desde:true,
+   es:["Para mamá","Un detalle elegante para el 10 de mayo o su cumpleaños, con 3 giros de regalos."],
+   en:["For Mom","An elegant gift for Mother’s Day or her birthday, with 3 gift spins."]},
+  {id:"cumple",k:"cumple",cat:"tarjetas",url:"https://claude.ai/artifact/Xyu7tqjADK6o76tbKY9JEU",price:15,desde:true,
+   es:["Cumpleaños","Glamour, confeti y una ruleta de regalos que cumplen sus amigas o su familia."],
+   en:["Birthday","Glamour, confetti and a gift wheel her friends or family make come true."]},
+  {id:"papa",k:"papa",cat:"tarjetas",url:"https://claude.ai/artifact/CLzNw3Q6zSRPZwpetgVNSu",price:15,desde:true,
+   es:["Día del Padre","Para el mejor papá: carne asada, partido, siesta… ¡lo que le toque en la ruleta!"],
+   en:["Father’s Day","For the best dad: cookout, the game, a nap… whatever the wheel picks!"]},
+  {id:"cal",k:"cal",cat:"calendarios",url:"https://claude.ai/artifact/9oT6Lcm17VkipFFYFewQ8U",price:25,desde:true,
+   es:["Calendario de sorpresas","24 puertitas con mensajes, recuerdos y vales. Cada una se abre solo en su día."],
+   en:["Surprise calendar","24 little doors with messages, memories and coupons. Each one opens only on its day."]},
+  {id:"yo",k:"yo",cat:"calendarios",url:"https://claude.ai/artifact/YMBtxzsXBRg3Gp8MiUmgao",price:12.99,desde:false,diy:true,
+   es:["Créalo tú mismo","Arma tu calendario en 5 minutos con nuestras ideas y recíbelo al instante."],
+   en:["Make it yourself","Build your calendar in 5 minutes with our ideas and get it instantly."]},
+  {id:"taco",k:"taco",cat:"negocios",url:"https://claude.ai/artifact/W4vBWz8Mv3ymsgBxfyXoY7",nuevo:true,price:100,desde:true,
+   es:["Ruleta para restaurante","Los clientes giran, ganan un taco o un descuento y regresan a cobrarlo."],
+   en:["Restaurant prize wheel","Customers spin, win a taco or a discount and come back to claim it."]},
+  {id:"flor",k:"flor",cat:"negocios",url:"https://claude.ai/artifact/DfAoJXhyn8pYM7ZMn7H9u2",nuevo:true,price:100,desde:true,
+   es:["Promoción de temporada","Ruleta de San Valentín para una florería: más pedidos en su semana más fuerte."],
+   en:["Seasonal promotion","A Valentine’s wheel for a florist: more orders in their busiest week."]},
+  {id:"salon",k:"salon",cat:"negocios",url:"https://claude.ai/artifact/5k37nUMwUtT6m6kFCbdeuC",price:150,desde:true,
+   es:["Calendario de promociones","Una oferta nueva cada día con código y cita por WhatsApp. Para cualquier temporada."],
+   en:["Promo calendar","A new deal every day with a code and WhatsApp booking. For any season."]},
+  {id:"pan",k:"pan",cat:"negocios",url:"https://claude.ai/artifact/7id8nJYxD1dGWqGHMQvRTn",price:100,desde:true,
+   es:["Ruleta y tarjeta de lealtad","Gira y gana, más tarjeta de sellos digital. En español e inglés."],
+   en:["Prize wheel & loyalty","Spin to win, plus a digital stamp card. In Spanish and English."]}
+];
+
+/* Lo que incluye cada tipo de creación (se muestra en la vista rápida) */
+window.CO_INCLUDES = {
+  tarjetas:{
+    es:["Mensaje personalizado con sus nombres","Ruleta con los premios o vales que tú elijas","Tus colores y fotos","Enlace para compartir por WhatsApp, mensaje o redes","Funciona en cualquier celular, sin descargar nada"],
+    en:["Personalized message with your names","A wheel with the prizes or coupons you choose","Your colors and photos","A link to share by WhatsApp, text or social media","Works on any phone, nothing to download"]},
+  calendarios:{
+    es:["Puertitas que se abren una por día","Mensajes, recuerdos, fotos y vales","Tus colores y nombres","Enlace para compartir","Funciona en cualquier celular, sin descargar nada"],
+    en:["Little doors that open one per day","Messages, memories, photos and coupons","Your colors and names","A shareable link","Works on any phone, nothing to download"]},
+  negocios:{
+    es:["Diseño con el nombre, logo y colores de tu negocio","Premios, descuentos o promociones que tú defines","Botón para que el cliente te escriba por WhatsApp","Español, inglés o los dos","Enlace y código QR para tu local o redes"],
+    en:["Design with your business name, logo and colors","Prizes, discounts or deals you define","A button so customers can message you on WhatsApp","Spanish, English or both","A link and QR code for your shop or social media"]}
+};
+
+/* Premios de ejemplo para la ruleta de prueba */
+window.CO_WHEEL = {
+  es:["Una cena","Masaje 💆","Película 🎬","Desayuno en la cama","Un abrazo largo","Salida sorpresa"],
+  en:["A dinner","Massage 💆","Movie night 🎬","Breakfast in bed","A long hug","Surprise outing"]
+};
+
+window.CO_T = {
+  es:{
+    nav_crea:"Creaciones",nav_prueba:"Pruébala",nav_como:"Cómo funciona",nav_faq:"Preguntas",nav_pedido:"Pedir",
+    menu:"Menú",tema:"Cambiar tema",
+    lema:"Crea tu propio calendario o ruleta de sorpresas, descuentos, cupones y artículos gratis.",
+    hp:"Tarjetas, calendarios y ruletas digitales elegantes, llamativas y hechas para sorprender. La gente las abre, las juega y las comparte.",
+    cta1:"Ver creaciones",cta2:"Pedir la mía por WhatsApp",
+    t1:"Lista en 24–48 h",t2:"Español e inglés",t3:"Se comparte con un enlace",
+    m_s:"nuestras",m_t:"Creaciones",m_p:"Toca cualquiera para ver los detalles y probarla. Todo se personaliza con tus nombres, fotos y colores.",
+    f_todo:"Todo",f_tarjetas:"💝 Tarjetas con ruleta",f_calendarios:"🎄 Calendarios",f_negocios:"🏪 Negocios",
+    buscar:"Buscar: mamá, cumpleaños, restaurante…",orden:"Ordenar",o_dest:"Destacados",o_bajo:"Precio: menor a mayor",o_alto:"Precio: mayor a menor",
+    vacio:"No encontramos creaciones con esa búsqueda.",limpiar:"Ver todo",
+    ver:"Ver detalles",muestra:"Probar muestra en vivo",pedir_esta:"Quiero esta",nuevo:"Nuevo",desde:"Desde",instante:"Al instante",
+    incluye:"Qué incluye",cerrar:"Cerrar",
+    cat_tarjetas:"Tarjeta con ruleta",cat_calendarios:"Calendario",cat_negocios:"Para negocios",
+    w_s:"pruébala",w_t:"Gira la ruleta",w_p:"Así se siente recibir una de nuestras tarjetas. Escribe tus propios premios y gira.",
+    w_girar:"¡Girar!",w_editar:"Escribe tus premios (uno por línea, de 2 a 10)",w_aplicar:"Actualizar ruleta",w_reset:"Restablecer",
+    w_gana:"¡Te tocó!",w_quiero:"Quiero una así",w_otra:"Girar otra vez",w_min:"Escribe al menos 2 premios.",
+    c_s:"así de fácil",c_t:"Cómo funciona",
+    p1t:"Elige tu diseño",p1:"Mira las creaciones y escríbeme cuál te gusta.",
+    p2t:"Cuéntame tu historia",p2:"Respondes unas preguntas sencillas por WhatsApp y apartas con el {a} %.",
+    p3t:"Recibe tu enlace",p3:"En 24 a 48 horas te mando el borrador, lo revisas y listo para compartir.",
+    b_s:"bilingüe",b_t:"En español, en inglés o en los dos",b_p:"Para familias donde los abuelos hablan español y los nietos inglés, y para negocios que quieren llegar a toda su comunidad.",
+    o_s:"tu pedido",o_t:"Arma tu pedido",o_p:"Llena lo que sepas y te llega todo listo por WhatsApp. Nada se cobra hasta que confirmemos los detalles.",
+    o_prod:"¿Qué te gustaría?",o_elige:"Elige una creación…",o_otro:"Otra idea / no estoy segura",
+    o_nombre:"Tu nombre",o_para:"¿Para quién es? (nombre)",o_ocasion:"Ocasión o negocio",o_ocasion_ph:"Ej.: aniversario, cumpleaños de mi mamá, mi taquería…",
+    o_idioma:"Idioma",o_es:"Español",o_en:"Inglés",o_ambos:"Los dos",
+    o_fecha:"¿Para cuándo la necesitas?",o_notas:"Ideas, premios o detalles",o_notas_ph:"Colores, frases, premios, fotos que quieres incluir…",
+    o_enviar:"Enviar pedido por WhatsApp",o_guardado:"Tu borrador se guarda en este dispositivo.",o_borrar:"Borrar formulario",
+    o_req:"Elige una creación y escribe tu nombre.",o_fecha_err:"La fecha ya pasó.",o_rapido:"Para menos de 2 días pregúntame primero si hay espacio.",
+    o_resumen:"Resumen",o_precio:"Precio de referencia",o_anticipo:"Anticipo para apartar",
+    q_s:"dudas",q_t:"Preguntas frecuentes",
+    q1:"¿Cómo la recibo y cómo la comparto?",a1:"Te mando un enlace. Lo puedes enviar por WhatsApp, mensaje, correo o redes. Quien lo recibe lo abre en su celular o computadora, sin descargar nada.",
+    q2:"¿Cuánto tarda?",a2:"Las creaciones personalizadas tardan de 24 a 48 horas desde que me das los detalles. Las de “Hazlo tú” las recibes al instante.",
+    q3:"¿Cómo se paga?",a3:"Apartas con el {a} % de anticipo y pagas el resto cuando apruebas el diseño final. Te paso las formas de pago por WhatsApp.",
+    q4:"¿Puedo pedir cambios?",a4:"Sí. Te mando un borrador para que lo revises y ajustamos textos, colores o premios antes de entregarlo.",
+    q5:"¿Sirve para mi negocio?",a5:"Sí. Las ruletas y calendarios de promociones atraen clientes, les dan un motivo para volver y se comparten solas. Incluyen tu logo, colores y un botón de WhatsApp.",
+    q6:"¿Puede ser en inglés o en los dos idiomas?",a6:"Claro. Puede ser en español, en inglés o bilingüe, para que toda la familia o toda tu clientela la disfrute.",
+    f_t:"¿Lista para sorprender?",f_p:"Escríbeme y te ayudo a elegir la mejor opción para tu regalo o tu negocio.",
+    foot:"Tarjetas y calendarios personalizados",derechos:"Todos los derechos reservados.",
+    hablemos:"Hablemos",arriba:"Volver arriba",copiado:"¡Enlace copiado!",compartir:"Compartir",
+    wa:"¡Hola! Vi las creaciones de Creaciones Orozco y me interesa una 😊",
+    wa_item:"¡Hola! Me interesa la creación “{n}” de Creaciones Orozco 😊",
+    wa_wheel:"¡Hola! Probé la ruleta en su página y quiero una así 🎡",
+    title:"Creaciones Orozco · Calendarios y ruletas de sorpresas"
+  },
+  en:{
+    nav_crea:"Creations",nav_prueba:"Try it",nav_como:"How it works",nav_faq:"FAQ",nav_pedido:"Order",
+    menu:"Menu",tema:"Toggle theme",
+    lema:"Create your own calendar or wheel of surprises, discounts, coupons and free gifts.",
+    hp:"Elegant, eye-catching digital cards, calendars and prize wheels made to surprise. People open them, play with them and share them.",
+    cta1:"See our work",cta2:"Order mine on WhatsApp",
+    t1:"Ready in 24–48 h",t2:"Spanish & English",t3:"Shared with a link",
+    m_s:"our",m_t:"Creations",m_p:"Tap any of them to see the details and try it. Everything is customized with your names, photos and colors.",
+    f_todo:"All",f_tarjetas:"💝 Wheel cards",f_calendarios:"🎄 Calendars",f_negocios:"🏪 Business",
+    buscar:"Search: mom, birthday, restaurant…",orden:"Sort",o_dest:"Featured",o_bajo:"Price: low to high",o_alto:"Price: high to low",
+    vacio:"We couldn’t find creations matching that search.",limpiar:"Show all",
+    ver:"See details",muestra:"Try the live sample",pedir_esta:"I want this one",nuevo:"New",desde:"From",instante:"Instant",
+    incluye:"What’s included",cerrar:"Close",
+    cat_tarjetas:"Wheel card",cat_calendarios:"Calendar",cat_negocios:"For business",
+    w_s:"try it",w_t:"Spin the wheel",w_p:"This is what receiving one of our cards feels like. Write your own prizes and spin.",
+    w_girar:"Spin!",w_editar:"Write your prizes (one per line, 2 to 10)",w_aplicar:"Update wheel",w_reset:"Reset",
+    w_gana:"You got:",w_quiero:"I want one like this",w_otra:"Spin again",w_min:"Write at least 2 prizes.",
+    c_s:"that easy",c_t:"How it works",
+    p1t:"Pick your design",p1:"Browse the creations and tell me which one you like.",
+    p2t:"Tell me your story",p2:"Answer a few simple questions on WhatsApp and book with a {a}% deposit.",
+    p3t:"Get your link",p3:"In 24 to 48 hours I send you a draft, you review it and it’s ready to share.",
+    b_s:"bilingual",b_t:"In Spanish, in English, or both",b_p:"For families where grandparents speak Spanish and grandkids speak English, and for businesses that want to reach their whole community.",
+    o_s:"your order",o_t:"Build your order",o_p:"Fill in what you know and it arrives ready on WhatsApp. Nothing is charged until we confirm the details.",
+    o_prod:"What would you like?",o_elige:"Choose a creation…",o_otro:"Another idea / not sure",
+    o_nombre:"Your name",o_para:"Who is it for? (name)",o_ocasion:"Occasion or business",o_ocasion_ph:"E.g. anniversary, my mom’s birthday, my taco shop…",
+    o_idioma:"Language",o_es:"Spanish",o_en:"English",o_ambos:"Both",
+    o_fecha:"When do you need it?",o_notas:"Ideas, prizes or details",o_notas_ph:"Colors, phrases, prizes, photos you want to include…",
+    o_enviar:"Send order on WhatsApp",o_guardado:"Your draft is saved on this device.",o_borrar:"Clear form",
+    o_req:"Choose a creation and write your name.",o_fecha_err:"That date has already passed.",o_rapido:"For less than 2 days, ask me first if there’s room.",
+    o_resumen:"Summary",o_precio:"Reference price",o_anticipo:"Deposit to book",
+    q_s:"questions",q_t:"Frequently asked questions",
+    q1:"How do I get it and share it?",a1:"I send you a link. You can share it by WhatsApp, text, email or social media. Whoever receives it opens it on their phone or computer, with nothing to download.",
+    q2:"How long does it take?",a2:"Custom creations take 24 to 48 hours after you send the details. “Make it yourself” ones arrive instantly.",
+    q3:"How do I pay?",a3:"You book with a {a}% deposit and pay the rest when you approve the final design. I’ll send you the payment options on WhatsApp.",
+    q4:"Can I ask for changes?",a4:"Yes. I send you a draft to review and we adjust texts, colors or prizes before delivery.",
+    q5:"Does it work for my business?",a5:"Yes. Prize wheels and promo calendars attract customers, give them a reason to come back and get shared on their own. They include your logo, colors and a WhatsApp button.",
+    q6:"Can it be in English or in both languages?",a6:"Of course. It can be in Spanish, English or bilingual, so the whole family or all your customers can enjoy it.",
+    f_t:"Ready to surprise someone?",f_p:"Message me and I’ll help you choose the best option for your gift or your business.",
+    foot:"Custom cards & calendars",derechos:"All rights reserved.",
+    hablemos:"Let’s talk",arriba:"Back to top",copiado:"Link copied!",compartir:"Share",
+    wa:"Hi! I saw the Creaciones Orozco designs and I’m interested 😊",
+    wa_item:"Hi! I’m interested in the “{n}” design from Creaciones Orozco 😊",
+    wa_wheel:"Hi! I tried the wheel on your website and I want one like it 🎡",
+    title:"Creaciones Orozco · Surprise calendars & prize wheels"
+  }
+};

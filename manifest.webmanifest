@@ -1,0 +1,12 @@
+{
+  "name": "Creaciones Orozco",
+  "short_name": "Creaciones",
+  "description": "Tarjetas, calendarios y ruletas digitales personalizadas.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF7F8",
+  "theme_color": "#5A1838",
+  "lang": "es",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
