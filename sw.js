@@ -1,5 +1,5 @@
 /* Service worker: red primero, caché como respaldo (funciona sin conexión) */
-const CACHE = "co-v2";
+const CACHE = "co-v3";
 const ASSETS = ["./", "index.html", "styles.css", "app.js", "data.js", "config.js", "favicon.svg", "manifest.webmanifest"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
