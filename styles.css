@@ -278,6 +278,7 @@ footer .script{font-size:1.8rem;color:var(--ink)}
 .checks li{padding-left:28px;position:relative}
 .checks li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--rubor);color:var(--vino);display:grid;place-items:center;font-size:.75rem;font-weight:700;margin-top:3px}
 :root[data-theme="dark"] .checks li::before{color:var(--oro-l)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .checks li::before{color:var(--oro-l)}}
 .m-ctas{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 
 /* ---------- Toast & confetti ---------- */
