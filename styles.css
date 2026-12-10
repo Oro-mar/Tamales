@@ -1,3 +1,12 @@
+/* ---------- Tipografías locales (OFL, ver fonts/LICENSE.txt) ---------- */
+@font-face{font-family:"Great Vibes";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/great-vibes-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Outfit";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/outfit-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Outfit";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/outfit-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Outfit";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/outfit-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/playfair-display-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:600;font-display:swap;src:url(fonts/playfair-display-latin-600-italic.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
+
 :root{
   --bg:#FFF7F8; --card:#FFFFFF; --ink:#2E0F20; --soft:#7A5566; --line:#F0DCE3; --field:#FCEFF3;
   --vino:#5A1838; --vino-d:#3F0F27; --rubor:#F6D6DF; --oro:#B8893A; --oro-l:#E4C47E;
@@ -68,7 +77,7 @@ svg{flex:0 0 auto}
 .hero .nombre span{display:block;color:var(--oro-l)}
 .adorno{width:180px;height:24px;margin:12px auto 0;display:block}
 @media (min-width:900px){.adorno{margin-left:0}}
-.hero .lema{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(1.25rem,5vw,1.6rem);margin-top:10px;color:#FBE3EA}
+.hero .lema{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;font-size:clamp(1.25rem,5vw,1.6rem);margin-top:10px;color:#FBE3EA}
 .hero p{max-width:40ch;margin:12px auto 0;color:#F3CFDA}
 @media (min-width:900px){.hero p{margin-left:0}}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;justify-content:center}
@@ -168,7 +177,7 @@ section{scroll-margin-top:76px}
 @media (min-width:860px){.wheel-box{grid-template-columns:1fr 1fr;padding:36px}}
 .wheel-stage{position:relative;width:min(100%,360px);aspect-ratio:1;margin:0 auto}
 #wheel{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 26px rgba(90,24,56,.25))}
-#wheel .rot{transform-origin:150px 150px;transition:transform 5s cubic-bezier(.12,.67,.12,1)}
+#wheel .rot{transform-origin:150px 150px;will-change:transform}
 #wheel text{font-family:"Outfit",sans-serif;font-weight:700;font-size:12px;pointer-events:none}
 .pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid var(--oro);z-index:2;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
 .spin{position:absolute;inset:0;margin:auto;width:27%;height:27%;border-radius:50%;border:4px solid #FFF4F7;background:var(--vino);color:#FFF4F7;font-weight:700;font-size:clamp(.85rem,3.4vw,1.05rem);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .15s}
@@ -291,4 +300,147 @@ footer .script{font-size:1.8rem;color:var(--ink)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
-@media print{.nav,.flota,.top,.confetti,#prueba,#pedido{display:none!important}}
+
+
+/* =====================================================
+   MEJORAS v2
+   ===================================================== */
+
+/* ---------- Aviso de temporada ---------- */
+.season{position:relative;z-index:31;background:linear-gradient(90deg,#3F0F27,#7A2048 50%,#3F0F27);color:#FFF4F7;font-size:.92rem;display:flex;align-items:center;justify-content:center;padding:0 44px}
+.season[hidden]{display:none}
+.season-link{display:block;text-decoration:none;text-align:center;padding:9px 0;font-weight:500;line-height:1.35}
+.season-link b{color:var(--oro-l);display:inline-block;transition:transform .2s}
+.season-link:hover b{transform:translateX(4px)}
+.season-sub{color:#F3CFDA;font-weight:400}
+.season-x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center}
+.season-x:hover{background:rgba(255,255,255,.12)}
+.season-x svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (max-width:560px){.season{font-size:.85rem}.season-sub{display:none}.season-link{padding:8px 0}}
+
+/* ---------- Hero: destellos ---------- */
+.sparkles{position:absolute;inset:0;pointer-events:none;z-index:0}
+.sparkles i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--oro-l);box-shadow:0 0 10px 2px rgba(228,196,126,.6);opacity:0;animation:twinkle 4.5s ease-in-out infinite}
+.sparkles i:nth-child(1){top:14%;left:8%}
+.sparkles i:nth-child(2){top:72%;left:14%;animation-delay:-1.2s}
+.sparkles i:nth-child(3){top:28%;left:46%;animation-delay:-2.4s;width:4px;height:4px}
+.sparkles i:nth-child(4){top:84%;left:52%;animation-delay:-.6s}
+.sparkles i:nth-child(5){top:12%;right:10%;animation-delay:-3s}
+.sparkles i:nth-child(6){top:58%;right:6%;animation-delay:-1.8s;width:4px;height:4px}
+.sparkles i:nth-child(7){top:40%;left:30%;animation-delay:-3.6s;width:3px;height:3px}
+.sparkles i:nth-child(8){top:90%;right:28%;animation-delay:-2.1s;width:4px;height:4px}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+.hero .phone .scr::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-120%);animation:shine 7s ease-in-out infinite}
+.hero .phone:nth-child(2) .scr::after{animation-delay:1.5s}
+.hero .phone:nth-child(3) .scr::after{animation-delay:3s}
+@keyframes shine{0%,70%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+
+/* ---------- Ocasiones ---------- */
+.ocasiones{margin:-34px auto 0;position:relative;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:18px 16px 16px;max-width:900px}
+.oc-t{font-size:1.15rem;text-align:center;margin-bottom:12px}
+.oc-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (min-width:700px){.oc-list{grid-template-columns:repeat(6,1fr)}}
+.oc{display:flex;flex-direction:column;align-items:center;gap:4px;border:1.5px solid var(--line);background:var(--field);border-radius:18px;padding:12px 6px;cursor:pointer;font-weight:700;font-size:.9rem;transition:transform .15s,border-color .15s,background .15s}
+.oc:hover{transform:translateY(-3px);border-color:var(--oro);background:var(--card)}
+.oc-e{font-size:1.7rem;line-height:1}
+
+/* ---------- Tarjetas ---------- */
+.cat-mini{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--oro)}
+.card:focus-within{box-shadow:0 0 0 3px var(--oro)}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;justify-content:center;gap:6px;margin:22px auto 0;background:var(--field);border:1px solid var(--line);border-radius:999px;padding:4px;width:max-content;max-width:100%}
+.tabs [role=tab]{border:0;background:none;border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer;color:var(--soft)}
+.tabs [role=tab][aria-selected=true]{background:var(--vino);color:#FFF4F7;box-shadow:0 4px 12px rgba(90,24,56,.25)}
+.wheel-box[hidden],.cal-box[hidden]{display:none}
+.tabs+.wheel-box,.tabs~.cal-box{margin-top:16px}
+
+/* ---------- Ruleta: extras ---------- */
+.wheel-box{position:relative}
+.gift{grid-column:1/-1;background:linear-gradient(90deg,var(--oro-l),#F6D6DF);color:#3F0F27;border-radius:16px;padding:12px 16px;text-align:center;font-weight:700;animation:pop .4s ease}
+.gift[hidden]{display:none}
+#wheel.spinning{filter:drop-shadow(0 14px 26px rgba(90,24,56,.25)) drop-shadow(0 0 18px rgba(228,196,126,.45))}
+#wheel .dot{animation:blink 1.2s steps(1) infinite}
+#wheel .dot:nth-of-type(odd){animation-delay:.6s}
+#wheel.spinning .dot{animation-duration:.25s}
+@keyframes blink{50%{opacity:.35}}
+.sound{position:absolute;right:0;bottom:0;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow)}
+.sound svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sound .spk{fill:currentColor}
+.sound[aria-pressed=true] .off,.sound[aria-pressed=false] .on{display:none}
+.result-ctas{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.result .btn.linea{color:#FFF4F7}
+.presets{display:flex;flex-direction:column;gap:8px}
+.presets .lbl{font-size:.92rem;color:var(--soft);font-weight:700}
+.preset-list{display:flex;flex-wrap:wrap;gap:6px}
+.preset{border:1.5px solid var(--line);background:var(--field);border-radius:999px;padding:7px 13px;font-weight:700;font-size:.9rem;cursor:pointer}
+.preset:hover{border-color:var(--oro)}
+.preset.on{background:var(--vino);color:#FFF4F7;border-color:var(--vino)}
+.share-box{border:1.5px dashed var(--line);border-radius:16px;padding:0 14px}
+.share-box summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 0;font-weight:700}
+.share-box summary::-webkit-details-marker{display:none}
+.share-box summary svg{width:18px;height:18px;fill:none;stroke:var(--oro);stroke-width:2}
+.share-box[open]{padding-bottom:14px}
+.share-box[open] .field{margin-bottom:10px}
+
+/* ---------- Calendario de muestra ---------- */
+.cal-box{background:linear-gradient(180deg,#0F1630,#1A2347);color:#F2F5FF;border-radius:28px;padding:24px 16px;display:flex;flex-direction:column;gap:16px}
+@media (min-width:700px){.cal-box{padding:34px}}
+.cal-head{text-align:center;max-width:56ch;margin:0 auto}
+.cal-head p{margin:0;color:#C9D2F2}
+.cal-head .tiny{color:#9FA9D4;margin-top:6px}
+.cal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:620px;width:100%;margin:0 auto}
+@media (min-width:560px){.cal-grid{grid-template-columns:repeat(6,1fr);gap:10px}}
+.door{position:relative;aspect-ratio:1/1.1;border:0;padding:0;border-radius:12px;cursor:pointer;background:#0A0F24;perspective:600px;color:inherit}
+.door-in{position:absolute;inset:0;display:grid;place-items:center;font-size:1.6rem;border-radius:12px;background:radial-gradient(circle,#FFF7E6,#F6D6DF)}
+.door-front{position:absolute;inset:0;display:grid;place-items:center;border-radius:12px;background:var(--c);color:#fff;font-family:"Playfair Display",serif;font-weight:700;font-size:1.35rem;transform-origin:left center;transition:transform .6s cubic-bezier(.3,.7,.3,1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 4px 10px rgba(0,0,0,.3);backface-visibility:hidden}
+.door-front::after{content:"";position:absolute;right:9px;top:50%;width:6px;height:6px;border-radius:50%;background:#E4C47E;transform:translateY(-50%)}
+.door.open .door-front{transform:rotateY(-105deg)}
+.door.locked .door-front{filter:saturate(.45) brightness(.75)}
+.door.locked .door-front::before{content:"🔒";position:absolute;top:4px;right:6px;font-size:.7rem}
+.door:hover:not(.open) .door-front{transform:rotateY(-12deg)}
+.door.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.cal-msg{background:#FFF7E6;color:#2E0F20;border-radius:18px;padding:16px;text-align:center;max-width:460px;width:100%;margin:0 auto;animation:pop .35s ease}
+.cal-msg[hidden]{display:none}
+.cal-msg .script{display:block;font-size:1.8rem;color:#B8893A;line-height:1}
+.cal-msg strong{display:block;font-size:1.15rem;margin-top:4px}
+.row-btns.center{justify-content:center;align-items:center}
+.cal-count{font-weight:700;color:#C9D2F2;font-size:.92rem;margin-right:4px}
+.cal-box .btn.ghost{background:rgba(255,255,255,.08);color:#F2F5FF;border-color:rgba(255,255,255,.2)}
+.cal-box .btn.vino{background:var(--oro-l);color:#3F0F27}
+
+/* ---------- Negocios ---------- */
+.negocios{margin-top:64px;background:linear-gradient(135deg,#0F4A44,#06201E);color:#F2FFFB;border-radius:30px;overflow:hidden;position:relative}
+.negocios::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(228,196,126,.22),transparent 65%);right:-120px;top:-140px}
+.neg-in{position:relative;z-index:1;display:grid;gap:26px;padding:34px 22px}
+@media (min-width:900px){.neg-in{grid-template-columns:1fr 1fr;padding:48px;align-items:center}}
+.neg-txt .script{font-size:2.2rem;color:var(--oro-l);display:block;line-height:1}
+.neg-txt h2{font-size:clamp(1.8rem,6vw,2.5rem);margin-top:6px}
+.neg-txt p{color:#BFE3DA;margin:12px 0 0;max-width:46ch}
+.neg-txt .ctas{justify-content:flex-start}
+.neg-txt .btn.linea{color:#F2FFFB;border-color:rgba(242,255,251,.45)}
+.neg-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.neg-list li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px 18px}
+.neg-ico{font-size:1.6rem;line-height:1;width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:14px;background:rgba(228,196,126,.18)}
+.neg-list h3{font-size:1.15rem}
+.neg-list p{margin:4px 0 0;color:#BFE3DA;font-size:.95rem}
+
+/* ---------- Pedido: otras formas ---------- */
+.alt-send{display:flex;gap:8px}
+.alt-send .btn{flex:1}
+.alt-send .btn[hidden]{display:none}
+
+/* ---------- Modal: navegación ---------- */
+.m-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.m-nav .btn{padding:8px 16px;font-size:1.1rem}
+
+/* ---------- Redes ---------- */
+.social a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:transform .15s,color .15s}
+.social a:hover{transform:translateY(-2px);color:var(--oro)}
+.social svg{width:20px;height:20px}
+
+/* ---------- Impresión ---------- */
+@media print{.nav,.season,.flota,.top,.confetti,#prueba,#pedido,.ocasiones,.negocios{display:none!important}.reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sparkles,.hero .phone .scr::after{display:none}}
+@media (max-width:899px){.flota{transition:transform .25s,opacity .25s}body:not(.past-hero) .flota{opacity:0;transform:translateY(20px);pointer-events:none}}

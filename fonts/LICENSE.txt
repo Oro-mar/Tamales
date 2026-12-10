@@ -1,0 +1,5 @@
+Tipografías incluidas (licencia SIL Open Font License 1.1, https://openfontlicense.org):
+- Great Vibes — Copyright TypeSETit, LLC
+- Playfair Display — Copyright The Playfair Display Project Authors
+- Outfit — Copyright The Outfit Project Authors
+Archivos obtenidos de Fontsource (https://fontsource.org).

@@ -71,6 +71,35 @@ window.CO_WHEEL = {
   en:["A dinner","Massage 💆","Movie night 🎬","Breakfast in bed","A long hug","Surprise outing"]
 };
 
+/* Ideas listas para la ruleta de prueba (botones rápidos) */
+window.CO_PRESETS = [
+  {id:"pareja",emo:"💝",es:["Pareja","Una cena","Masaje 💆","Película 🎬","Desayuno en la cama","Un abrazo largo","Salida sorpresa"],
+                        en:["Couple","A dinner","Massage 💆","Movie night 🎬","Breakfast in bed","A long hug","Surprise outing"]},
+  {id:"familia",emo:"🏡",es:["Familia","Noche de juegos 🎲","Helado 🍦","Tú eliges la cena","Día de parque","Pijamada en la sala","Postre sorpresa"],
+                         en:["Family","Game night 🎲","Ice cream 🍦","You pick dinner","Park day","Living-room sleepover","Surprise dessert"]},
+  {id:"amigas",emo:"🥂",es:["Amistades","Café invitado ☕","Karaoke 🎤","Día de spa","Brunch","Maratón de series","Paseo sorpresa"],
+                        en:["Friends","Coffee on me ☕","Karaoke 🎤","Spa day","Brunch","Series marathon","Surprise trip"]},
+  {id:"negocio",emo:"🏪",es:["Negocio","10 % menos","Bebida gratis 🥤","2x1","Postre gratis","15 % menos","¡Otra vez!"],
+                         en:["Business","10% off","Free drink 🥤","2 for 1","Free dessert","15% off","Try again!"]}
+];
+
+/* Fechas especiales para el aviso de temporada.
+   m = mes (1-12), d = día; o bien "dom3" = tercer domingo del mes.
+   item = la creación que se abre al tocar el aviso. */
+window.CO_SEASONS = [
+  {id:"valentin",m:2,d:14,emo:"💝",item:"amor",es:"San Valentín",en:"Valentine’s Day"},
+  {id:"mama",m:5,d:10,emo:"💐",item:"mama",es:"el Día de las Madres",en:"Mother’s Day (May 10)"},
+  {id:"papa",m:6,dom3:true,emo:"🏆",item:"papa",es:"el Día del Padre",en:"Father’s Day"},
+  {id:"navidad",m:12,d:1,emo:"🎄",item:"cal",es:"el calendario de diciembre",en:"the December calendar"},
+  {id:"navidad2",m:12,d:24,emo:"🎁",item:"cal",es:"Navidad",en:"Christmas"}
+];
+
+/* Muestra del calendario de sorpresas (24 puertitas) */
+window.CO_CAL = {
+  es:["Hoy te toca un abrazo de 20 segundos 🤗","Vale por un chocolate caliente ☕","Recuerdo: el día que nos conocimos 💭","Vale por una película que tú elijas 🎬","Te quiero más que ayer ❤️","Vale por un desayuno en la cama 🥞","Canción del día: la nuestra 🎶","Vale por un masaje de 10 minutos 💆","Hoy no lavas los trastes 🍽️","Foto sorpresa: busca debajo de tu almohada 📸","Vale por una salida a donde quieras 🚗","Eres mi persona favorita ⭐","Vale por un postre 🍰","Hoy decides la cena 🌮","Recuerdo: nuestro mejor viaje ✈️","Vale por una noche de juegos 🎲","Tu sonrisa me alegra el día 😊","Vale por un paseo de noche 🌙","Mira por la ventana: ¡hay algo para ti! 🎈","Vale por una carta escrita a mano ✉️","Tres cosas que amo de ti: … 💌","Vale por un día sin alarmas ⏰","Mañana es la gran sorpresa… 🤫","¡Feliz Navidad! Tu regalo te espera 🎁"],
+  en:["Today you get a 20-second hug 🤗","Coupon: one hot chocolate ☕","Memory: the day we met 💭","Coupon: a movie of your choice 🎬","I love you more than yesterday ❤️","Coupon: breakfast in bed 🥞","Song of the day: ours 🎶","Coupon: a 10-minute massage 💆","No dishes for you today 🍽️","Surprise photo: look under your pillow 📸","Coupon: an outing anywhere you want 🚗","You’re my favorite person ⭐","Coupon: one dessert 🍰","You pick dinner tonight 🌮","Memory: our best trip ✈️","Coupon: a game night 🎲","Your smile makes my day 😊","Coupon: a night walk 🌙","Look out the window: something’s there for you! 🎈","Coupon: a handwritten letter ✉️","Three things I love about you: … 💌","Coupon: a day without alarms ⏰","Tomorrow is the big surprise… 🤫","Merry Christmas! Your gift is waiting 🎁"]
+};
+
 window.CO_T = {
   es:{
     nav_crea:"Creaciones",nav_prueba:"Pruébala",nav_como:"Cómo funciona",nav_faq:"Preguntas",nav_pedido:"Pedir",
@@ -115,6 +144,20 @@ window.CO_T = {
     wa:"¡Hola! Vi las creaciones de Creaciones Orozco y me interesa una 😊",
     wa_item:"¡Hola! Me interesa la creación “{n}” de Creaciones Orozco 😊",
     wa_wheel:"¡Hola! Probé la ruleta en su página y quiero una así 🎡",
+    nav_neg:"Negocios",
+    s_hoy:"¡{o} es hoy! {e}",s_dias:"{e} Faltan {n} días para {o}",s_manana:"{e} ¡{o} es mañana!",s_antes:"Pide la tuya antes del {f}",s_ultimo:"Pregúntame si aún hay espacio",s_ver:"Ver",s_cerrar:"Cerrar aviso",
+    oc_t:"¿Qué quieres celebrar?",oc_amor:"Amor",oc_mama:"Mamá",oc_cumple:"Cumpleaños",oc_papa:"Papá",oc_navidad:"Navidad",oc_negocio:"Mi negocio",
+    tab_ruleta:"🎡 Ruleta",tab_cal:"🎄 Calendario",
+    w_ideas:"Ideas rápidas",w_compartir:"Enviar mi ruleta",w_compartir_t:"Gira mi ruleta 🎁",w_sonido:"Sonido",w_regalo:"{n} te mandó esta ruleta. ¡Gírala! 🎁",w_regalo_anon:"Te mandaron esta ruleta. ¡Gírala! 🎁",w_de:"Tu nombre (opcional, para el enlace)",w_copiado:"¡Enlace de tu ruleta copiado!",
+    k_p:"Así se ve un calendario de sorpresas: cada puertita se abre solo en su día. Toca las que ya se pueden abrir.",k_dia:"Día {n}",k_bloq:"Esta puertita se abre el {n} de diciembre 🔒",k_demo:"Modo muestra: fuera de diciembre puedes abrir todas.",k_reset:"Cerrar todas",k_quiero:"Quiero un calendario así",k_abiertas:"{n} de 24 abiertas",
+    n_s:"para tu negocio",n_t:"Clientes que regresan",n_p:"Una ruleta o un calendario de promociones convierte una visita en un juego. Tus clientes ganan, regresan a cobrar su premio y lo comparten con sus amistades.",
+    n1t:"Llama la atención",n1:"Un código QR en tu mostrador o un enlace en tus redes invita a girar. Es más divertido que un cupón de papel.",
+    n2t:"Hace que regresen",n2:"El premio se cobra en tu local, así que el cliente tiene un motivo para volver. Ideal con tarjeta de sellos.",
+    n3t:"Se comparte solo",n3:"Quien gana lo presume. El enlace corre por WhatsApp y redes sin que pagues anuncios.",
+    n_cta:"Ver ejemplos para negocios",n_wa:"¡Hola! Tengo un negocio y me interesa una ruleta o calendario de promociones 🏪",
+    o_copiar:"Copiar mensaje",o_correo:"Enviar por correo",o_copiado:"¡Mensaje copiado! Pégalo donde quieras.",
+    q7:"¿Y si lo necesito muy pronto?",a7:"Escríbeme por WhatsApp. Si hay espacio, hago entregas urgentes. Las opciones de “Hazlo tú” las recibes al instante.",
+    redes:"Síguenos",
     title:"Creaciones Orozco · Calendarios y ruletas de sorpresas"
   },
   en:{
@@ -160,6 +203,20 @@ window.CO_T = {
     wa:"Hi! I saw the Creaciones Orozco designs and I’m interested 😊",
     wa_item:"Hi! I’m interested in the “{n}” design from Creaciones Orozco 😊",
     wa_wheel:"Hi! I tried the wheel on your website and I want one like it 🎡",
+    nav_neg:"Business",
+    s_hoy:"{o} is today! {e}",s_dias:"{e} {n} days until {o}",s_manana:"{e} {o} is tomorrow!",s_antes:"Order yours before {f}",s_ultimo:"Ask me if there’s still room",s_ver:"See",s_cerrar:"Dismiss notice",
+    oc_t:"What do you want to celebrate?",oc_amor:"Love",oc_mama:"Mom",oc_cumple:"Birthday",oc_papa:"Dad",oc_navidad:"Christmas",oc_negocio:"My business",
+    tab_ruleta:"🎡 Wheel",tab_cal:"🎄 Calendar",
+    w_ideas:"Quick ideas",w_compartir:"Send my wheel",w_compartir_t:"Spin my wheel 🎁",w_sonido:"Sound",w_regalo:"{n} sent you this wheel. Spin it! 🎁",w_regalo_anon:"Someone sent you this wheel. Spin it! 🎁",w_de:"Your name (optional, for the link)",w_copiado:"Your wheel link was copied!",
+    k_p:"This is what a surprise calendar looks like: each little door opens only on its day. Tap the ones you can already open.",k_dia:"Day {n}",k_bloq:"This door opens on December {n} 🔒",k_demo:"Sample mode: outside December you can open them all.",k_reset:"Close all",k_quiero:"I want a calendar like this",k_abiertas:"{n} of 24 open",
+    n_s:"for your business",n_t:"Customers who come back",n_p:"A prize wheel or promo calendar turns a visit into a game. Your customers win, come back to claim their prize and share it with their friends.",
+    n1t:"Grabs attention",n1:"A QR code on your counter or a link on your social media invites people to spin. It’s more fun than a paper coupon.",
+    n2t:"Brings them back",n2:"The prize is claimed at your shop, so customers have a reason to return. Great with a stamp card.",
+    n3t:"Shares itself",n3:"Winners show it off. The link spreads on WhatsApp and social media without paying for ads.",
+    n_cta:"See business examples",n_wa:"Hi! I have a business and I’m interested in a prize wheel or promo calendar 🏪",
+    o_copiar:"Copy message",o_correo:"Send by email",o_copiado:"Message copied! Paste it anywhere.",
+    q7:"What if I need it very soon?",a7:"Message me on WhatsApp. If there’s room, I do rush orders. “Make it yourself” options arrive instantly.",
+    redes:"Follow us",
     title:"Creaciones Orozco · Surprise calendars & prize wheels"
   }
 };

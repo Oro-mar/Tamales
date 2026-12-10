@@ -1,6 +1,10 @@
 /* Service worker: red primero, caché como respaldo (funciona sin conexión) */
-const CACHE = "co-v3";
-const ASSETS = ["./", "index.html", "styles.css", "app.js", "data.js", "config.js", "favicon.svg", "manifest.webmanifest"];
+const CACHE = "co-v4";
+const ASSETS = ["./", "index.html", "styles.css", "app.js", "data.js", "config.js", "favicon.svg", "manifest.webmanifest",
+  "img/icon-192.png", "img/apple-touch-icon.png",
+  "fonts/great-vibes-latin-400-normal.woff2", "fonts/outfit-latin-400-normal.woff2", "fonts/outfit-latin-500-normal.woff2",
+  "fonts/outfit-latin-700-normal.woff2", "fonts/playfair-display-latin-600-normal.woff2",
+  "fonts/playfair-display-latin-600-italic.woff2", "fonts/playfair-display-latin-700-normal.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))));
@@ -9,11 +13,10 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
-  const same = url.origin === location.origin, fonts = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
-  if (!same && !fonts) return;
+  if (url.origin !== location.origin) return;
   e.respondWith(
     fetch(e.request).then(r => {
-      if (r.ok || r.type === "opaque") { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+      if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
       return r;
     }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || (e.request.mode === "navigate" ? caches.match("index.html") : undefined)))
   );

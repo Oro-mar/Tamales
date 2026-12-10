@@ -6,13 +6,20 @@ window.CO_CONFIG = {
   // Si lo dejas vacío, WhatsApp abrirá el mensaje para que el cliente elija a quién enviarlo.
   whatsapp: "",
 
-  // Instagram / Facebook (opcional). Deja "" para ocultarlos.
+  // Correo (opcional). Si lo pones, el formulario de pedido ofrece "Enviar por correo".
+  email: "",
+
+  // Redes sociales: pega el enlace completo. Deja "" para ocultarlas.
   instagram: "",
   facebook: "",
+  tiktok: "",
 
   // Ubicación que se muestra en el pie de página
   ubicacion: "Illinois",
 
   // Porcentaje de anticipo para apartar
-  anticipo: 50
+  anticipo: 50,
+
+  // Días mínimos de anticipación para pedidos personalizados (se usa en el aviso de temporada)
+  diasEntrega: 2
 };
