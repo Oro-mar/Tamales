@@ -354,6 +354,23 @@ $("#scratchAgain").addEventListener("click",()=>{
 let rsT;addEventListener("resize",()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(!scratch.done)coverScratch()},200)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!scratch.done)coverScratch()});
 
+/* ---------- Aviso emergente para negocios ---------- */
+(function(){
+  const pop=$("#bizPop"), KEY="co_bizpop";let seen=false;
+  try{seen=sessionStorage.getItem(KEY)==="1"}catch(e){}
+  const close=()=>{pop.classList.remove("show");setTimeout(()=>pop.hidden=true,350);try{sessionStorage.setItem(KEY,"1")}catch(e){}seen=true};
+  $("#bpX").addEventListener("click",close);
+  $("#bpGo").addEventListener("click",close);
+  if(seen||!("IntersectionObserver" in window))return;
+  let inNeg=false;
+  new IntersectionObserver(es=>es.forEach(e=>{inNeg=e.isIntersecting;if(inNeg&&!pop.hidden)close()}),{threshold:.25}).observe($("#negocios"));
+  const trig=new IntersectionObserver(es=>es.forEach(e=>{
+    if(seen||inNeg||!e.isIntersecting)return;trig.disconnect();
+    setTimeout(()=>{if(seen||inNeg||modal.open)return;pop.hidden=false;requestAnimationFrame(()=>pop.classList.add("show"))},1200);
+  }),{rootMargin:"0px 0px -55% 0px"});
+  trig.observe($("#grid"));
+})();
+
 /* ---------- Order form ---------- */
 const form=$("#orderForm");
 function buildProdOptions(){
@@ -442,7 +459,7 @@ function applyLang(l){
   $("#wheel").setAttribute("aria-label",l==="es"?"Ruleta de premios":"Prize wheel");
   const hero=["mama","amor","taco"];if(SEASON&&!hero.includes(SEASON.s.item))hero[1]=SEASON.s.item;
   $("#heroPhones").innerHTML=hero.map(pantalla).join("");
-  renderSeason();renderBiz();$("#lejosPhone").innerHTML=pantalla("lejos");renderGrid();buildProdOptions();updateSummary();drawWheel();renderPresets();paintGift();fillModal();renderFAQ();
+  renderSeason();renderBiz();$("#lejosPhone").innerHTML=pantalla("lejos");$("#anPhone").innerHTML=pantalla("pan");renderGrid();buildProdOptions();updateSummary();drawWheel();renderPresets();paintGift();fillModal();renderFAQ();
   if(!$("#panelK").hidden)renderCal();
 }
 $$(".lang button").forEach(b=>b.addEventListener("click",()=>applyLang(b.dataset.l)));
