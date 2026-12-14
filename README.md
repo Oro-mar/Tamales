@@ -18,6 +18,29 @@ En vivo: https://creaciones-orozco.onrender.com
 - **SEO y redes**: imagen PNG para compartir en WhatsApp/Facebook, datos estructurados (negocio y preguntas frecuentes), `sitemap.xml`.
 - **Rendimiento**: tipografías incluidas en el sitio (sin Google Fonts), íconos PNG para iPhone/Android.
 
+## Te recuerdo en la distancia (`distancia.html`)
+
+Página para personas que no se pueden ver: un sobre que se abre, un mensaje, un abrazo virtual
+(mantener presionado), cuenta regresiva para el reencuentro y una ruleta de promesas.
+Sin parámetros se ve como **muestra** (con botones para cambiar de modelo y "Quiero una así").
+
+Para hacer el enlace de un cliente, agrega estos datos (todos opcionales) y mándaselo por WhatsApp:
+
+| Dato | Qué es | Ejemplo |
+|---|---|---|
+| `t` | Modelo: `rec` = Te recuerdo, `fel` = Felicitándote | `t=fel` |
+| `para` | Para quién (activa el modo personalizado) | `para=Abuelita Rosa` |
+| `de` | De quién | `de=Tu nieta Ana` |
+| `a` / `b` | Ciudad de quien manda / de quien recibe | `a=Chicago&b=Guadalajara` |
+| `v` | Fecha del reencuentro (cuenta regresiva) | `v=2027-02-14` |
+| `m` | Mensaje propio (si no, usa el del modelo) | `m=Te extraño mucho…` |
+| `w` | WhatsApp de quien lo manda (para que le respondan) | `w=13125550123` |
+| `lang` | `en` para inglés | `lang=en` |
+
+Ejemplo:
+`https://creaciones-orozco.onrender.com/distancia.html?t=fel&para=Abuelita%20Rosa&de=Tu%20nieta%20Ana&a=Chicago&b=Guadalajara&v=2027-02-14`
+(los espacios se escriben `%20`; WhatsApp también los acepta si pegas el enlace desde el navegador).
+
 ## Cómo editar
 
 | Qué quieres cambiar | Archivo |

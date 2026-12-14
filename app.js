@@ -442,7 +442,7 @@ function applyLang(l){
   $("#wheel").setAttribute("aria-label",l==="es"?"Ruleta de premios":"Prize wheel");
   const hero=["mama","amor","taco"];if(SEASON&&!hero.includes(SEASON.s.item))hero[1]=SEASON.s.item;
   $("#heroPhones").innerHTML=hero.map(pantalla).join("");
-  renderSeason();renderBiz();renderGrid();buildProdOptions();updateSummary();drawWheel();renderPresets();paintGift();fillModal();renderFAQ();
+  renderSeason();renderBiz();$("#lejosPhone").innerHTML=pantalla("lejos");renderGrid();buildProdOptions();updateSummary();drawWheel();renderPresets();paintGift();fillModal();renderFAQ();
   if(!$("#panelK").hidden)renderCal();
 }
 $$(".lang button").forEach(b=>b.addEventListener("click",()=>applyLang(b.dataset.l)));
@@ -464,6 +464,7 @@ const topBtn=$("#topBtn");
 topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:smooth()}));
 function onScroll(){const y=scrollY;$("#nav").classList.toggle("scrolled",y>10);topBtn.hidden=y<700;document.body.classList.toggle("past-hero",y>innerHeight*.6)}
 addEventListener("scroll",onScroll,{passive:true});onScroll();
+$("#lejosPedir").addEventListener("click",()=>openItem("distancia"));
 $("#negVer").addEventListener("click",()=>{setFilter("negocios");$("#muestras").scrollIntoView({behavior:smooth()})});
 if("IntersectionObserver" in window){
   const secs=["muestras","prueba","negocios","como","pedido","faq"].map(id=>document.getElementById(id));

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Te recuerdo en la distancia 💌</title>
+<meta name="description" content="Un mensaje, un abrazo virtual y una ruleta de promesas para alguien que está lejos. Hecho por Creaciones Orozco.">
+<meta name="theme-color" content="#141B3D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Creaciones Orozco">
+<meta property="og:url" content="https://creaciones-orozco.onrender.com/distancia.html">
+<meta property="og:title" content="Te recuerdo en la distancia 💌">
+<meta property="og:description" content="Alguien que te quiere te mandó un abrazo que cruza fronteras. Ábrelo.">
+<meta property="og:image" content="https://creaciones-orozco.onrender.com/img/og-distancia.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://creaciones-orozco.onrender.com/img/og-distancia.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="distancia.css">
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+<div class="demo-bar" id="demoBar" hidden>
+  <span id="dmLbl"></span>
+  <div class="dm-btns" role="group" id="dmBtns">
+    <button type="button" data-m="rec" aria-pressed="true"></button>
+    <button type="button" data-m="fel" aria-pressed="false"></button>
+  </div>
+  <a class="dm-order" id="dmOrder" target="_blank" rel="noopener"></a>
+</div>
+
+<div class="sobre" id="sobre">
+  <button type="button" class="sobre-btn" id="sobreBtn">
+    <span class="env" aria-hidden="true"><span class="env-flap"></span><span class="env-heart">💌</span></span>
+    <span class="sobre-para" id="sobrePara"></span>
+    <span class="sobre-tap" id="sobreTap"></span>
+  </button>
+</div>
+
+<main class="wrap" id="main">
+  <header class="head">
+    <p class="kicker" id="kicker"></p>
+    <h1 class="script" id="titulo"></h1>
+    <div class="mapa" aria-hidden="true">
+      <svg viewBox="0 0 320 120">
+        <path id="arco" d="M40 92 Q160 -18 280 92" fill="none" stroke="rgba(228,196,126,.7)" stroke-width="2" stroke-dasharray="4 7"/>
+        <circle cx="40" cy="92" r="7" fill="#E4C47E"/><circle cx="40" cy="92" r="14" fill="none" stroke="#E4C47E" opacity=".4"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0;.6" dur="2.4s" repeatCount="indefinite"/></circle>
+        <circle cx="280" cy="92" r="7" fill="#F6D6DF"/><circle cx="280" cy="92" r="14" fill="none" stroke="#F6D6DF" opacity=".4"><animate attributeName="r" values="8;18;8" dur="2.4s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0;.6" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></circle>
+        <text font-size="18" text-anchor="middle" dominant-baseline="middle" class="viajero">❤️<animateMotion dur="4.5s" repeatCount="indefinite" rotate="0" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"><mpath href="#arco"/></animateMotion></text>
+      </svg>
+      <div class="ciudades"><span id="ciudadA"></span><span id="ciudadB"></span></div>
+    </div>
+    <p class="de-para"><span id="lblPara"></span> <b id="nPara"></b> · <span id="lblDe"></span> <b id="nDe"></b></p>
+  </header>
+
+  <section class="carta" aria-labelledby="titulo">
+    <p id="mensaje"></p>
+    <p class="firma script" id="firma"></p>
+  </section>
+
+  <section class="cuenta" id="cuenta" hidden>
+    <span class="num" id="cuentaNum"></span>
+    <span id="cuentaTxt"></span>
+  </section>
+
+  <section class="abrazo-box">
+    <h2 id="abrazoT"></h2>
+    <p id="abrazoP"></p>
+    <button type="button" class="abrazo" id="abrazoBtn"><span class="ab-ring" aria-hidden="true"></span><span class="ab-emo" aria-hidden="true">🤗</span><span class="ab-lbl" id="abrazoLbl"></span></button>
+    <p class="abrazo-ok" id="abrazoOk" aria-live="polite" hidden></p>
+  </section>
+
+  <section class="ruleta-box">
+    <h2 id="ruletaT"></h2>
+    <p id="ruletaP"></p>
+    <div class="wheel-stage">
+      <div class="pointer" aria-hidden="true"></div>
+      <svg id="wheel" viewBox="0 0 300 300" role="img"></svg>
+      <button type="button" class="spin" id="spinBtn"></button>
+    </div>
+    <div class="result" id="result" aria-live="polite" hidden>
+      <span class="script" id="resLbl"></span>
+      <strong id="prize"></strong>
+      <a class="btn wa" id="resWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg><span id="resWaLbl"></span></a>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <p id="pieTxt"></p>
+    <a href="./?c=distancia" id="pieLink"></a>
+  </footer>
+</main>
+
+<div class="corazones" id="corazones" aria-hidden="true"></div>
+<script src="config.js"></script>
+<script src="distancia.js"></script>
+</body>
+</html>
