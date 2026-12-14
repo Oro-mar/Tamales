@@ -287,6 +287,73 @@ $("#calGrid").addEventListener("click",e=>{
 });
 $("#calReset").addEventListener("click",()=>{store.del("co_cal");$("#calMsg").hidden=true;renderCal()});
 
+/* ---------- Negocios: cinta, cupones de precio, rasca y gana ---------- */
+const TICKER=window.CO_TICKER, SCRATCH=window.CO_SCRATCH||[];
+const bizItems=()=>ITEMS.filter(i=>i.cat==="negocios");
+function renderBiz(){
+  const list=TICKER[L].map(t=>`<span>${esc(t)}</span>`).join("");
+  $("#ticker").innerHTML=list+list;
+  const min=Math.min(...bizItems().map(i=>i.price));
+  $("#bizSticker").textContent=tx("biz",{p:money(min)});
+  $("#coupons").innerHTML=bizItems().map(it=>`<button type="button" class="coupon" data-open="${it.id}">
+    <span class="cp-emo" aria-hidden="true">${P[it.k].emo||"🗓️"}</span>
+    <span class="cp-body"><span class="cp-name">${esc(it[L][0])}</span><span class="cp-link">${esc(tx("n_ver_ej"))} →</span></span>
+    <span class="cp-price">${it.desde?`<small>${esc(tx("desde"))}</small>`:""}${money(it.price)}</span></button>`).join("");
+  paintScratchPrize();
+  if(scratch.cv&&!scratch.done)coverScratch();
+}
+$("#coupons").addEventListener("click",e=>{const b=e.target.closest(".coupon");if(b)openItem(b.dataset.open)});
+
+const scratch={cv:$("#scratchCv"),ctx:null,idx:Math.floor(Math.random()*SCRATCH.length),done:false,down:false,moves:0,last:null};
+function paintScratchPrize(){const p=SCRATCH[scratch.idx];if(!p)return;$("#scratchTxt").textContent=p[L];$("#scratchCode").textContent=p.code}
+function coverScratch(){
+  const cv=scratch.cv, box=cv.parentElement.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1);
+  if(!box.width)return;
+  cv.width=Math.round(box.width*dpr);cv.height=Math.round(box.height*dpr);
+  const c=scratch.ctx=cv.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);
+  c.globalCompositeOperation="source-over";
+  const w=box.width,h=box.height,g=c.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,"#B8893A");g.addColorStop(.45,"#F3DDA6");g.addColorStop(.55,"#E4C47E");g.addColorStop(1,"#A87A2E");
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  c.fillStyle="rgba(63,15,39,.08)";
+  for(let i=0;i<260;i++){c.fillRect(Math.random()*w,Math.random()*h,2,2)}
+  c.fillStyle="#3F0F27";c.textAlign="center";c.textBaseline="middle";
+  c.font=`700 ${Math.max(18,Math.min(30,w/12))}px Outfit, sans-serif`;c.fillText("✨ "+tx("sc_cover")+" ✨",w/2,h/2-10);
+  c.font=`500 ${Math.max(12,Math.min(15,w/26))}px Outfit, sans-serif`;c.fillText("🪙",w/2,h/2+22);
+  cv.style.opacity="1";cv.style.pointerEvents="auto";
+}
+function scratchAt(x,y){
+  const c=scratch.ctx;if(!c)return;
+  c.globalCompositeOperation="destination-out";c.lineCap="round";c.lineJoin="round";c.lineWidth=38;
+  c.beginPath();const l=scratch.last||{x,y};c.moveTo(l.x,l.y);c.lineTo(x,y);c.stroke();
+  c.beginPath();c.arc(x,y,19,0,Math.PI*2);c.fill();
+  scratch.last={x,y};
+  if(++scratch.moves%12===0&&clearedRatio()>.45)revealScratch();
+}
+function clearedRatio(){
+  const cv=scratch.cv;const d=scratch.ctx.getImageData(0,0,cv.width,cv.height).data;let clear=0,n=0;
+  for(let i=3;i<d.length;i+=4*40){n++;if(d[i]===0)clear++}
+  return clear/n;
+}
+function revealScratch(){
+  if(scratch.done)return;scratch.done=true;
+  scratch.cv.style.opacity="0";scratch.cv.style.pointerEvents="none";
+  $("#scratch").classList.add("won");$("#scratchReveal").hidden=true;$("#scratchAgain").hidden=false;
+  confetti();chime();
+}
+function pos(e){const r=scratch.cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+scratch.cv.addEventListener("pointerdown",e=>{if(scratch.done)return;scratch.down=true;scratch.last=null;try{scratch.cv.setPointerCapture(e.pointerId)}catch(_){}const p=pos(e);scratchAt(p.x,p.y)});
+scratch.cv.addEventListener("pointermove",e=>{if(scratch.done)return;if(!scratch.down){if(!(e.buttons&1))return;scratch.down=true;scratch.last=null}const p=pos(e);scratchAt(p.x,p.y)});
+["pointerup","pointercancel","lostpointercapture"].forEach(ev=>scratch.cv.addEventListener(ev,()=>{scratch.down=false;scratch.last=null}));
+$("#scratchReveal").addEventListener("click",revealScratch);
+$("#scratchAgain").addEventListener("click",()=>{
+  scratch.idx=(scratch.idx+1+Math.floor(Math.random()*(SCRATCH.length-1)))%SCRATCH.length;
+  scratch.done=false;scratch.moves=0;$("#scratch").classList.remove("won");$("#scratchReveal").hidden=false;$("#scratchAgain").hidden=true;
+  paintScratchPrize();coverScratch();
+});
+let rsT;addEventListener("resize",()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(!scratch.done)coverScratch()},200)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!scratch.done)coverScratch()});
+
 /* ---------- Order form ---------- */
 const form=$("#orderForm");
 function buildProdOptions(){
@@ -375,7 +442,7 @@ function applyLang(l){
   $("#wheel").setAttribute("aria-label",l==="es"?"Ruleta de premios":"Prize wheel");
   const hero=["mama","amor","taco"];if(SEASON&&!hero.includes(SEASON.s.item))hero[1]=SEASON.s.item;
   $("#heroPhones").innerHTML=hero.map(pantalla).join("");
-  renderSeason();renderGrid();buildProdOptions();updateSummary();drawWheel();renderPresets();paintGift();fillModal();renderFAQ();
+  renderSeason();renderBiz();renderGrid();buildProdOptions();updateSummary();drawWheel();renderPresets();paintGift();fillModal();renderFAQ();
   if(!$("#panelK").hidden)renderCal();
 }
 $$(".lang button").forEach(b=>b.addEventListener("click",()=>applyLang(b.dataset.l)));

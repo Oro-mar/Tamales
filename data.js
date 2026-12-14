@@ -150,7 +150,11 @@ window.CO_T = {
     tab_ruleta:"🎡 Ruleta",tab_cal:"🎄 Calendario",
     w_ideas:"Ideas rápidas",w_compartir:"Enviar mi ruleta",w_compartir_t:"Gira mi ruleta 🎁",w_sonido:"Sonido",w_regalo:"{n} te mandó esta ruleta. ¡Gírala! 🎁",w_regalo_anon:"Te mandaron esta ruleta. ¡Gírala! 🎁",w_de:"Tu nombre (opcional, para el enlace)",w_copiado:"¡Enlace de tu ruleta copiado!",
     k_p:"Así se ve un calendario de sorpresas: cada puertita se abre solo en su día. Toca las que ya se pueden abrir.",k_dia:"Día {n}",k_bloq:"Esta puertita se abre el {n} de diciembre 🔒",k_demo:"Modo muestra: fuera de diciembre puedes abrir todas.",k_reset:"Cerrar todas",k_quiero:"Quiero un calendario así",k_abiertas:"{n} de 24 abiertas",
-    n_s:"para tu negocio",n_t:"Clientes que regresan",n_p:"Una ruleta o un calendario de promociones convierte una visita en un juego. Tus clientes ganan, regresan a cobrar su premio y lo comparten con sus amistades.",
+    n_kicker:"¿Tienes un negocio? Mira esto 👀",n_big1:"Tus clientes",n_big2:"juegan,",n_big3:"ganan y",n_big4:"regresan.",
+    n_p:"Convierte cada visita en un premio: ruletas, cupones y calendarios de promociones con tu logo, listos para compartir por WhatsApp. Más divertido que un volante, y tus clientes vuelven a cobrar su premio.",
+    sc_t:"Pruébalo: rasca y gana 🪙",sc_gano:"¡Ganaste!",sc_codigo:"Código:",sc_help:"Rasca con el dedo o con el mouse. Así de fácil se engancha tu cliente.",sc_revelar:"Rascar todo",sc_otra:"Otra tarjeta",sc_cover:"RASCA AQUÍ",
+    n_precios:"Precios para negocios",n_ver_ej:"Ver ejemplo",n_cta_t:"Imagina esto con tu logo, tus colores y tus premios.",n_wa_btn:"¡Lo quiero para mi negocio!",
+    biz:"Para negocios: ruletas de premios y cupones desde {p}",
     n1t:"Llama la atención",n1:"Un código QR en tu mostrador o un enlace en tus redes invita a girar. Es más divertido que un cupón de papel.",
     n2t:"Hace que regresen",n2:"El premio se cobra en tu local, así que el cliente tiene un motivo para volver. Ideal con tarjeta de sellos.",
     n3t:"Se comparte solo",n3:"Quien gana lo presume. El enlace corre por WhatsApp y redes sin que pagues anuncios.",
@@ -209,7 +213,11 @@ window.CO_T = {
     tab_ruleta:"🎡 Wheel",tab_cal:"🎄 Calendar",
     w_ideas:"Quick ideas",w_compartir:"Send my wheel",w_compartir_t:"Spin my wheel 🎁",w_sonido:"Sound",w_regalo:"{n} sent you this wheel. Spin it! 🎁",w_regalo_anon:"Someone sent you this wheel. Spin it! 🎁",w_de:"Your name (optional, for the link)",w_copiado:"Your wheel link was copied!",
     k_p:"This is what a surprise calendar looks like: each little door opens only on its day. Tap the ones you can already open.",k_dia:"Day {n}",k_bloq:"This door opens on December {n} 🔒",k_demo:"Sample mode: outside December you can open them all.",k_reset:"Close all",k_quiero:"I want a calendar like this",k_abiertas:"{n} of 24 open",
-    n_s:"for your business",n_t:"Customers who come back",n_p:"A prize wheel or promo calendar turns a visit into a game. Your customers win, come back to claim their prize and share it with their friends.",
+    n_kicker:"Own a business? Check this out 👀",n_big1:"Your customers",n_big2:"play,",n_big3:"win and",n_big4:"come back.",
+    n_p:"Turn every visit into a prize: wheels, coupons and promo calendars with your logo, ready to share on WhatsApp. More fun than a flyer, and customers come back to claim their prize.",
+    sc_t:"Try it: scratch & win 🪙",sc_gano:"You won!",sc_codigo:"Code:",sc_help:"Scratch with your finger or mouse. That’s how easily customers get hooked.",sc_revelar:"Scratch it all",sc_otra:"Another card",sc_cover:"SCRATCH HERE",
+    n_precios:"Business pricing",n_ver_ej:"See example",n_cta_t:"Picture this with your logo, your colors and your prizes.",n_wa_btn:"I want it for my business!",
+    biz:"For businesses: prize wheels & coupons from {p}",
     n1t:"Grabs attention",n1:"A QR code on your counter or a link on your social media invites people to spin. It’s more fun than a paper coupon.",
     n2t:"Brings them back",n2:"The prize is claimed at your shop, so customers have a reason to return. Great with a stamp card.",
     n3t:"Shares itself",n3:"Winners show it off. The link spreads on WhatsApp and social media without paying for ads.",
@@ -220,3 +228,16 @@ window.CO_T = {
     title:"Creaciones Orozco · Surprise calendars & prize wheels"
   }
 };
+
+/* Sección de negocios: cinta de cupones y tarjeta "rasca y gana" de muestra */
+window.CO_TICKER = {
+  es:["🎟️ 2x1","🔥 15 % OFF","🍰 Postre gratis","🥤 Bebida gratis","☕ Café gratis","⭐ Tarjeta de lealtad","🎡 Gira y gana","🎁 Cupón sorpresa"],
+  en:["🎟️ Buy 1 get 1","🔥 15% OFF","🍰 Free dessert","🥤 Free drink","☕ Free coffee","⭐ Loyalty card","🎡 Spin & win","🎁 Surprise coupon"]
+};
+window.CO_SCRATCH = [
+  {code:"VUELVE15",es:"15 % de descuento en tu próxima visita",en:"15% off your next visit"},
+  {code:"DULCE",es:"Postre gratis 🍰",en:"Free dessert 🍰"},
+  {code:"2X1",es:"2x1 en bebidas 🥤",en:"Buy 1 get 1 drinks 🥤"},
+  {code:"CAFE",es:"Café gratis ☕",en:"Free coffee ☕"},
+  {code:"AMIGO10",es:"10 % para ti y un amigo",en:"10% off for you and a friend"}
+];

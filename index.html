@@ -76,6 +76,7 @@
       <a class="btn" href="#muestras" data-t="cta1"></a>
       <a class="btn linea wa" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-t="cta2"></span></a>
     </div>
+    <a class="biz-sticker" href="#negocios"><span class="bs-dot" aria-hidden="true"></span><span id="bizSticker"></span> <b aria-hidden="true">→</b></a>
     <ul class="trust">
       <li><span aria-hidden="true">⏱</span><span data-t="t1"></span></li>
       <li><span aria-hidden="true">🌎</span><span data-t="t2"></span></li>
@@ -172,21 +173,45 @@
   </section>
 
   <section id="negocios" class="negocios reveal">
+    <div class="neg-hook">
+      <span class="neg-kicker"><span aria-hidden="true">🏪</span> <span data-t="n_kicker"></span></span>
+      <h2 class="neg-big"><span data-t="n_big1"></span> <em data-t="n_big2"></em> <span data-t="n_big3"></span> <em class="oro" data-t="n_big4"></em></h2>
+      <p class="neg-sub" data-t="n_p"></p>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
     <div class="neg-in">
-      <div class="neg-txt">
-        <span class="script" data-t="n_s"></span>
-        <h2 data-t="n_t"></h2>
-        <p data-t="n_p"></p>
-        <div class="ctas">
-          <button type="button" class="btn" id="negVer" data-t="n_cta"></button>
-          <a class="btn linea wa-neg" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-t="hablemos"></span></a>
+      <div class="scratch-wrap">
+        <div class="scratch-tag" data-t="sc_t"></div>
+        <div class="scratch" id="scratch">
+          <div class="scratch-prize" id="scratchPrize" aria-live="polite">
+            <span class="sp-small" data-t="sc_gano"></span>
+            <strong id="scratchTxt"></strong>
+            <span class="sp-code"><span data-t="sc_codigo"></span> <b id="scratchCode"></b></span>
+          </div>
+          <canvas id="scratchCv" aria-hidden="true"></canvas>
+        </div>
+        <p class="scratch-help" data-t="sc_help"></p>
+        <div class="row-btns center">
+          <button type="button" class="btn sm" id="scratchReveal" data-t="sc_revelar"></button>
+          <button type="button" class="btn linea sm" id="scratchAgain" data-t="sc_otra" hidden></button>
         </div>
       </div>
-      <ul class="neg-list">
-        <li><span class="neg-ico" aria-hidden="true">📣</span><div><h3 data-t="n1t"></h3><p data-t="n1"></p></div></li>
-        <li><span class="neg-ico" aria-hidden="true">🔁</span><div><h3 data-t="n2t"></h3><p data-t="n2"></p></div></li>
-        <li><span class="neg-ico" aria-hidden="true">🚀</span><div><h3 data-t="n3t"></h3><p data-t="n3"></p></div></li>
-      </ul>
+      <div class="neg-side">
+        <h3 class="neg-h3" data-t="n_precios"></h3>
+        <div class="coupons" id="coupons"></div>
+        <ul class="neg-list">
+          <li><span class="neg-ico" aria-hidden="true">📣</span><div><h3 data-t="n1t"></h3><p data-t="n1"></p></div></li>
+          <li><span class="neg-ico" aria-hidden="true">🔁</span><div><h3 data-t="n2t"></h3><p data-t="n2"></p></div></li>
+          <li><span class="neg-ico" aria-hidden="true">🚀</span><div><h3 data-t="n3t"></h3><p data-t="n3"></p></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="neg-cta">
+      <p class="neg-cta-t" data-t="n_cta_t"></p>
+      <div class="ctas">
+        <button type="button" class="btn" id="negVer" data-t="n_cta"></button>
+        <a class="btn wa-green wa-neg" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span data-t="n_wa_btn"></span></a>
+      </div>
     </div>
   </section>
 
