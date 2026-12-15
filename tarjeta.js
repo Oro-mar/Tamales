@@ -3,7 +3,9 @@
    tarjeta.html?o=graduacion   → muestra de esa ocasión
    Datos opcionales para un cliente:
    &para=Daniela &de=Tu familia &quien=Don José (luctuoso) &n=3 años (luctuoso)
-   &m=Mensaje propio &v=2027-06-20 (cuenta regresiva) &w=WhatsApp de quien manda &lang=en */
+   &m=Mensaje propio &v=2027-06-20 (cuenta regresiva) &w=WhatsApp de quien manda &lang=en
+   Aniversario luctuoso: &p=general|angelito|joven|mama|papa|abuelos|pareja|amistad
+   &r=Su risa|Sus tamales|Sus canciones (recuerdos propios, separados con |) */
 (function(){
 "use strict";
 const $=s=>document.querySelector(s);
@@ -62,9 +64,11 @@ if(!oc){
 }
 
 /* ---------- Tarjeta ---------- */
-const T=oc[L], isDemo=!Q.has("para")&&!Q.has("quien");
+const isDemo=!Q.has("para")&&!Q.has("quien");
+const est=oc.estilos?(oc.estilos.find(e=>e.id===Q.get("p"))||oc.estilos[0]):null;
+const T=Object.assign({},oc[L],est?est[L]:{});
 const para=isDemo?T.dp:get("para",50), de=isDemo?"":get("de",50);
-const quien=isDemo?(T.dq||""):get("quien",50), n=isDemo?(T.dq?(L==="es"?"3 años":"3 years"):""):get("n",20);
+const quien=isDemo?(T.dq||""):get("quien",50), n=isDemo?(est?(L==="es"?"3 años":"3 years"):""):get("n",20);
 const propio=isDemo?"":get("m",700), waDe=get("w",20).replace(/\D/g,"");
 const V={para:para||(L==="es"?"ti":"you"),quien:quien||(L==="es"?"nuestro ser querido":"our loved one"),n};
 tema(oc.tema);
@@ -73,12 +77,17 @@ $("#sobre").hidden=false;$("#tarjeta").hidden=false;
 
 $("#emoBig").textContent=oc.emo;$("#kicker").textContent=T.kicker;
 $("#titulo").textContent=T.titulo;
-const sub=[];if(T.memoria&&quien)sub.push(fmt(T.memoria,V));if(T.anios&&n)sub.push(fmt(T.anios,V));
+const sub=[];if(T.memoria&&(quien||est))sub.push(fmt(T.memoria,V));if(T.anios&&n)sub.push(fmt(T.anios,V));
 if(sub.length){$("#sub").textContent=sub.join(" · ");$("#sub").hidden=false}
 $("#lblPara").textContent=U.para;$("#nPara").textContent=para||"—";$("#lblDe").textContent=U.de;$("#nDe").textContent=de||"—";
 if(!de)$("#lblDe").parentElement.innerHTML=`<span>${U.para}</span> <b></b>`,$("#dePara b").textContent=para||"—";
 if(!para&&!de)$("#dePara").hidden=true;
-$("#mensaje").textContent=propio||fmt(T.msg,V);
+let msg=T.msg;
+if(!quien)msg=msg.replace(/, \{quien\}\./,".");          /* "te recordamos, {quien}." sin nombre */
+if(T.extraQuien&&quien)msg+="\n"+T.extraQuien;
+$("#mensaje").textContent=propio||fmt(msg,V);
+const propios=isDemo?[]:get("r",500).split("|").map(x=>x.trim().slice(0,40)).filter(Boolean).slice(0,8);
+if(T.recuerdos&&propios.length)T.recuerdos=propios;
 $("#firma").textContent=de?fmt(U.firma,{de}):"";
 $("#sobreEmo").textContent=oc.emo;$("#sobrePara").textContent=para?U.para+" "+para:oc.emo;$("#sobreTap").textContent=U.abrir;
 $("#pieTxt").textContent=U.pie;$("#pieLink").textContent=U.pieLink;
@@ -92,7 +101,14 @@ if(isDemo){
   OC.forEach(o=>{const op=document.createElement("option");op.value=o.id;op.textContent=o.emo+" "+o[L].nombre;sel.appendChild(op)});
   sel.value=oc.id;
   sel.addEventListener("change",()=>{location.search="?o="+sel.value+(L==="en"?"&lang=en":"")});
-  $("#dmOrder").textContent=U.dmOrder;$("#dmOrder").href=`https://wa.me/${waBiz}?text=${encodeURIComponent(fmt(U.waOrder,{o:T.nombre}))}`;
+  const oName=T.nombre+(est?" ("+T.etq+")":"");
+  $("#dmOrder").textContent=U.dmOrder;$("#dmOrder").href=`https://wa.me/${waBiz}?text=${encodeURIComponent(fmt(U.waOrder,{o:oName}))}`;
+  if(est){
+    $("#dmEstWrap").hidden=false;$("#dmEstLbl").textContent=T.estLbl;const s2=$("#dmEst");
+    oc.estilos.forEach(e=>{const op=document.createElement("option");op.value=e.id;op.textContent=e[L].etq;s2.appendChild(op)});
+    s2.value=est.id;
+    s2.addEventListener("change",()=>{location.search="?o="+oc.id+"&p="+s2.value+(L==="en"?"&lang=en":"")});
+  }
 }
 
 /* Sobre */

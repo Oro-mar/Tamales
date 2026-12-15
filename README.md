@@ -53,15 +53,17 @@ que te mejores, gracias, condolencias y aniversario luctuoso.
 | `o` | Ocasión: `aniversario`, `graduacion`, `xv`, `boda`, `bautizo`, `comunion`, `bebe`, `jubilacion`, `mejorate`, `gracias`, `pesame`, `luctuoso` | `o=luctuoso` |
 | `para` | Para quién (activa el modo personalizado) | `para=Familia Ramírez` |
 | `de` | De quién | `de=Tus compadres` |
-| `quien` | Aniversario luctuoso: a quién se recuerda | `quien=Don José` |
+| `quien` | Aniversario luctuoso o condolencias: a quién se recuerda | `quien=Don José` |
 | `n` | Aniversario luctuoso: tiempo que ha pasado | `n=5 años` |
+| `p` | Aniversario luctuoso: tipo de texto: `general` (cualquier persona), `angelito` (bebé, niño o niña), `joven`, `mama`, `papa`, `abuelos`, `pareja`, `amistad` | `p=joven` |
+| `r` | Recuerdos propios, separados con `\|` (hasta 8) | `r=Su risa\|Sus tamales\|Sus canciones` |
 | `v` | Fecha del evento (cuenta regresiva) | `v=2027-06-20` |
 | `m` | Mensaje propio (si no, usa el de la ocasión) | `m=Te queremos…` |
 | `w` | WhatsApp de quien lo manda (para que le respondan) | `w=13125550123` |
 | `lang` | `en` para inglés | `lang=en` |
 
 Ejemplo:
-`https://creaciones-orozco.onrender.com/tarjeta.html?o=luctuoso&para=Familia%20Ram%C3%ADrez&quien=Don%20Jos%C3%A9&n=5%20a%C3%B1os&de=Tus%20compadres`
+`https://creaciones-orozco.onrender.com/tarjeta.html?o=luctuoso&p=abuelos&para=Familia%20Ram%C3%ADrez&quien=Abuelita%20Carmen&n=5%20a%C3%B1os&de=Tus%20nietos`
 
 ## Cómo editar
 
