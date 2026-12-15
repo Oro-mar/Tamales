@@ -65,6 +65,12 @@ que te mejores, gracias, condolencias y aniversario luctuoso.
 Ejemplo:
 `https://creaciones-orozco.onrender.com/tarjeta.html?o=luctuoso&p=abuelos&para=Familia%20Ram%C3%ADrez&quien=Abuelita%20Carmen&n=5%20a%C3%B1os&de=Tus%20nietos`
 
+## Presentación (`presentacion.html`)
+
+Página para presentar el proyecto: 15 muestras ya personalizadas, cada una con lo que conviene
+hacer en vivo y un QR grande para que el público la pruebe en su celular.
+"Empezar presentación" recorre los QR con las flechas ← →. No aparece en buscadores (noindex).
+
 ## Cómo editar
 
 | Qué quieres cambiar | Archivo |
