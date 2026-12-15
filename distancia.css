@@ -107,3 +107,4 @@ button{font:inherit;color:inherit}
 @keyframes sube{to{transform:translate3d(var(--dx),-115vh,0) rotate(var(--r));opacity:.2}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.viajero{display:none}}
+.tm{font-family:Outfit,sans-serif;font-weight:700;font-size:.3em;vertical-align:super;line-height:0;margin-left:.1em}

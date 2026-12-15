@@ -1,5 +1,5 @@
 /* Service worker: red primero, caché como respaldo (funciona sin conexión) */
-const CACHE = "co-v8";
+const CACHE = "co-v9";
 const ASSETS = ["./", "index.html", "styles.css", "app.js", "data.js", "config.js", "favicon.svg", "manifest.webmanifest", "distancia.html", "distancia.css", "distancia.js",
   "img/icon-192.png", "img/apple-touch-icon.png",
   "fonts/great-vibes-latin-400-normal.woff2", "fonts/outfit-latin-400-normal.woff2", "fonts/outfit-latin-500-normal.woff2",

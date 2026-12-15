@@ -30,9 +30,9 @@ const T={
     abrazoOk:"¡Abrazo enviado! 🤗 Llegó hasta {b}.",abrazoOkSin:"¡Abrazo enviado! 🤗 Ya va en camino.",
     cuenta:"días para volver a vernos",cuenta1:"día para volver a vernos 🥹",cuentaHoy:"¡Hoy nos volvemos a ver! 🥹",
     girar:"¡Girar!",resLbl:"¡Te tocó!",resWa:"Contarle por WhatsApp",waMsg:"¡Gané en mi ruleta a distancia: {p}! 💛 Te quiero.",
-    pie:"Hecho con ❤️ por Creaciones Orozco.",pieLink:"Crea uno para alguien que extrañas",
+    pie:"Hecho con ❤️ por Creaciones Orozco™.",pieLink:"Crea uno para alguien que extrañas",
     dmLbl:"Muestra:",dmRec:"Te recuerdo",dmFel:"Felicidades",dmOrder:"Quiero una así →",
-    waOrder:"¡Hola! Me interesa “Te recuerdo en la distancia” de Creaciones Orozco 🌎💌",
+    waOrder:"¡Hola! Me interesa “Te recuerdo en la distancia™” de Creaciones Orozco™ 🌎💌",
     demoPara:"Mamá",demoDe:"Karla",demoA:"Chicago",demoB:"Michoacán"},
   en:{
     rec:{kicker:"A hug that crosses borders",titulo:"Missing you from afar",
@@ -48,9 +48,9 @@ const T={
     abrazoOk:"Hug sent! 🤗 It reached {b}.",abrazoOkSin:"Hug sent! 🤗 It’s on its way.",
     cuenta:"days until we see each other",cuenta1:"day until we see each other 🥹",cuentaHoy:"We see each other today! 🥹",
     girar:"Spin!",resLbl:"You got:",resWa:"Tell them on WhatsApp",waMsg:"I won on my long-distance wheel: {p}! 💛 Love you.",
-    pie:"Made with ❤️ by Creaciones Orozco.",pieLink:"Make one for someone you miss",
+    pie:"Made with ❤️ by Creaciones Orozco™.",pieLink:"Make one for someone you miss",
     dmLbl:"Sample:",dmRec:"Missing you",dmFel:"Celebrate",dmOrder:"I want one →",
-    waOrder:"Hi! I’m interested in “Missing you from afar” from Creaciones Orozco 🌎💌",
+    waOrder:"Hi! I’m interested in “Missing you from afar™” from Creaciones Orozco™ 🌎💌",
     demoPara:"Mom",demoDe:"Karla",demoA:"Chicago",demoB:"Michoacán"}
 }[L];
 document.documentElement.lang=L;
@@ -64,7 +64,7 @@ const fmt=(s,v)=>s.replace(/\{(\w+)\}/g,(_,k)=>v[k]??"");
 function render(){
   const m=T[M];
   document.title=m.titulo+" 💌";
-  $("#kicker").textContent=m.kicker;$("#titulo").textContent=m.titulo;
+  $("#kicker").textContent=m.kicker;$("#titulo").textContent=m.titulo;{const tm=document.createElement("sup");tm.className="tm";tm.textContent="™";$("#titulo").appendChild(tm)}
   $("#mensaje").textContent=propio||m.msg;
   $("#firma").textContent=de?fmt(T.firma,{de}):"";
   $("#lblPara").textContent=T.para;$("#nPara").textContent=para||"—";

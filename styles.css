@@ -598,3 +598,7 @@ footer .script{font-size:1.8rem;color:var(--ink)}
   .bp-ico{font-size:1.4rem}
   .bp-go{padding:6px 14px;font-size:.85rem}
 }
+
+/* Marca comercial */
+.tm{font-family:"Outfit",sans-serif;font-weight:700;font-size:.32em;vertical-align:super;line-height:0;margin-left:.1em;letter-spacing:0}
+.marca .tm{font-size:.42em}

@@ -414,8 +414,8 @@ function validOrder(){
 function orderMessage(d){
   const it=ITEMS.find(i=>i.id===d.prod);
   const lab=L==="es"
-    ?{h:"¡Hola! Quiero hacer un pedido en Creaciones Orozco 🎁",p:"Creación",n:"Mi nombre",para:"Para",o:"Ocasión",i:"Idioma",f:"Fecha",x:"Detalles"}
-    :{h:"Hi! I’d like to place an order with Creaciones Orozco 🎁",p:"Design",n:"My name",para:"For",o:"Occasion",i:"Language",f:"Date",x:"Details"};
+    ?{h:"¡Hola! Quiero hacer un pedido en Creaciones Orozco™ 🎁",p:"Creación",n:"Mi nombre",para:"Para",o:"Ocasión",i:"Idioma",f:"Fecha",x:"Detalles"}
+    :{h:"Hi! I’d like to place an order with Creaciones Orozco™ 🎁",p:"Design",n:"My name",para:"For",o:"Occasion",i:"Language",f:"Date",x:"Details"};
   const idi={es:tx("o_es"),en:tx("o_en"),ambos:tx("o_ambos")}[d.idioma];
   const lines=[lab.h,"",`• ${lab.p}: ${it?it[L][0]+" ("+(it.desde?tx("desde")+" ":"")+money(it.price)+")":tx("o_otro")}`,`• ${lab.n}: ${d.nombre.trim()}`];
   if(d.para.trim())lines.push(`• ${lab.para}: ${d.para.trim()}`);
