@@ -4,7 +4,7 @@
 window.CO_CONFIG = {
   // Número de WhatsApp con código de país, solo dígitos. Ej.: "13125550123"
   // Si lo dejas vacío, WhatsApp abrirá el mensaje para que el cliente elija a quién enviarlo.
-  whatsapp: "",
+  whatsapp: "17372583742",
 
   // Correo (opcional). Si lo pones, el formulario de pedido ofrece "Enviar por correo".
   email: "",
