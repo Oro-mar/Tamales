@@ -602,3 +602,17 @@ footer .script{font-size:1.8rem;color:var(--ink)}
 /* Marca comercial */
 .tm{font-family:"Outfit",sans-serif;font-weight:700;font-size:.32em;vertical-align:super;line-height:0;margin-left:.1em;letter-spacing:0}
 .marca .tm{font-size:.42em}
+
+/* ===== TARJETAS PARA TODA OCASIÓN ===== */
+@media (min-width:700px){.oc-list{grid-template-columns:repeat(8,1fr)}}
+.todas{margin-top:56px}
+.ta-g{font-size:1.05rem;margin:22px 0 10px;color:var(--accent)}
+.ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:10px}
+@media (min-width:700px){.ta-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+@media (max-width:699px){.ta-card{min-height:92px;font-size:.88rem;padding:12px 6px}.ta-e{font-size:1.7rem}}
+.ta-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:104px;padding:14px 10px;border-radius:18px;
+  background:linear-gradient(160deg,var(--t1),var(--t2));color:var(--tink);text-decoration:none;font-weight:700;text-align:center;line-height:1.2;
+  box-shadow:0 6px 18px rgba(40,10,25,.16);transition:transform .2s,box-shadow .2s}
+.ta-card:hover,.ta-card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 26px rgba(40,10,25,.26)}
+.ta-e{font-size:2rem;line-height:1}
+.ta-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;justify-content:center}

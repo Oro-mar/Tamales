@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tienes una tarjeta 💌</title>
+<meta name="description" content="Tarjetas digitales para toda ocasión: aniversarios, graduaciones, XV años, bodas, bautizos, bienvenida al bebé, condolencias, aniversario luctuoso y más. Hecho por Creaciones Orozco™.">
+<meta name="theme-color" content="#2B0A1C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Creaciones Orozco">
+<meta property="og:url" content="https://creaciones-orozco.onrender.com/tarjeta.html">
+<meta property="og:title" content="Alguien pensó en ti 💌">
+<meta property="og:description" content="Te mandaron una tarjeta especial. Ábrela.">
+<meta property="og:image" content="https://creaciones-orozco.onrender.com/img/og-tarjeta.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://creaciones-orozco.onrender.com/img/og-tarjeta.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tarjeta.css">
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+<div class="demo-bar" id="demoBar" hidden>
+  <label class="dm-sel"><span id="dmLbl"></span> <select id="dmSel"></select></label>
+  <a class="dm-order" id="dmOrder" target="_blank" rel="noopener"></a>
+</div>
+
+<!-- Selector de ocasiones (tarjeta.html sin ?o=) -->
+<main class="wrap elegir" id="elegir" hidden>
+  <header class="head">
+    <p class="kicker" id="elKicker"></p>
+    <h1 class="script" id="elTitulo"></h1>
+    <p class="sub" id="elSub"></p>
+  </header>
+  <h2 class="grupo" id="elG1"></h2>
+  <div class="oc-grid" id="elCelebrar"></div>
+  <h2 class="grupo" id="elG2"></h2>
+  <div class="oc-grid" id="elAcompanar"></div>
+  <div class="el-mas">
+    <a class="btn" href="distancia.html" id="elDist"></a>
+    <a class="btn wa" id="elOrder" target="_blank" rel="noopener"></a>
+  </div>
+  <footer class="pie"><a href="./" id="elHome"></a></footer>
+</main>
+
+<div class="sobre" id="sobre" hidden>
+  <button type="button" class="sobre-btn" id="sobreBtn">
+    <span class="env" aria-hidden="true"><span class="env-flap"></span><span class="env-heart" id="sobreEmo"></span></span>
+    <span class="sobre-para" id="sobrePara"></span>
+    <span class="sobre-tap" id="sobreTap"></span>
+  </button>
+</div>
+
+<main class="wrap" id="tarjeta" hidden>
+  <header class="head">
+    <div class="emo-big" id="emoBig" aria-hidden="true"></div>
+    <p class="kicker" id="kicker"></p>
+    <h1 class="script" id="titulo"></h1>
+    <p class="sub" id="sub" hidden></p>
+    <p class="de-para" id="dePara"><span id="lblPara"></span> <b id="nPara"></b> · <span id="lblDe"></span> <b id="nDe"></b></p>
+  </header>
+
+  <section class="carta">
+    <p id="mensaje"></p>
+    <p class="firma" id="firma"></p>
+  </section>
+
+  <section class="cuenta" id="cuenta" hidden><span class="num" id="cuentaNum"></span><span id="cuentaTxt"></span></section>
+
+  <section class="caja accion">
+    <h2 id="accionT"></h2>
+    <p id="accionP"></p>
+    <button type="button" class="celebrar" id="btnConfeti" hidden></button>
+    <button type="button" class="presionar" id="btnHold" hidden>
+      <span class="vela" id="velaArt" aria-hidden="true" hidden><span class="llama"></span><span class="cera"></span></span>
+      <span class="ab-emo" id="holdEmo" aria-hidden="true">🤗</span>
+      <span class="ab-lbl" id="holdLbl"></span>
+    </button>
+    <p class="ok" id="accionOk" aria-live="polite" hidden></p>
+  </section>
+
+  <section class="caja" id="recuerdosBox" hidden>
+    <h2 id="recuerdosT"></h2>
+    <ul class="recuerdos" id="recuerdos"></ul>
+  </section>
+
+  <section class="caja" id="ruletaBox" hidden>
+    <h2 id="ruletaT"></h2>
+    <p id="ruletaP"></p>
+    <div class="wheel-stage">
+      <div class="pointer" aria-hidden="true"></div>
+      <svg id="wheel" viewBox="0 0 300 300" role="img"></svg>
+      <button type="button" class="spin" id="spinBtn"></button>
+    </div>
+    <div class="result" id="result" aria-live="polite" hidden>
+      <span class="script" id="resLbl"></span>
+      <strong id="prize"></strong>
+      <a class="btn wa" id="resWa" target="_blank" rel="noopener"></a>
+    </div>
+  </section>
+
+  <section class="caja responder" id="responderBox">
+    <a class="btn wa" id="responder" target="_blank" rel="noopener"></a>
+  </section>
+
+  <footer class="pie">
+    <p id="pieTxt"></p>
+    <a href="./" id="pieLink"></a>
+  </footer>
+</main>
+
+<div class="lluvia" id="lluvia" aria-hidden="true"></div>
+<script src="config.js"></script>
+<script src="ocasiones.js"></script>
+<script src="tarjeta.js"></script>
+</body>
+</html>

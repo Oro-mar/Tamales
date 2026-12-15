@@ -41,6 +41,28 @@ Ejemplo:
 `https://creaciones-orozco.onrender.com/distancia.html?t=fel&para=Abuelita%20Rosa&de=Tu%20nieta%20Ana&a=Chicago&b=Guadalajara&v=2027-02-14`
 (los espacios se escriben `%20`; WhatsApp también los acepta si pegas el enlace desde el navegador).
 
+## Tarjetas para toda ocasión (`tarjeta.html`)
+
+`tarjeta.html` sin datos muestra el **selector** de las 12 ocasiones (textos y colores en `ocasiones.js`):
+aniversario, graduación, XV años, boda, bautizo, primera comunión, bebé, jubilación,
+que te mejores, gracias, condolencias y aniversario luctuoso.
+`tarjeta.html?o=graduacion` muestra esa tarjeta como **muestra**.
+
+| Dato | Qué es | Ejemplo |
+|---|---|---|
+| `o` | Ocasión: `aniversario`, `graduacion`, `xv`, `boda`, `bautizo`, `comunion`, `bebe`, `jubilacion`, `mejorate`, `gracias`, `pesame`, `luctuoso` | `o=luctuoso` |
+| `para` | Para quién (activa el modo personalizado) | `para=Familia Ramírez` |
+| `de` | De quién | `de=Tus compadres` |
+| `quien` | Aniversario luctuoso: a quién se recuerda | `quien=Don José` |
+| `n` | Aniversario luctuoso: tiempo que ha pasado | `n=5 años` |
+| `v` | Fecha del evento (cuenta regresiva) | `v=2027-06-20` |
+| `m` | Mensaje propio (si no, usa el de la ocasión) | `m=Te queremos…` |
+| `w` | WhatsApp de quien lo manda (para que le respondan) | `w=13125550123` |
+| `lang` | `en` para inglés | `lang=en` |
+
+Ejemplo:
+`https://creaciones-orozco.onrender.com/tarjeta.html?o=luctuoso&para=Familia%20Ram%C3%ADrez&quien=Don%20Jos%C3%A9&n=5%20a%C3%B1os&de=Tus%20compadres`
+
 ## Cómo editar
 
 | Qué quieres cambiar | Archivo |

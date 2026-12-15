@@ -58,6 +58,7 @@ $("#seasonX").addEventListener("click",()=>{if(SEASON)store.set("co_season_x",SE
 /* ---------- Ocasiones ---------- */
 $("#ocList").addEventListener("click",e=>{
   const b=e.target.closest(".oc");if(!b)return;
+  if(b.dataset.oc==="toda"){$("#ocasiones").scrollIntoView({behavior:smooth()});return}
   if(b.dataset.oc==="negocios"){setFilter("negocios");$("#muestras").scrollIntoView({behavior:smooth()});return}
   openItem(b.dataset.oc);
 });
@@ -459,7 +460,7 @@ function applyLang(l){
   $("#wheel").setAttribute("aria-label",l==="es"?"Ruleta de premios":"Prize wheel");
   const hero=["mama","amor","taco"];if(SEASON&&!hero.includes(SEASON.s.item))hero[1]=SEASON.s.item;
   $("#heroPhones").innerHTML=hero.map(pantalla).join("");
-  renderSeason();renderBiz();$("#lejosPhone").innerHTML=pantalla("lejos");$("#anPhone").innerHTML=pantalla("pan");renderGrid();buildProdOptions();updateSummary();drawWheel();renderPresets();paintGift();fillModal();renderFAQ();
+  renderSeason();renderBiz();$("#lejosPhone").innerHTML=pantalla("lejos");renderTodas();$("#anPhone").innerHTML=pantalla("pan");renderGrid();buildProdOptions();updateSummary();drawWheel();renderPresets();paintGift();fillModal();renderFAQ();
   if(!$("#panelK").hidden)renderCal();
 }
 $$(".lang button").forEach(b=>b.addEventListener("click",()=>applyLang(b.dataset.l)));
@@ -481,6 +482,18 @@ const topBtn=$("#topBtn");
 topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:smooth()}));
 function onScroll(){const y=scrollY;$("#nav").classList.toggle("scrolled",y>10);topBtn.hidden=y<700;document.body.classList.toggle("past-hero",y>innerHeight*.6)}
 addEventListener("scroll",onScroll,{passive:true});onScroll();
+function renderTodas(){
+  const OC=window.CO_OCASIONES||[];
+  const tile=o=>{const a=document.createElement("a");a.className="ta-card";a.target="_blank";a.rel="noopener";
+    a.href="tarjeta.html?o="+o.id+(L==="en"?"&lang=en":"");
+    a.style.setProperty("--t1",o.tema.c1);a.style.setProperty("--t2",o.tema.c2);a.style.setProperty("--tink",o.tema.ink);
+    const e=document.createElement("span");e.className="ta-e";e.textContent=o.emo;
+    const n=document.createElement("span");n.textContent=o[L].nombre;a.append(e,n);return a};
+  $("#taCelebrar").replaceChildren(...OC.filter(o=>o.g==="celebrar").map(tile));
+  $("#taAcompanar").replaceChildren(...OC.filter(o=>o.g!=="celebrar").map(tile));
+  $("#taTodas").href="tarjeta.html"+(L==="en"?"?lang=en":"");
+}
+$("#taPedir").addEventListener("click",()=>openItem("toda"));
 $("#lejosPedir").addEventListener("click",()=>openItem("distancia"));
 $("#negVer").addEventListener("click",()=>{setFilter("negocios");$("#muestras").scrollIntoView({behavior:smooth()})});
 if("IntersectionObserver" in window){
