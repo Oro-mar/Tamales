@@ -1,3 +1,5 @@
+/* Dentro de un marco (vista previa), los enlaces a páginas propias se abren en el mismo marco */
+if(window.self!==window.top)document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[target=_blank]");if(a&&a.origin===location.origin)a.removeAttribute("target")},true);
 (function(){
 "use strict";
 const CFG=window.CO_CONFIG||{}, P=window.CO_SCREENS, ITEMS=window.CO_ITEMS, INC=window.CO_INCLUDES, T=window.CO_T,

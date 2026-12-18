@@ -1,3 +1,5 @@
+/* Dentro de un marco (vista previa), los enlaces a páginas propias se abren en el mismo marco */
+if(window.self!==window.top)document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[target=_blank]");if(a&&a.origin===location.origin)a.removeAttribute("target")},true);
 /* Te recuerdo en la distancia — Creaciones Orozco
    Enlace personalizado (todos opcionales):
    ?t=rec|fel  modelo: "Te recuerdo" o "Felicitándote"
