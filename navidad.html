@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz Navidad · Creaciones Orozco™</title>
+<meta name="claude:search" content="Tarjeta digital de Navidad y Año Nuevo de Creaciones Orozco™. Se abre como un sobre dorado con nieve, muestra un árbol navideño, una cuenta regresiva para el 2027 y un cupón de regalo que se destapa al tocar la caja. Tiene un mensaje general para familia, amigos y clientes, y un botón para compartirla por WhatsApp; en español e inglés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida, familiar, festiva sin exagerar.
+   IDEA: una tarjeta de papel dentro de un sobre dorado, sellado con lacre vino.
+   PICTURE: el sobre que se abre; después, un árbol con esferas y estrella.
+   COLOUR and TYPE: vino de la marca, verde pino, oro; Great Vibes + Playfair + Outfit.
+   LAYOUT: pantalla del sobre, luego la tarjeta en una columna. */
+:root{--vino:#5A1838;--vino-d:#3F0F27;--pino:#1F5C46;--pino-l:#2E7A5C;--oro:#B8893A;--oro-l:#E4C47E;--rojo:#C8344F;--papel:#FFF8F1;--ink:#2E0F20;--soft:#7A5566;--line:#EEDCCB;
+  color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--vino-d);color:var(--ink);font:16.5px/1.55 "Outfit",system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.1}
+.script{font-family:"Great Vibes","Snell Roundhand","Brush Script MT",cursive;font-weight:400}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--oro-l);outline-offset:3px;border-radius:10px}
+
+#nieve{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+#nieve i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;animation:cae linear infinite}
+@keyframes cae{to{transform:translate3d(var(--dx),105vh,0)}}
+
+.lang{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:40;display:flex;background:rgba(63,15,39,.82);border:1px solid rgba(228,196,126,.5);border-radius:999px;padding:3px;backdrop-filter:blur(6px)}
+.lang button{border:0;background:none;color:#FBE3EA;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--oro-l);color:var(--vino-d)}
+
+/* Sobre */
+.portada{min-height:100svh;display:grid;place-items:center;text-align:center;padding:70px 18px 40px;background:radial-gradient(circle at 50% 35%,#7A2550,var(--vino-d) 70%);color:#FFF4F7;position:relative}
+.portada .de{font-size:.95rem;color:#F3CFDA;letter-spacing:.02em}
+.portada .para{font-size:clamp(2.6rem,11vw,3.8rem);color:var(--oro-l);line-height:1.1;margin:2px 0 26px}
+.sobre{width:min(330px,82vw);aspect-ratio:1.45;position:relative;margin:0 auto;cursor:pointer;border:0;padding:0;background:none;perspective:900px;display:block}
+.sobre .atras{position:absolute;inset:0;background:#C99D4E;border-radius:12px}
+.sobre .carta{position:absolute;left:7%;right:7%;top:8%;bottom:6%;background:var(--papel);border-radius:8px;display:grid;place-items:center;transition:transform .7s .45s cubic-bezier(.3,1.3,.5,1);z-index:1}
+.sobre .carta .script{font-size:2.1rem;color:var(--vino)}
+.sobre .frente{position:absolute;inset:0;background:linear-gradient(180deg,#F0D48F,#E4C47E);border-radius:12px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);z-index:2;box-shadow:inset 0 -10px 20px rgba(0,0,0,.06)}
+.sobre .solapa{position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(180deg,#D9B465,#CFA654);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s,z-index 0s .3s;z-index:3}
+.sobre .lacre{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8A2A52,var(--vino));color:var(--oro-l);display:grid;place-items:center;z-index:4;box-shadow:0 4px 10px rgba(0,0,0,.35);font-family:"Great Vibes",cursive;font-size:1.6rem;transition:opacity .3s}
+.sobre:hover .lacre{transform:translate(-50%,-50%) scale(1.06)}
+.abierto .solapa{transform:rotateX(180deg);z-index:0}
+.abierto .lacre{opacity:0}
+.abierto .carta{transform:translateY(-46%)}
+.toca{margin-top:28px;display:inline-flex;align-items:center;gap:8px;background:var(--oro-l);color:var(--vino-d);border:0;border-radius:999px;padding:14px 26px;font-weight:700;cursor:pointer;min-height:48px;box-shadow:0 10px 24px rgba(0,0,0,.3);animation:late 2.4s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.05)}}
+
+/* Tarjeta */
+main{background:var(--papel);position:relative}
+.cerrado main{display:none}
+.band{padding:clamp(36px,6vw,64px) max(5vw,18px)}
+.col{max-width:640px;margin:0 auto;text-align:center}
+.arbol{width:min(250px,64vw);margin:0 auto 6px;display:block;filter:drop-shadow(0 14px 18px rgba(31,92,70,.25))}
+.arbol .bola{animation:brilla 2.6s ease-in-out infinite}
+.arbol .bola:nth-of-type(2n){animation-delay:1.3s}
+@keyframes brilla{50%{opacity:.55}}
+.feliz{font-size:clamp(3.4rem,15vw,5.2rem);color:var(--vino);line-height:1}
+.y{font-family:"Playfair Display",serif;font-style:italic;font-weight:600;font-size:clamp(1.35rem,5vw,1.8rem);color:var(--pino)}
+.ano{display:inline-block;margin-top:8px;font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(2.4rem,11vw,3.4rem);color:var(--oro);letter-spacing:.04em;line-height:1}
+.msg{max-width:50ch;margin:20px auto 0;color:#4A2A38;font-size:1.08rem}
+.firma-msg{margin-top:16px;color:var(--soft)}
+.firma-msg .script{display:block;font-size:2.2rem;color:var(--vino);line-height:1.1}
+.adorno{width:160px;height:20px;margin:22px auto 0;display:block}
+
+.cuenta{background:var(--pino);color:#F2FFF8}
+.cuenta h2{font-size:clamp(1.6rem,6vw,2.2rem)}
+.cuenta .script{font-size:2rem;color:var(--oro-l);display:block;line-height:1}
+.reloj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:440px;margin:20px auto 0}
+.reloj div{background:rgba(255,255,255,.1);border:1px solid rgba(228,196,126,.4);border-radius:16px;padding:12px 4px}
+.reloj b{display:block;font-family:"Playfair Display",serif;font-size:clamp(1.7rem,7vw,2.4rem);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.reloj span{font-size:.8rem;color:#CDEBDD}
+.yallego{font-family:"Playfair Display",serif;font-size:1.6rem;margin-top:16px;color:var(--oro-l)}
+
+.regalo h2{font-size:clamp(1.6rem,6vw,2.2rem);color:var(--vino)}
+.regalo .sub{color:var(--soft);margin:8px auto 0;max-width:42ch}
+.caja{margin:22px auto 0;width:150px;height:150px;border:0;background:none;cursor:pointer;position:relative;display:block;padding:0}
+.caja .base{position:absolute;left:12px;right:12px;bottom:0;height:96px;background:var(--rojo);border-radius:8px;box-shadow:0 12px 22px rgba(200,52,79,.3)}
+.caja .tapa{position:absolute;left:4px;right:4px;top:30px;height:30px;background:#B32644;border-radius:6px;transition:transform .5s;transform-origin:left bottom}
+.caja .cinta1{position:absolute;left:50%;width:20px;margin-left:-10px;top:30px;bottom:0;background:var(--oro-l)}
+.caja .mono{position:absolute;left:50%;top:4px;transform:translateX(-50%);font-size:2.2rem;line-height:1;color:var(--oro-l)}
+.caja:hover .tapa{transform:rotate(-6deg) translateY(-4px)}
+.caja.abre .tapa{transform:rotate(-28deg) translate(-10px,-26px)}
+.caja.abre{animation:none}
+.caja:not(.abre){animation:salta 2.2s ease-in-out infinite}
+@keyframes salta{0%,70%,100%{transform:none}80%{transform:translateY(-8px) rotate(-3deg)}90%{transform:translateY(0) rotate(3deg)}}
+.cupon{display:none;margin:22px auto 0;max-width:360px;background:#fff;border:2px dashed var(--oro);border-radius:20px;padding:20px 18px;box-shadow:0 14px 30px rgba(90,24,56,.12)}
+.cupon.ver{display:block;animation:sube .5s ease-out}
+@keyframes sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cupon .pct{font-family:"Playfair Display",serif;font-weight:700;font-size:3.2rem;color:var(--vino);line-height:1}
+.cupon .que{font-weight:700;margin-top:4px}
+.cupon .codigo{display:inline-block;margin-top:12px;font-weight:700;font-size:1.2rem;letter-spacing:.08em;background:var(--papel);border:1.5px solid var(--line);border-radius:10px;padding:6px 14px;color:var(--pino)}
+.cupon .vig{color:var(--soft);font-size:.88rem;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font-weight:700;text-decoration:none;cursor:pointer;min-height:46px;background:var(--vino);color:#FFF4F7}
+.btn.oro{background:var(--oro-l);color:var(--vino-d)}
+.btn.wa{background:#1FA855;color:#fff}
+.fila{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+
+.temporada{background:#F7EADF}
+.temporada h2{font-size:clamp(1.6rem,6vw,2.2rem);color:var(--vino)}
+.temporada .sub{color:var(--soft);margin:8px auto 0;max-width:46ch}
+.tres{display:grid;gap:12px;margin-top:20px}
+@media (min-width:620px){.tres{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tres a{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 14px;text-decoration:none;color:inherit;display:grid;gap:4px;transition:transform .2s}
+.tres a:hover{transform:translateY(-4px)}
+.tres .ic{font-size:2rem}
+.tres h3{font-size:1.15rem}
+.tres p{margin:0;color:var(--soft);font-size:.92rem}
+
+.comparte{background:var(--vino);color:#FFF4F7}
+.comparte h2{font-size:clamp(1.6rem,6vw,2.2rem)}
+.comparte .script{font-size:2rem;color:var(--oro-l);display:block;line-height:1}
+.comparte .sub{color:#F3CFDA;margin:8px auto 0;max-width:44ch}
+.campo{max-width:380px;margin:20px auto 0;text-align:left}
+.campo label{display:block;font-weight:700;margin-bottom:6px}
+.campo input{width:100%;font:inherit;font-size:16px;padding:13px 16px;border-radius:14px;border:2px solid rgba(228,196,126,.6);background:#FFF8F1;color:var(--ink)}
+.campo small{display:block;color:#F3CFDA;margin-top:6px}
+.ok{min-height:1.4em;margin-top:8px;color:var(--oro-l);font-weight:700}
+
+.envia-flota{position:fixed;left:12px;bottom:0;margin-bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:8px;border:2px solid #fff;background:#1FA855;color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.35);min-height:48px}
+.envia-flota[hidden]{display:none}
+.portada .enviar-link{display:block;margin:16px auto 0;background:none;border:0;color:#FBE3EA;text-decoration:underline;font-weight:700;cursor:pointer;padding:8px;min-height:44px}
+.comparte{scroll-margin-top:20px}
+.comparte.destaca .campo input{box-shadow:0 0 0 4px rgba(228,196,126,.7)}
+/* Firma Creaciones Orozco™ */
+.co-firma{all:initial;display:block;box-sizing:border-box;width:100%;padding:22px 18px calc(24px + env(safe-area-inset-bottom,0px));background:#3F0F27;color:#FFF4F7;font:15px/1.5 "Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+.co-firma .co-h{display:block;font-size:12px;color:#D8B7C6}
+.co-firma .co-m{display:block;font-family:"Great Vibes",cursive;font-size:32px;line-height:1.15;color:#E4C47E}
+.co-firma .co-p{margin:4px auto 14px;max-width:40ch;color:#F3CFDA;font-size:14px}
+.co-firma .co-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.co-firma a{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none}
+.co-firma .co-v{background:#E4C47E;color:#3F0F27}
+.co-firma .co-w{background:#1FA855;color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#nieve{display:none}}
+</style>
+</head>
+<body class="cerrado">
+<div id="nieve" aria-hidden="true"></div>
+<a class="envia-flota" id="enviaFlota" target="_blank" rel="noopener" data-t="flota"></a>
+<div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button></div>
+
+<header class="portada" id="portada">
+  <div>
+    <div class="de" data-t="tienes"></div>
+    <div class="para script" id="paraNombre"></div>
+    <button class="sobre" id="sobre" aria-label="Abrir la tarjeta">
+      <span class="atras"></span>
+      <span class="carta"><span class="script" data-t="feliz_c"></span></span>
+      <span class="frente"></span>
+      <span class="solapa"></span>
+      <span class="lacre">CO</span>
+    </button>
+    <button class="toca" id="toca" data-t="abrir"></button>
+  </div>
+</header>
+
+<main id="tarjeta">
+  <section class="band">
+    <div class="col">
+      <svg class="arbol" viewBox="0 0 200 240" aria-hidden="true">
+        <rect x="88" y="200" width="24" height="30" rx="4" fill="#7A4A2A"/>
+        <polygon points="100,40 40,120 160,120" fill="#2E7A5C"/>
+        <polygon points="100,80 28,165 172,165" fill="#256A50"/>
+        <polygon points="100,120 16,208 184,208" fill="#1F5C46"/>
+        <path d="M58 112 Q100 128 142 104 M44 158 Q100 176 158 148 M30 200 Q100 220 172 190" stroke="#E4C47E" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle class="bola" cx="78" cy="102" r="7" fill="#C8344F"/>
+        <circle class="bola" cx="124" cy="112" r="7" fill="#E4C47E"/>
+        <circle class="bola" cx="62" cy="150" r="8" fill="#E4C47E"/>
+        <circle class="bola" cx="112" cy="160" r="8" fill="#C8344F"/>
+        <circle class="bola" cx="146" cy="146" r="7" fill="#FFF4F7"/>
+        <circle class="bola" cx="48" cy="194" r="8" fill="#FFF4F7"/>
+        <circle class="bola" cx="92" cy="204" r="8" fill="#E4C47E"/>
+        <circle class="bola" cx="140" cy="196" r="8" fill="#C8344F"/>
+        <polygon points="100,14 106,30 123,30 109,40 114,56 100,46 86,56 91,40 77,30 94,30" fill="#E4C47E" stroke="#B8893A" stroke-width="1.5"/>
+      </svg>
+      <h1><span class="feliz script" data-t="feliz"></span></h1>
+      <div class="y" data-t="y"></div>
+      <div class="ano">2027</div>
+      <p class="msg" id="msg"></p>
+      <div class="firma-msg"><span data-t="conCarino"></span><span class="script">Creaciones Orozco™</span></div>
+      <svg class="adorno" viewBox="0 0 160 20" aria-hidden="true" fill="none" stroke="#B8893A" stroke-width="1.4"><path d="M2 10h56M102 10h56"/><path d="M80 2l5 8-5 8-5-8z" fill="#B8893A"/><circle cx="66" cy="10" r="2" fill="#B8893A"/><circle cx="94" cy="10" r="2" fill="#B8893A"/></svg>
+    </div>
+  </section>
+
+  <section class="band cuenta">
+    <div class="col">
+      <span class="script" data-t="cu_s"></span>
+      <h2 data-t="cu_t"></h2>
+      <div class="reloj" id="reloj">
+        <div><b id="rd">0</b><span data-t="dias"></span></div>
+        <div><b id="rh">0</b><span data-t="horas"></span></div>
+        <div><b id="rm">0</b><span data-t="min"></span></div>
+        <div><b id="rs">0</b><span data-t="seg"></span></div>
+      </div>
+      <div class="yallego" id="yallego" hidden data-t="yallego"></div>
+    </div>
+  </section>
+
+  <section class="band regalo">
+    <div class="col">
+      <h2 data-t="re_t"></h2>
+      <p class="sub" data-t="re_p"></p>
+      <button class="caja" id="caja" aria-expanded="false" aria-controls="cupon" aria-label="Abrir el regalo">
+        <span class="base"></span><span class="cinta1"></span><span class="tapa"></span><span class="mono" aria-hidden="true">❦</span>
+      </button>
+      <div class="cupon" id="cupon">
+        <div class="pct">10%</div>
+        <div class="que" data-t="cp_que"></div>
+        <div class="codigo">NAVIDAD10</div>
+        <div class="vig" data-t="cp_vig"></div>
+        <div class="fila"><button class="btn oro" id="copiaCod" data-t="cp_copia"></button><a class="btn wa" id="usaCod" target="_blank" rel="noopener" data-t="cp_usa"></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band temporada">
+    <div class="col">
+      <h2 data-t="te_t"></h2>
+      <p class="sub" data-t="te_p"></p>
+      <div class="tres">
+        <a class="web" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🎄</span><h3 data-t="t1"></h3><p data-t="t1p"></p></a>
+        <a class="web" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💌</span><h3 data-t="t2"></h3><p data-t="t2p"></p></a>
+        <a class="web" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🎟️</span><h3 data-t="t3"></h3><p data-t="t3p"></p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band comparte" id="comparte">
+    <div class="col">
+      <span class="script" data-t="co_s"></span>
+      <h2 data-t="co_t"></h2>
+      <p class="sub" data-t="co_p"></p>
+      <div class="fila">
+        <a class="btn wa" id="enviaWa" target="_blank" rel="noopener" data-t="co_wa"></a>
+        <button class="btn oro" id="copiaLiga" data-t="co_copia"></button>
+      </div>
+      <div class="ok" id="ok" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <footer class="co-firma" id="coFirma"></footer>
+</main>
+
+<script>
+{
+const TEL="17372583742"; // WhatsApp de negocio con código de país, solo dígitos
+const WEB=new URL("./",location.href).href;
+const ESTA=new URL("navidad.html",location.href).href; // enlace de esta tarjeta
+const T={
+  es:{irEnviar:"✍️ ¿Quieres enviarla? Escribe el nombre aquí",flota:"💬 Compartir",tienes:"Tienes una tarjeta de Creaciones Orozco™",abrir:"💌 Toca para abrir",feliz_c:"Para ti",
+    feliz:"Feliz Navidad",y:"y un próspero Año Nuevo",conCarino:"Con todo mi cariño,",
+    msg:()=>`Que esta Navidad llene tu hogar de paz, amor y alegría, y que el 2027 te traiga salud, prosperidad y muchos motivos para sonreír. Gracias por ser parte de este año. ¡Felices fiestas!`,
+    cu_s:"ya casi",cu_t:"Faltan para el 2027",dias:"días",horas:"horas",min:"min",seg:"seg",yallego:"¡Feliz Año Nuevo 2027! 🎆",
+    re_t:"Un regalito para ti 🎁",re_p:"Toca la caja y descubre tu sorpresa de Navidad.",
+    cp_que:"de descuento en tu primera creación",cp_vig:"Válido hasta el 31 de enero de 2027 · Calendarios, tarjetas o cupones digitales",cp_copia:"📋 Copiar código",cp_usa:"💬 Usarlo ahora",cp_ok:"✓ Código copiado",
+    te_t:"Esta temporada, regala sorpresas",te_p:"Detalles digitales que llegan al instante a cualquier parte del mundo, sin envíos ni esperas.",
+    t1:"Calendarios digitales",t1p:"Una puertita nueva cada día.",t2:"Tarjetas digitales",t2p:"Con mensaje, fotos y ruleta de regalos.",t3:"Cupones de descuento",t3p:"Para regalar o para tu negocio.",
+    co_s:"comparte la alegría",co_t:"Compártela con quien tú quieras",co_p:"¿Te gustó? Toca el botón verde y elige a quién enviarla en WhatsApp: familia, amigos o clientes.",
+    co_l:"Nombre de quien la recibe",co_h:"Por ejemplo: Tía Lupe, Abuelita, Familia Pérez",co_wa:"💬 Enviar por WhatsApp",co_copia:"🔗 Copiar enlace",co_ok:"✓ Enlace copiado, ya puedes pegarlo",
+    waTxt:(n,l)=>`🎄 ¡Te mando esta tarjeta de Navidad y Año Nuevo! Ábrela aquí ✨\n${l}\n\n🎁 Hecha por Creaciones Orozco™: calendarios, tarjetas y cupones digitales. Pide la tuya aquí 👉 ${WEB}`,
+    usaTxt:"¡Hola! Quiero usar mi cupón NAVIDAD10 de 10% de descuento 🎁",
+    co_fh:"Hecho con cariño por",co_fp:"Calendarios, tarjetas y cupones digitales para regalar o para tu negocio. ¿Quieres uno así?",co_fv:"Ver más diseños →",co_fw:"💬 Pedir por WhatsApp",co_fm:"¡Hola! Vi la tarjeta navideña de Creaciones Orozco™ y quiero una 😊"},
+  en:{irEnviar:"✍️ Want to send it? Type the name here",flota:"💬 Share",tienes:"You have a card from Creaciones Orozco™",abrir:"💌 Tap to open",feliz_c:"For you",
+    feliz:"Merry Christmas",y:"and a Happy New Year",conCarino:"With all my love,",
+    msg:()=>`May this Christmas fill your home with peace, love and joy, and may 2027 bring you health, prosperity and many reasons to smile. Thank you for being part of this year. Happy holidays!`,
+    cu_s:"almost there",cu_t:"Countdown to 2027",dias:"days",horas:"hours",min:"min",seg:"sec",yallego:"Happy New Year 2027! 🎆",
+    re_t:"A little gift for you 🎁",re_p:"Tap the box to discover your Christmas surprise.",
+    cp_que:"off your first creation",cp_vig:"Valid until January 31, 2027 · Digital calendars, cards or coupons",cp_copia:"📋 Copy code",cp_usa:"💬 Use it now",cp_ok:"✓ Code copied",
+    te_t:"This season, give surprises",te_p:"Digital gifts that arrive instantly anywhere in the world, no shipping, no waiting.",
+    t1:"Digital calendars",t1p:"A new little door every day.",t2:"Digital cards",t2p:"With a message, photos and a gift wheel.",t3:"Discount coupons",t3p:"To give as gifts or for your business.",
+    co_s:"share the joy",co_t:"Share it with anyone you like",co_p:"Liked it? Tap the green button and choose who gets it on WhatsApp: family, friends or customers.",
+    co_l:"Recipient’s name",co_h:"For example: Aunt Lupe, Grandma, The Smith Family",co_wa:"💬 Send on WhatsApp",co_copia:"🔗 Copy link",co_ok:"✓ Link copied, ready to paste",
+    waTxt:(n,l)=>`🎄 Sending you this Christmas & New Year card! Open it here ✨\n${l}\n\n🎁 Made by Creaciones Orozco™: digital calendars, cards and coupons. Get yours here 👉 ${WEB}`,
+    usaTxt:"Hi! I’d like to use my NAVIDAD10 coupon for 10% off 🎁",
+    co_fh:"Made with love by",co_fp:"Digital calendars, cards and coupons for gifts or your business. Want one like this?",co_fv:"See more designs →",co_fw:"💬 Order on WhatsApp",co_fm:"Hi! I saw the Creaciones Orozco™ Christmas card and I want one 😊"}
+};
+let L="es";
+
+// Nombre desde el enlace: ...#Tia-Lupe
+function deHash(){
+  let h="";try{h=decodeURIComponent(location.hash.slice(1));}catch(e){h=location.hash.slice(1);}
+  return h.replace(/[-_]+/g," ").replace(/\s+/g," ").trim().slice(0,40);
+}
+function aHash(n){
+  return n.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9 ]+/g,"").trim().replace(/\s+/g,"-");
+}
+let NOMBRE="";
+const base=()=>ESTA||location.href.split("#")[0];
+const ligaPara=n=>{const h=aHash(n);return base()+(h?"#"+h:"");};
+
+const $=id=>document.getElementById(id);
+function pinta(){
+  const t=T[L];
+  document.documentElement.lang=L;
+  document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=t[el.dataset.t];if(typeof v==="string")el.textContent=v;});
+  $("paraNombre").textContent=NOMBRE||(L==="es"?"Feliz Navidad":"Merry Christmas");
+  $("msg").textContent=t.msg(NOMBRE);
+  document.querySelectorAll("a.web").forEach(a=>a.href=WEB);
+  $("usaCod").href=`https://wa.me/${TEL}?text=${encodeURIComponent(t.usaTxt)}`;
+  actualizaEnvio();
+  document.title=L==="es"?"Feliz Navidad · Creaciones Orozco™":"Merry Christmas · Creaciones Orozco™";
+  $("coFirma").innerHTML=`<span class="co-h">${t.co_fh}</span><span class="co-m">Creaciones Orozco™</span><p class="co-p">${t.co_fp}</p><div class="co-b"><a class="co-v" href="${WEB}" target="_blank" rel="noopener">${t.co_fv}</a>${TEL?`<a class="co-w" href="https://wa.me/${TEL}?text=${encodeURIComponent(t.co_fm)}" target="_blank" rel="noopener">${t.co_fw}</a>`:""}</div>`;
+}
+function actualizaEnvio(){
+  const h="https://wa.me/?text="+encodeURIComponent(T[L].waTxt("",ligaPara("")));
+  $("enviaWa").href=h;$("enviaFlota").href=h;
+}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;pinta();});
+
+// Abrir el sobre
+let abierto=false;
+function abrir(){
+  if(abierto)return;abierto=true;
+  $("sobre").classList.add("abierto");
+  const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  setTimeout(()=>{document.body.classList.remove("cerrado");$("tarjeta").scrollIntoView({behavior:rm?"auto":"smooth"});},rm?0:1300);
+}
+$("sobre").onclick=abrir;$("toca").onclick=abrir;
+const obsComparte=new IntersectionObserver(es=>{$("enviaFlota").hidden=es[0].isIntersecting;});
+obsComparte.observe($("comparte"));
+
+// Regalo
+$("caja").onclick=e=>{const c=e.currentTarget;c.classList.add("abre");c.setAttribute("aria-expanded","true");$("cupon").classList.add("ver");};
+async function copiar(txt,btn,okTxt,volver){
+  try{await navigator.clipboard.writeText(txt);if(btn){btn.textContent=okTxt;setTimeout(()=>btn.textContent=volver(),2000);}return true;}catch(e){return false;}
+}
+$("copiaCod").onclick=e=>copiar("NAVIDAD10",e.currentTarget,T[L].cp_ok,()=>T[L].cp_copia);
+$("copiaLiga").onclick=async()=>{
+  const ok=await copiar(ligaPara(""));
+  $("ok").textContent=ok?T[L].co_ok:ligaPara("");
+};
+
+// Cuenta regresiva (hora local)
+const META=new Date(2027,0,1,0,0,0);
+const dos=n=>String(n).padStart(2,"0");
+function tic(){
+  let d=META-new Date();
+  if(d<=0){$("reloj").hidden=true;$("yallego").hidden=false;return;}
+  const s=Math.floor(d/1000);
+  $("rd").textContent=Math.floor(s/86400);$("rh").textContent=dos(Math.floor(s%86400/3600));
+  $("rm").textContent=dos(Math.floor(s%3600/60));$("rs").textContent=dos(s%60);
+}
+tic();const reloj=setInterval(tic,1000);
+
+// Nieve
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  const nv=$("nieve");let h="";
+  for(let i=0;i<38;i++){
+    const z=2+Math.random()*5;
+    h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s;opacity:${(.5+Math.random()*.45).toFixed(2)}"></i>`;
+  }
+  nv.innerHTML=h;
+}
+pinta();
+}
+</script>
+</body>
+</html>

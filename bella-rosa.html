@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bella Rosa · 24 días de regalos 💅</title>
+<meta name="claude:search" content="Calendario promocional de diciembre para el Salón Bella Rosa. Cada día se abre una puerta con una promoción, código de descuento o tip de belleza, y se puede agendar por WhatsApp. Hecho por Creaciones Orozco™.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF1F3; --card:#FFFFFF; --ink:#3B1F2B; --soft:#7D5B68; --line:#EBCDD5; --field:#FDF6F8;
+  --ciruela:#5B1F3C; --rosa:#E58BA5; --oro:#C69A5A; --crema:#FFF7EE; --acento:#B33A62;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1E0F17;--card:#2B1621;--ink:#FBEFF3;--soft:#D3B1BE;--line:#4C2A3A;--field:#25121C;--acento:#F29AB5;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1E0F17;--card:#2B1621;--ink:#FBEFF3;--soft:#D3B1BE;--line:#4C2A3A;--field:#25121C;--acento:#F29AB5;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Outfit",system-ui,-apple-system,sans-serif;line-height:1.55;font-size:1.03rem}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.1}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:8px}
+
+.hero{background:var(--ciruela);color:var(--crema);text-align:center;padding:40px 20px 34px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(229,139,165,.35),transparent 70%);top:-90px;right:-80px}
+.logo{display:inline-block;border:1.5px solid var(--oro);color:var(--oro);border-radius:999px;padding:4px 14px;font-weight:600;letter-spacing:.12em;font-size:.8rem}
+.hero h1{font-size:clamp(2.3rem,11vw,3.3rem);margin-top:14px}
+.hero h1 em{color:var(--rosa)}
+.hero p{max-width:30ch;margin:10px auto 0;opacity:.85}
+
+main{max-width:540px;margin:0 auto;padding:0 16px 80px}
+.como{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:-18px 0 0;position:relative;z-index:2}
+.como div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center;font-size:.85rem;color:var(--soft)}
+.como b{display:block;font-size:1.4rem}
+
+.estado{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px;color:var(--soft);font-weight:600;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.puerta{position:relative;aspect-ratio:3/4;border:0;border-radius:14px 14px 40px 40px;cursor:pointer;font-family:"Playfair Display",serif;font-weight:700;font-size:1.7rem;
+  display:grid;place-items:center;color:var(--crema);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.puerta:active{transform:translateY(2px)}
+.k0{background:var(--ciruela)}.k1{background:var(--acento)}.k2{background:var(--oro);color:#3B1F2B}.k3{background:#8A4B68}
+:root[data-theme="dark"] .k1{background:#B33A62}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .k1{background:#B33A62}}
+.puerta.lock{filter:saturate(.25) brightness(.95);opacity:.75}
+.puerta.lock::after{content:"🔒";position:absolute;bottom:8px;font-size:.75rem}
+.puerta.hoy{outline:3px solid var(--oro);outline-offset:3px;animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.05)}}
+.puerta.vista{background:var(--card);color:var(--soft);border:1.5px solid var(--line);box-shadow:none;font-size:1.3rem}
+
+.muestra{text-align:center;color:var(--soft);font-size:.9rem;margin-top:18px}
+.muestra button{margin-top:6px;background:none;border:1.5px solid var(--line);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600}
+
+.info{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:24px}
+.info h2{font-size:1.4rem;margin-bottom:8px}
+.info p{margin:4px 0;color:var(--soft)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 20px;font-weight:800;cursor:pointer;text-decoration:none;background:var(--ciruela);color:var(--crema)}
+:root[data-theme="dark"] .btn{background:var(--rosa);color:#2B1621}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{background:var(--rosa);color:#2B1621}}
+.btn.full{width:100%}
+.btn.sec{background:var(--field);color:var(--ink);border:1.5px solid var(--line)}
+.firma{text-align:center;font-size:.8rem;color:var(--soft);margin-top:26px}
+
+dialog{border:0;padding:0;border-radius:24px;max-width:min(420px,92vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(30,10,20,.6)}
+dialog[open]{animation:abre .4s cubic-bezier(.3,1.4,.5,1)}
+@keyframes abre{from{transform:scale(.7);opacity:0}}
+.m{padding:26px 20px 10px;text-align:center}
+.m .ic{font-size:3rem}
+.m .dia{color:var(--acento);font-weight:800}
+.m h3{font-size:1.6rem;margin:6px 0 8px}
+.ticket{border:2px dashed var(--oro);border-radius:16px;padding:14px;margin:12px 0;background:var(--field)}
+.ticket small{color:var(--soft)}
+.ticket b{display:block;font-size:1.5rem;letter-spacing:.12em;margin-top:2px}
+.m .cond{font-size:.85rem;color:var(--soft)}
+.acc{display:grid;gap:8px;padding:10px 20px 20px}
+
+.toast{position:fixed;left:50%;bottom:0;transform:translate(-50%,160%);margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;z-index:30;transition:transform .3s;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="logo">SALÓN BELLA ROSA</span>
+  <h1>24 días de <em>regalos</em></h1>
+  <p>Cada día de diciembre abre una puertita y descubre una promoción solo para ti.</p>
+</header>
+
+<main>
+  <div class="como">
+    <div><b>🚪</b>Abre la puerta del día</div>
+    <div><b>🎟️</b>Guarda tu código</div>
+    <div><b>💅</b>Agenda por WhatsApp</div>
+  </div>
+
+  <div class="estado"><span id="cuenta">0 de 24 descubiertas</span><span>Diciembre 2026</span></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="muestra">Muestra para negocios: cada puerta se abre solo en su día.<br>
+    <button id="modo" aria-pressed="false">🔓 Ver todas las promociones</button></div>
+
+  <section class="info" aria-labelledby="ti">
+    <h2 id="ti">Visítanos</h2>
+    <p>📍 Av. Juárez 310, local 4</p>
+    <p>🕘 Lunes a sábado, de 10:00 a 20:00</p>
+    <div style="display:grid;gap:8px;margin-top:14px">
+      <a class="btn full" href="https://wa.me/?text=Hola%2C%20quiero%20agendar%20una%20cita%20en%20Bella%20Rosa" target="_blank" rel="noopener">💬 Agendar por WhatsApp</a>
+      <button class="btn sec full" id="compartir">💌 Compartir con una amiga</button>
+    </div>
+  </section>
+
+  <p class="firma">Calendario creado por Creaciones Orozco™ ✨</p>
+</main>
+
+<dialog id="modal" aria-labelledby="mt">
+  <div class="m"><div class="dia" id="mdia"></div><div class="ic" id="mic" aria-hidden="true"></div><h3 id="mt"></h3><p id="mtx"></p>
+    <div class="ticket" id="mtk"><small>Tu código</small><b id="mcod"></b></div>
+    <p class="cond" id="mcond"></p></div>
+  <div class="acc">
+    <a class="btn full" id="mwa" target="_blank" rel="noopener">💬 Apartar con este código</a>
+    <button class="btn sec full" id="mcerrar">Cerrar</button>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const promos=[
+  ["💇‍♀️","20 % en corte y peinado","Empieza diciembre con un cambio de look."],
+  ["💅","Manicure gratis","En la compra de tu pedicure spa."],
+  ["✨","Tip del día","Hidrata tus manos cada noche con un poco de aceite de almendras.",true],
+  ["🎨","15 % en tinte","Cualquier color, cualquier largo."],
+  ["👯‍♀️","2×1 en manicure","Trae a tu amiga y paguen una."],
+  ["💆‍♀️","Masaje capilar de regalo","Con cualquier servicio de color."],
+  ["🎁","Sorteo navideño","Agenda hoy y entras al sorteo de un kit de productos."],
+  ["👁️","Cejas con 25 % de descuento","Diseño y depilación."],
+  ["✨","Tip del día","Lava tu cabello con agua tibia, no caliente, para cuidar el color.",true],
+  ["💄","Maquillaje para posada","Precio especial de temporada."],
+  ["🧖‍♀️","Facial express a mitad de precio","Piel lista para las fiestas."],
+  ["💅","Uñas navideñas","Diseño de temporada sin costo extra."],
+  ["🌟","Regalo sorpresa","Ven hoy y recibe un detalle en tu cita."],
+  ["💇‍♀️","Tratamiento de keratina 20 %","Adiós al frizz invernal."],
+  ["✨","Tip del día","Usa una funda de seda en tu almohada para evitar el frizz.",true],
+  ["👯‍♀️","Trae a tu mamá","Ella recibe un 30 % en su servicio."],
+  ["🎨","Mechas con 15 %","Ilumina tu look para Navidad."],
+  ["💅","Pedicure spa con 20 %","Pies listos para las sandalias de Año Nuevo."],
+  ["🎟️","Tarjeta de regalo","Compra $500 en tarjeta y recibe $100 extra."],
+  ["💄","Peinado de fiesta 15 %","Para la cena de Nochebuena."],
+  ["✨","Tip del día","Aplica protector térmico antes de la plancha, siempre.",true],
+  ["🧖‍♀️","Mascarilla capilar de regalo","Con cualquier corte."],
+  ["⏰","Últimos lugares","Agenda hoy y aparta tu cita del 24 con 10 %."],
+  ["🎄","¡Feliz Navidad!","Gracias por ser parte de Bella Rosa. Te regalamos 25 % en tu próxima visita de enero."]
+];
+const HOY=new Date();let verTodas=false,vistas=new Set();
+try{const g=JSON.parse(localStorage.getItem("bellarosa-vistas")||"[]");if(Array.isArray(g))vistas=new Set(g);}catch(e){}
+function disponible(n){if(verTodas)return true;if(HOY.getMonth()!==11)return false;return n<=HOY.getDate();}
+const $=id=>document.getElementById(id);
+
+function render(){
+  const g=$("grid");g.innerHTML="";
+  for(let n=1;n<=24;n++){
+    const b=document.createElement("button"),disp=disponible(n),v=vistas.has(n);
+    b.className="puerta k"+((n-1)%4)+(!disp?" lock":"")+(v?" vista":"")+(disp&&!v&&HOY.getMonth()===11&&HOY.getDate()===n?" hoy":"");
+    b.textContent=v?promos[n-1][0]:n;
+    b.setAttribute("aria-label",v?`Día ${n}: ${promos[n-1][1]}`:disp?`Abrir el día ${n}`:`Día ${n}, aún bloqueado`);
+    b.onclick=()=>abrir(n);g.appendChild(b);
+  }
+  $("cuenta").textContent=`${vistas.size} de 24 descubiertas`;
+}
+function abrir(n){
+  if(!disponible(n)){const f=n-HOY.getDate();aviso(f>0?`Esta promo se abre en ${f} día${f===1?"":"s"} 💅`:"Esta promo aún no está disponible");return;}
+  const [ic,t,tx,tip]=promos[n-1],cod="ROSA"+String(n).padStart(2,"0");
+  $("mdia").textContent=`${n} de diciembre`;$("mic").textContent=ic;$("mt").textContent=t;$("mtx").textContent=tx;
+  $("mtk").style.display=tip?"none":"";$("mcod").textContent=cod;
+  $("mcond").textContent=tip?"":"Válido presentando el código. Agenda antes del 31 de diciembre.";
+  const wa=$("mwa");
+  if(tip){wa.style.display="none";}else{wa.style.display="";wa.href="https://wa.me/?text="+encodeURIComponent(`Hola Bella Rosa 💅 Quiero usar mi código ${cod}: ${t}. ¿Qué horarios tienen?`);}
+  vistas.add(n);try{localStorage.setItem("bellarosa-vistas",JSON.stringify([...vistas]));}catch(e){}
+  $("modal").showModal();
+}
+$("mcerrar").onclick=()=>$("modal").close();
+$("modal").addEventListener("close",render);
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").close();});
+$("modo").onclick=()=>{verTodas=!verTodas;$("modo").setAttribute("aria-pressed",verTodas);$("modo").textContent=verTodas?"🔒 Volver a modo real":"🔓 Ver todas las promociones";render();};
+$("compartir").onclick=()=>{
+  const txt="¡Mira! Bella Rosa tiene una promo nueva cada día de diciembre 💅🎁 "+location.href.split("#")[0];
+  window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
+};
+let tt;function aviso(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),2300);}
+render();
+</script>
+<!-- Firma Creaciones Orozco™ -->
+<style>
+.co-firma{all:initial;display:block;box-sizing:border-box;width:100%;margin:32px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom,0px));background:#3F0F27;color:#FFF4F7;font:15px/1.5 "Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;position:relative;z-index:5;clear:both}
+.co-firma *{box-sizing:border-box}
+.co-firma .co-h{display:block;font-size:12px;color:#D8B7C6;letter-spacing:.02em}
+.co-firma .co-m{display:block;font-family:"Great Vibes","Snell Roundhand","Brush Script MT",cursive;font-size:32px;line-height:1.15;color:#E4C47E}
+.co-firma .co-p{margin:4px auto 14px;max-width:40ch;color:#F3CFDA;font-size:14px}
+.co-firma .co-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.co-firma a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;font-family:inherit}
+.co-firma .co-v{background:#E4C47E;color:#3F0F27}
+.co-firma .co-w{background:#1FA855;color:#fff}
+.co-firma a:focus-visible{outline:3px solid #E4C47E;outline-offset:3px}
+</style>
+<footer class="co-firma" id="coFirma"></footer>
+<script>
+{
+  const CO_TEL="17372583742"; // Número de WhatsApp de negocio con código de país, solo dígitos
+  const CO_WEB="index.html";
+  const coF=document.getElementById("coFirma");
+  const coTx={
+    es:{h:"Hecho con cariño por",p:"Calendarios, tarjetas y cupones digitales para regalar o para tu negocio. ¿Quieres uno así?",v:"Ver más diseños →",w:"💬 Pedir por WhatsApp",m:"¡Hola! Vi una creación de Creaciones Orozco™ y quiero una 😊"},
+    en:{h:"Made with love by",p:"Digital calendars, cards and coupons for gifts or your business. Want one like this?",v:"See more designs →",w:"💬 Order on WhatsApp",m:"Hi! I saw a Creaciones Orozco™ design and I want one 😊"}
+  };
+  const coPinta=()=>{
+    const t=coTx[(document.documentElement.lang||"es").slice(0,2)==="en"?"en":"es"];
+    coF.innerHTML=`<span class="co-h">${t.h}</span><span class="co-m">Creaciones Orozco™</span><p class="co-p">${t.p}</p><div class="co-b"><a class="co-v" href="${CO_WEB}" target="_blank" rel="noopener">${t.v}</a>${CO_TEL?`<a class="co-w" href="https://wa.me/${CO_TEL}?text=${encodeURIComponent(t.m)}" target="_blank" rel="noopener">${t.w}</a>`:""}</div>`;
+  };
+  coPinta();
+  const coObs=new MutationObserver(coPinta);
+  coObs.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+}
+</script>
+</body>
+</html>

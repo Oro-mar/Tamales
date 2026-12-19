@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panadería Dulce Hogar 🥐</title>
+<meta name="claude:search" content="Página de muestra para la Panadería Dulce Hogar con dos pestañas: una ruleta de premios de un giro por cliente y una tarjeta de lealtad digital de 8 sellos que el cajero sella con una clave. Disponible en español e inglés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF6E4; --card:#FFFFFF; --ink:#4A2C21; --soft:#7E5E50; --line:#F0DDB8; --field:#FFF9EE;
+  --rosa:#F4A6B8; --rosa-d:#D9607E; --mante:#FFD66B; --choco:#4A2C21; --menta:#8FD4B8;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1F1511;--card:#2C1F19;--ink:#FFF1E2;--soft:#D6BFAE;--line:#4A372D;--field:#251A15;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1F1511;--card:#2C1F19;--ink:#FFF1E2;--soft:#D6BFAE;--line:#4A372D;--field:#251A15;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Outfit",system-ui,-apple-system,sans-serif;line-height:1.55;font-size:1.03rem}
+h1,h2,h3{font-family:"Bagel Fat One","Arial Rounded MT Bold",sans-serif;font-weight:400;margin:0;line-height:1.05}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--rosa-d);outline-offset:3px;border-radius:10px}
+
+.hero{background:var(--rosa);color:var(--choco);text-align:center;padding:30px 20px 46px;position:relative;
+  border-radius:0 0 50% 50% / 0 0 28px 28px}
+.lang{position:absolute;top:12px;right:12px;display:flex;background:rgba(255,255,255,.6);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;padding:6px 12px;border-radius:999px;font-weight:800;cursor:pointer;color:var(--choco)}
+.lang button[aria-pressed="true"]{background:var(--choco);color:#FFF6E4}
+.concha{font-size:3.6rem;line-height:1}
+.hero h1{font-size:clamp(2.2rem,11vw,3rem);margin-top:6px}
+.hero p{margin:6px auto 0;max-width:30ch;font-weight:600}
+
+main{max-width:520px;margin:0 auto;padding:0 16px 80px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:5px;margin:-24px auto 0;position:relative;z-index:2}
+.tabs button{border:0;background:none;padding:11px 8px;border-radius:999px;font-weight:800;cursor:pointer;color:var(--soft)}
+.tabs button[aria-selected="true"]{background:var(--mante);color:var(--choco)}
+.panel{display:none;margin-top:22px}
+.panel.on{display:block}
+.card{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:22px 18px;text-align:center}
+.card h2{font-size:1.7rem}
+.card .hint{color:var(--soft);margin:6px 0 14px}
+
+/* Ruleta */
+.rw{position:relative;width:min(80vw,320px);aspect-ratio:1;margin:0 auto 18px}
+.pt{position:absolute;top:-8px;left:50%;transform:translateX(-50%);border-left:15px solid transparent;border-right:15px solid transparent;border-top:28px solid var(--rosa-d);z-index:3}
+#rueda{width:100%;height:100%;border-radius:50%;border:6px solid var(--choco);transition:transform 4.2s cubic-bezier(.15,.7,.2,1)}
+:root[data-theme="dark"] #rueda{border-color:var(--mante)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #rueda{border-color:var(--mante)}}
+.cen{position:absolute;inset:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--mante);border:5px solid var(--choco);display:grid;place-items:center;font-size:1.5rem;z-index:2}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 22px;font-weight:800;cursor:pointer;background:var(--rosa-d);color:#fff;box-shadow:0 5px 0 #A9405B}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #A9405B}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.full{width:100%}
+.btn.sec{background:var(--field);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.premio{display:none;margin-top:16px;background:var(--field);border:3px dashed var(--mante);border-radius:20px;padding:16px}
+.premio.show{display:block}
+.premio b{font-size:1.35rem;display:block}
+.premio .cod{font-weight:800;letter-spacing:.14em;font-size:1.4rem;margin:6px 0;color:var(--rosa-d)}
+.premio small{color:var(--soft)}
+
+/* Lealtad */
+.tarjeta{background:var(--choco);color:#FFF6E4;border-radius:22px;padding:18px;text-align:left;position:relative;overflow:hidden}
+.tarjeta::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(244,166,184,.18);right:-60px;top:-60px}
+.tarjeta .tt{display:flex;justify-content:space-between;align-items:baseline}
+.tarjeta .tt h3{font-size:1.3rem}
+.tarjeta .tt span{font-weight:800;color:var(--mante)}
+.sellos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 8px}
+.sello{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,246,228,.45);display:grid;place-items:center;font-size:1.6rem}
+.sello.on{border:0;background:var(--mante);animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.sello.regalo{border-color:var(--rosa)}
+@keyframes pop{from{transform:scale(.3)}}
+.tarjeta p{margin:4px 0 0;font-size:.95rem;opacity:.85}
+.cajero{margin-top:16px;text-align:left}
+.cajero label{display:block;font-weight:700;margin-bottom:6px}
+.fila{display:flex;gap:8px}
+.fila input{flex:1;min-width:0;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--field);color:var(--ink);letter-spacing:.3em}
+.msg{min-height:1.4em;font-weight:700;margin:8px 0 0;font-size:.95rem}
+.ok{color:#1E7A55}.mal{color:#C0392B}
+:root[data-theme="dark"] .ok{color:#8FD4B8}:root[data-theme="dark"] .mal{color:#FF9C8F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ok{color:#8FD4B8}:root:not([data-theme="light"]) .mal{color:#FF9C8F}}
+
+.demo{background:#FFF0C2;color:#5A4300;border-radius:16px;padding:12px 14px;font-size:.9rem;margin-top:16px;text-align:left}
+.demo button{margin-top:8px;background:none;border:1.5px solid #C9A64A;color:#5A4300;border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:600}
+.firma{text-align:center;color:var(--soft);font-size:.82rem;margin-top:26px}
+.chispa{position:fixed;z-index:50;pointer-events:none;font-size:22px;animation:sube 1.6s ease-out forwards}
+@keyframes sube{to{transform:translateY(-50vh) rotate(160deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#rueda{transition:transform 2s cubic-bezier(.15,.7,.2,1)!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button>
+  </div>
+  <div class="concha" aria-hidden="true">🥐</div>
+  <h1>Dulce Hogar</h1>
+  <p data-t="sub"></p>
+</header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab1" aria-selected="true" aria-controls="p1" data-t="tab1"></button>
+    <button role="tab" id="tab2" aria-selected="false" aria-controls="p2" data-t="tab2"></button>
+  </div>
+
+  <section class="panel on" id="p1" role="tabpanel" aria-labelledby="tab1">
+    <div class="card">
+      <h2 data-t="r_t"></h2>
+      <p class="hint" data-t="r_h"></p>
+      <div class="rw"><div class="pt" aria-hidden="true"></div><canvas id="rueda" width="600" height="600" aria-hidden="true"></canvas><div class="cen" aria-hidden="true">🍩</div></div>
+      <button class="btn full" id="girar" data-t="girar"></button>
+      <div class="premio" id="premio" aria-live="polite">
+        <small data-t="ganaste"></small><b id="pnom"></b>
+        <div class="cod" id="pcod"></div>
+        <small data-t="mostrar"></small>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p2" role="tabpanel" aria-labelledby="tab2">
+    <div class="card">
+      <h2 data-t="l_t"></h2>
+      <p class="hint" data-t="l_h"></p>
+      <div class="tarjeta">
+        <div class="tt"><h3 data-t="tarjeta"></h3><span id="cuenta"></span></div>
+        <div class="sellos" id="sellos"></div>
+        <p id="falta"></p>
+      </div>
+      <div class="cajero">
+        <label for="pin" data-t="cajero"></label>
+        <div class="fila"><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+          <button class="btn" id="sellar" data-t="sellar"></button></div>
+        <p class="msg" id="msg" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="demo"><span data-t="demo"></span><br><button id="reset" data-t="reset"></button></div>
+  <p class="firma">Hecho por Creaciones Orozco™ ✨</p>
+</main>
+
+<script>
+const T={
+  es:{sub:"Pan recién horneado todos los días, como en casa.",tab1:"🎡 Gira y gana",tab2:"⭐ Mi tarjeta",
+    r_t:"Gira y gana",r_h:"Un giro por cliente. ¡Todos los premios son ricos!",girar:"Girar la ruleta",girando:"Girando…",ya:"Ya giraste hoy 😊",
+    ganaste:"¡Ganaste!",mostrar:"Muestra este código en caja. Válido por 7 días.",
+    l_t:"Tarjeta de lealtad",l_h:"Junta 8 sellos y llévate una docena de conchas gratis.",tarjeta:"Mis sellos",
+    falta:n=>n>0?`Te faltan ${n} para tu premio 🥐`:"¡Tienes una docena gratis! Muéstrala en caja 🎉",
+    cajero:"Para el cajero: clave para sellar",sellar:"Sellar",okmsg:"¡Sello agregado! ✅",malmsg:"Clave incorrecta",
+    completo:"¡Tarjeta completa! Entregar premio y reiniciar.",
+    demo:"Muestra para negocios. La clave del cajero en esta demo es 1234. En la versión real, cada negocio tiene su propia clave.",reset:"Reiniciar la muestra",
+    premios:["10 % de descuento","Concha gratis","Café gratis","2×1 en pan dulce","15 % en pastel","Doble sello","Galleta gratis","Chocolate caliente gratis"]},
+  en:{sub:"Freshly baked bread every day, just like home.",tab1:"🎡 Spin & win",tab2:"⭐ My card",
+    r_t:"Spin & win",r_h:"One spin per customer. Every prize is delicious!",girar:"Spin the wheel",girando:"Spinning…",ya:"You already spun today 😊",
+    ganaste:"You won!",mostrar:"Show this code at checkout. Valid for 7 days.",
+    l_t:"Loyalty card",l_h:"Collect 8 stamps and get a dozen conchas free.",tarjeta:"My stamps",
+    falta:n=>n>0?`${n} more to your reward 🥐`:"You earned a free dozen! Show it at checkout 🎉",
+    cajero:"For the cashier: stamp PIN",sellar:"Stamp",okmsg:"Stamp added! ✅",malmsg:"Wrong PIN",
+    completo:"Card complete! Give the reward and reset.",
+    demo:"Business demo. The cashier PIN in this demo is 1234. In the real version, each business has its own PIN.",reset:"Reset the demo",
+    premios:["10% off","Free concha","Free coffee","2-for-1 sweet bread","15% off cakes","Double stamp","Free cookie","Free hot chocolate"]}
+};
+const ICON=["🏷️","🥐","☕","🍞","🎂","⭐","🍪","🍫"];
+const COL=["#F4A6B8","#FFD66B","#8FD4B8","#F7C08A","#F4A6B8","#FFD66B","#8FD4B8","#F7C08A"];
+const $=id=>document.getElementById(id);
+let L="es",giro=0;
+const st={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+let sellos=st.get("dh-sellos",3), premio=st.get("dh-premio",null);
+
+function idioma(l){
+  L=l;document.documentElement.lang=l;
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  document.querySelectorAll("[data-t]").forEach(el=>{const v=T[l][el.dataset.t];if(typeof v==="string")el.textContent=v;});
+  dibujar();pintarSellos();mostrarPremio();
+  if(premio!==null){$("girar").disabled=true;$("girar").textContent=T[L].ya;}
+}
+
+/* Ruleta */
+const cv=$("rueda"),c=cv.getContext("2d"),N=8,A=2*Math.PI/N;
+function dibujar(){
+  c.clearRect(0,0,600,600);
+  for(let i=0;i<N;i++){
+    c.beginPath();c.moveTo(300,300);c.arc(300,300,294,i*A-Math.PI/2,(i+1)*A-Math.PI/2);c.closePath();
+    c.fillStyle=COL[i];c.fill();c.strokeStyle="#4A2C21";c.lineWidth=4;c.stroke();
+    c.save();c.translate(300,300);c.rotate(i*A+A/2-Math.PI/2);
+    c.textAlign="right";c.textBaseline="middle";c.font="44px sans-serif";c.fillText(ICON[i],275,0);
+    c.fillStyle="#4A2C21";c.font="800 22px Outfit, sans-serif";
+    const w=T[L].premios[i].split(" ");let line=w.slice(0,2).join(" ");c.fillText(line.length>14?line.slice(0,13)+"…":line,215,0);
+    c.restore();
+  }
+}
+$("girar").onclick=()=>{
+  if(premio!==null)return;
+  const b=$("girar");b.disabled=true;b.textContent=T[L].girando;
+  const idx=Math.floor(Math.random()*N);
+  const destino=360-(idx*360/N+180/N);
+  const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  giro+=360*(red?3:6)+((destino-(giro%360))+360)%360;cv.style.transform=`rotate(${giro}deg)`;
+  setTimeout(()=>{premio={i:idx,cod:"DH"+Math.floor(1000+Math.random()*9000)};st.set("dh-premio",premio);
+    mostrarPremio();b.textContent=T[L].ya;chispas();},red?2100:4300);
+};
+function mostrarPremio(){
+  const box=$("premio");
+  if(premio===null){box.classList.remove("show");return;}
+  $("pnom").textContent=ICON[premio.i]+" "+T[L].premios[premio.i];$("pcod").textContent=premio.cod;box.classList.add("show");
+}
+
+/* Lealtad */
+function pintarSellos(){
+  const box=$("sellos");box.innerHTML="";
+  for(let i=1;i<=8;i++){const d=document.createElement("div");d.className="sello"+(i<=sellos?" on":"")+(i===8?" regalo":"");
+    d.textContent=i<=sellos?"🥐":(i===8?"🎁":"");d.setAttribute("aria-label",i<=sellos?"Sello":"Vacío");box.appendChild(d);}
+  $("cuenta").textContent=`${sellos}/8`;$("falta").textContent=T[L].falta(8-sellos);
+}
+$("sellar").onclick=()=>{
+  const pin=$("pin").value,m=$("msg");
+  if(pin!=="1234"){m.textContent=T[L].malmsg;m.className="msg mal";return;}
+  $("pin").value="";
+  if(sellos>=8){sellos=0;st.set("dh-sellos",sellos);pintarSellos();m.textContent=T[L].completo;m.className="msg ok";return;}
+  sellos++;st.set("dh-sellos",sellos);pintarSellos();
+  m.textContent=sellos>=8?T[L].completo:T[L].okmsg;m.className="msg ok";if(sellos>=8)chispas();
+};
+$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("sellar").click();});
+
+/* Pestañas */
+document.querySelectorAll('[role="tab"]').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('[role="tab"]').forEach(x=>x.setAttribute("aria-selected",x===t));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===t.getAttribute("aria-controls")));
+});
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>idioma(b.dataset.l));
+$("reset").onclick=()=>{premio=null;sellos=3;st.set("dh-premio",null);st.set("dh-sellos",3);$("girar").disabled=false;$("girar").textContent=T[L].girar;$("msg").textContent="";pintarSellos();mostrarPremio();};
+
+function chispas(n=16){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const e=["🥐","🍩","✨","🎉","⭐"];
+  for(let i=0;i<n;i++){const s=document.createElement("div");s.className="chispa";s.textContent=e[i%e.length];s.style.left=Math.random()*92+"vw";s.style.top=(60+Math.random()*30)+"vh";s.style.animationDelay=Math.random()*.4+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),2200);}}
+
+idioma("es");
+</script>
+<!-- Firma Creaciones Orozco™ -->
+<style>
+.co-firma{all:initial;display:block;box-sizing:border-box;width:100%;margin:32px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom,0px));background:#3F0F27;color:#FFF4F7;font:15px/1.5 "Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;position:relative;z-index:5;clear:both}
+.co-firma *{box-sizing:border-box}
+.co-firma .co-h{display:block;font-size:12px;color:#D8B7C6;letter-spacing:.02em}
+.co-firma .co-m{display:block;font-family:"Great Vibes","Snell Roundhand","Brush Script MT",cursive;font-size:32px;line-height:1.15;color:#E4C47E}
+.co-firma .co-p{margin:4px auto 14px;max-width:40ch;color:#F3CFDA;font-size:14px}
+.co-firma .co-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.co-firma a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;font-family:inherit}
+.co-firma .co-v{background:#E4C47E;color:#3F0F27}
+.co-firma .co-w{background:#1FA855;color:#fff}
+.co-firma a:focus-visible{outline:3px solid #E4C47E;outline-offset:3px}
+</style>
+<footer class="co-firma" id="coFirma"></footer>
+<script>
+{
+  const CO_TEL="17372583742"; // Número de WhatsApp de negocio con código de país, solo dígitos
+  const CO_WEB="index.html";
+  const coF=document.getElementById("coFirma");
+  const coTx={
+    es:{h:"Diseño digital por",p:"¿Quieres una ruleta, calendario o cupones así para tu negocio?",v:"Ver más diseños →",w:"💬 Pedir por WhatsApp",m:"¡Hola! Vi una creación de Creaciones Orozco™ y quiero una 😊"},
+    en:{h:"Digital design by",p:"Want a prize wheel, calendar or coupons like this for your business?",v:"See more designs →",w:"💬 Order on WhatsApp",m:"Hi! I saw a Creaciones Orozco™ design and I want one 😊"}
+  };
+  const coPinta=()=>{
+    const t=coTx[(document.documentElement.lang||"es").slice(0,2)==="en"?"en":"es"];
+    coF.innerHTML=`<span class="co-h">${t.h}</span><span class="co-m">Creaciones Orozco™</span><p class="co-p">${t.p}</p><div class="co-b"><a class="co-v" href="${CO_WEB}" target="_blank" rel="noopener">${t.v}</a>${CO_TEL?`<a class="co-w" href="https://wa.me/${CO_TEL}?text=${encodeURIComponent(t.m)}" target="_blank" rel="noopener">${t.w}</a>`:""}</div>`;
+  };
+  coPinta();
+  const coObs=new MutationObserver(coPinta);
+  coObs.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+}
+</script>
+</body>
+</html>

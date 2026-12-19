@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crea tu ruleta · Creaciones Orozco™</title>
+<meta name="claude:search" content="Creador de ruletas de regalos personalizadas de Creaciones Orozco™. Eliges la ocasión, los colores y los premios, y pruebas la ruleta girando en una vista previa antes de pagar y recibir el enlace para compartir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF7F8;--card:#FFFFFF;--ink:#2E0F20;--soft:#7A5566;--line:#F0DCE3;--field:#FCEFF3;
+  --vino:#5A1838;--oro:#B8893A;--oro-l:#E4C47E;
+  --a1:#B3123F;--a2:#FFE3EA;--a3:#7A0A2A;--a4:#F7C873;--fondo1:#7A0F2E;--fondo2:#22040E;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A0B13;--card:#26121D;--ink:#FBEFF4;--soft:#D8B7C6;--line:#43243A;--field:#2E1624;--oro:#E4C47E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A0B13;--card:#26121D;--ink:#FBEFF4;--soft:#D8B7C6;--line:#43243A;--field:#2E1624;--oro:#E4C47E;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Outfit",system-ui,-apple-system,sans-serif;line-height:1.55;font-size:1.03rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.12}
+.script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:10px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:8px 16px}
+.top .script{font-size:1.7rem;color:var(--vino)}
+:root[data-theme="dark"] .top .script{color:var(--oro)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top .script{color:var(--oro)}}
+.pasos{display:flex;gap:6px}.pasos i{width:26px;height:6px;border-radius:9px;background:var(--line)}.pasos i.on{background:var(--oro)}
+main{max-width:540px;margin:0 auto;padding:22px 16px 120px}
+.intro .script{font-size:2.2rem;color:var(--oro)}
+.intro h1{font-size:clamp(2rem,9vw,2.6rem)}
+.intro p{color:var(--soft);margin:8px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px;margin-top:18px}
+.card h2{font-size:1.35rem;margin-bottom:4px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--vino);color:#FFF4F7;font-family:"Outfit";font-weight:800;font-size:.9rem;margin-right:8px;vertical-align:3px}
+.hint{color:var(--soft);font-size:.94rem;margin:0 0 6px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--ink)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ocasiones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.op{border:1.5px solid var(--line);background:var(--field);color:var(--ink);border-radius:14px;padding:10px 4px;cursor:pointer;text-align:center;font-weight:600;font-size:.88rem}
+.op b{display:block;font-size:1.5rem}
+.op[aria-pressed="true"]{border-color:var(--oro);background:var(--card);box-shadow:0 0 0 2px var(--oro) inset}
+.temas{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tema{width:48px;height:48px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+.tema[aria-pressed="true"]{border-color:var(--ink)}
+.premios{display:grid;gap:8px;margin-top:8px}
+.premio-fila{display:flex;gap:8px;align-items:center}
+.premio-fila .n{min-width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:.85rem;color:#fff}
+.premio-fila input{flex:1;min-width:0}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 22px;font-weight:800;cursor:pointer;background:var(--vino);color:#FFF4F7}
+:root[data-theme="dark"] .btn{background:var(--oro-l);color:#3F0F27}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{background:var(--oro-l);color:#3F0F27}}
+.btn.sec{background:var(--field);color:var(--ink);border:1.5px solid var(--line)}
+.btn.full{width:100%}
+.btn:disabled{opacity:.55;cursor:default}
+
+/* Vista previa */
+.previa{margin-top:14px;border-radius:24px;overflow:hidden;position:relative;padding:22px 14px 22px;text-align:center;color:#FFF4F7;background:linear-gradient(180deg,var(--fondo1),var(--fondo2))}
+.agua{position:absolute;inset:-40%;pointer-events:none;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:40px 60px;transform:rotate(-24deg);z-index:4}
+.agua span{font-weight:800;font-size:1.4rem;letter-spacing:.15em;color:rgba(255,255,255,.16)}
+.previa .pre{font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--oro-l)}
+.previa .tit{font-size:clamp(2.4rem,12vw,3.2rem);margin:4px 0 2px}
+.previa .sub{opacity:.85;font-size:.95rem}
+.rw{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:28px auto 14px}
+.aro{position:absolute;inset:-12px;border-radius:50%;background:conic-gradient(var(--oro-l),#B8893A,var(--oro-l),#B8893A,var(--oro-l));z-index:0}
+#rueda{position:relative;z-index:1;width:100%;height:100%;border-radius:50%}
+.puntero{position:absolute;top:-26px;left:50%;transform:translateX(-50%);z-index:3;width:34px;height:44px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.centro{position:absolute;inset:50%;width:60px;height:60px;margin:-30px;border-radius:50%;z-index:2;background:var(--a3);border:4px solid var(--oro-l);display:grid;place-items:center;font-size:1.5rem}
+.gana{display:none;margin:14px auto 0;max-width:300px;background:#FFFBF7;color:#2E0F20;border-radius:16px;padding:16px;position:relative;z-index:3}
+.gana.show{display:block;animation:entra .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes entra{from{transform:scale(.6);opacity:0}}
+.gana small{letter-spacing:.25em;font-size:.7rem;color:#B8893A;font-weight:700}
+.gana b{display:block;font-family:"Playfair Display",serif;font-size:1.3rem;color:#5A1838;margin-top:4px}
+.previa .btn{background:var(--oro-l);color:#3F0F27;position:relative;z-index:3}
+.firma{font-size:.8rem;opacity:.75;margin-top:14px}
+.nota{background:#FFF4D6;color:#5A4300;border-radius:14px;padding:12px 14px;font-size:.9rem;margin-top:14px}
+
+.pagar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.pagar .in{max-width:540px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.pagar .precio{font-family:"Playfair Display",serif;font-weight:700;font-size:1.3rem;white-space:nowrap}
+.pagar .precio small{display:block;font-family:"Outfit";font-weight:400;font-size:.75rem;color:var(--soft)}
+dialog{border:0;padding:0;border-radius:22px;max-width:min(400px,92vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(20,5,12,.6)}
+.m{padding:24px 20px;text-align:center}.m .ic{font-size:3rem}.m h3{font-size:1.5rem;margin:6px 0}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:40;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<header class="top"><span class="script">Creaciones Orozco™</span><div class="pasos" aria-hidden="true"><i class="on" id="s1"></i><i id="s2"></i><i id="s3"></i></div></header>
+
+<main>
+  <section class="intro">
+    <span class="script">personalízalo tú mismo</span>
+    <h1>Crea tu propia ruleta de regalos</h1>
+    <p>Elige la ocasión, escribe los premios y mira cómo gira. Lista en 5 minutos.</p>
+  </section>
+
+  <section class="card" aria-labelledby="t1">
+    <h2 id="t1"><span class="num">1</span>¿Para qué ocasión?</h2>
+    <div class="ocasiones" id="ocasiones" role="group" aria-label="Ocasión"></div>
+    <div class="dos">
+      <div><label for="para">Para</label><input id="para" placeholder="Ej. Mi amor" maxlength="18" autocomplete="off"></div>
+      <div><label for="de">De parte de</label><input id="de" placeholder="Ej. Daniel" maxlength="20" autocomplete="off"></div>
+    </div>
+    <label>Colores</label>
+    <div class="temas" id="temas" role="group" aria-label="Colores"></div>
+  </section>
+
+  <section class="card" aria-labelledby="t2">
+    <h2 id="t2"><span class="num">2</span>Escribe tus premios</h2>
+    <p class="hint">Cupones, regalos o artículos gratis. Ya te dejamos ideas: cámbialas como quieras.</p>
+    <div class="premios" id="premios"></div>
+    <div class="dos" style="margin-top:12px">
+      <div><label for="giros" style="margin-top:0">Giros</label><select id="giros"><option value="1">1 giro</option><option value="3" selected>3 giros</option><option value="5">5 giros</option></select></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn sec full" id="ideas">✨ Otras ideas</button></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t3">
+    <h2 id="t3"><span class="num">3</span>Pruébala</h2>
+    <p class="hint">Así la verá tu persona especial. Gírala las veces que quieras.</p>
+    <div class="previa" id="previa">
+      <div class="agua" aria-hidden="true" id="agua"></div>
+      <div class="pre" id="pvPre"></div>
+      <div class="tit script" id="pvTit"></div>
+      <div class="sub" id="pvSub"></div>
+      <div class="rw">
+        <div class="aro" aria-hidden="true"></div>
+        <svg class="puntero" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 44 2 12a15 15 0 1 1 30 0z" fill="#E4C47E"/><circle cx="17" cy="14" r="6" fill="#FFFBF7"/></svg>
+        <canvas id="rueda" width="640" height="640" aria-hidden="true"></canvas>
+        <div class="centro" id="pvCentro" aria-hidden="true"></div>
+      </div>
+      <button class="btn" id="girar">Girar la ruleta</button>
+      <div class="gana" id="gana" aria-live="polite"><small>¡GANASTE!</small><b id="ganaTxt"></b></div>
+      <div class="firma">Hecho con 💛 por Creaciones Orozco™ · <a href="index.html" target="_blank" rel="noopener" style="color:inherit;position:relative;z-index:5">Ver más diseños</a></div>
+    </div>
+    <div class="nota">Muestra: la marca de agua «MUESTRA» desaparece al pagar, y tu ruleta queda lista para compartir por WhatsApp.</div>
+  </section>
+</main>
+
+<div class="pagar"><div class="in"><div class="precio">$9.99<small>pago único</small></div><button class="btn full" id="pagar">Pagar y recibir mi enlace</button></div></div>
+<dialog id="modal" aria-labelledby="mt"><div class="m"><div class="ic">💳</div><h3 id="mt">Aquí va el pago</h3><p>En la versión real, el cliente paga aquí con tarjeta (Stripe) y recibe al instante el enlace de su ruleta, sin marca de agua, para mandarla por WhatsApp.</p><button class="btn full" id="cerrar">Entendido</button></div></dialog>
+
+<script>
+const OCAS={
+  amor:{e:"💝",n:"Amor",pre:"Para",sub:"Gira y descubre tu regalo",centro:"❤️",ideas:["Una cena romántica","Un masaje","Una noche de películas","Un desayuno en la cama","Una cita sorpresa","Un ramo de rosas","Un baile en la sala","Un abrazo eterno"]},
+  mama:{e:"💐",n:"Mamá",pre:"Para ti",sub:"Un regalo para consentirte",centro:"🌷",ideas:["Un día sin cocinar","Una tarde de spa","Un ramo de flores","Una cena especial","Una salida de compras","Un desayuno en la cama","Una película juntas","Un abrazo largo"]},
+  cumple:{e:"🎂",n:"Cumpleaños",pre:"Feliz cumpleaños",sub:"Gira tu regalo de cumple",centro:"🎂",ideas:["Un pastel favorito","Una noche de karaoke","Boletos para el cine","Un brunch","Una manicure","Una pizza invitada","Un día de spa","Una tarde de compras"]},
+  papa:{e:"🏆",n:"Papá",pre:"Para el mejor",sub:"Te lo ganaste",centro:"⭐",ideas:["Una carne asada","Ver el partido juntos","Lavamos tu carro","Una siesta larga","Tu comida favorita","Un día de pesca","Café con pan dulce","Cortamos el pasto"]},
+  amiga:{e:"👯‍♀️",n:"Amiga",pre:"Para mi amiga",sub:"Porque te lo mereces",centro:"✨",ideas:["Un café invitado","Una noche de pelis","Un postre","Una tarde de chisme","Un paseo","Una sesión de fotos","Una cena","Un concierto en el carro"]},
+  negocio:{e:"🏪",n:"Negocio",pre:"Gira y gana en",sub:"Un giro por cliente",centro:"🎁",ideas:["10 % de descuento","Producto gratis","2×1","Envío gratis","15 % en tu próxima","Regalo sorpresa","5 % de descuento","Doble puntos"]}
+};
+const TEMAS=[
+  {n:"Rojo pasión",c:["#B3123F","#FFE3EA","#7A0A2A","#F7C873"],f:["#7A0F2E","#22040E"]},
+  {n:"Vino y oro",c:["#5A1838","#F6D6DF","#7A2950","#FBEFE2"],f:["#5A1838","#2A0816"]},
+  {n:"Noche glam",c:["#C02C7A","#FFD36E","#3A1A5E","#FBEFD6"],f:["#3A1A5E","#0E0A18"]},
+  {n:"Azul elegante",c:["#2B4C73","#F2A541","#14263D","#F6E7CC"],f:["#1F3A5C","#0A1422"]},
+  {n:"Verde fiesta",c:["#0F4A44","#FFD23F","#FF7A2F","#FFF1D6"],f:["#0F4A44","#06201E"]}
+];
+const $=id=>document.getElementById(id);
+const red=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+let oc="amor",tema=0,premios=[...OCAS.amor.ideas],ang=0,girando=false,usados=0;
+
+function pintarOcasiones(){
+  $("ocasiones").innerHTML=Object.entries(OCAS).map(([k,o])=>`<button class="op" data-k="${k}" aria-pressed="${k===oc}"><b>${o.e}</b>${o.n}</button>`).join("");
+  $("ocasiones").querySelectorAll(".op").forEach(b=>b.onclick=()=>{oc=b.dataset.k;premios=[...OCAS[oc].ideas];pintarOcasiones();pintarPremios();actualizar();$("s2").classList.add("on");});
+}
+function pintarTemas(){
+  $("temas").innerHTML=TEMAS.map((t,i)=>`<button class="tema" aria-label="${t.n}" aria-pressed="${i===tema}" style="background:conic-gradient(${t.c[0]} 0 25%,${t.c[1]} 0 50%,${t.c[2]} 0 75%,${t.c[3]} 0)"></button>`).join("");
+  $("temas").querySelectorAll(".tema").forEach((b,i)=>b.onclick=()=>{tema=i;pintarTemas();actualizar();});
+}
+function pintarPremios(){
+  const t=TEMAS[tema];
+  $("premios").innerHTML=premios.map((p,i)=>`<div class="premio-fila"><span class="n" style="background:${i%2?t.c[2]:t.c[0]}">${i+1}</span><input data-i="${i}" maxlength="26" value="${p.replace(/"/g,"&quot;")}" aria-label="Premio ${i+1}"></div>`).join("");
+  $("premios").querySelectorAll("input").forEach(x=>x.oninput=()=>{premios[+x.dataset.i]=x.value;dibujar();});
+}
+$("ideas").onclick=()=>{const all=Object.values(OCAS).flatMap(o=>o.ideas);const base=OCAS[oc].ideas;premios=premios.map((p,i)=>i<4?base[(base.indexOf(p)+3+i)%8]:p);premios=[...new Set(premios)];while(premios.length<8)premios.push(all[Math.floor(Math.random()*all.length)]);pintarPremios();dibujar();};
+
+const cv=$("rueda"),c=cv.getContext("2d"),R=320;
+function lum(h){const n=parseInt(h.slice(1),16);return (0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255))/255;}
+function dibujar(){
+  const t=TEMAS[tema],N=premios.length,A=2*Math.PI/N;c.clearRect(0,0,640,640);
+  for(let i=0;i<N;i++){
+    const col=t.c[i%4];c.beginPath();c.moveTo(R,R);c.arc(R,R,R-2,i*A-Math.PI/2,(i+1)*A-Math.PI/2);c.closePath();c.fillStyle=col;c.fill();
+    c.strokeStyle="rgba(228,196,126,.8)";c.lineWidth=3;c.stroke();
+    c.save();c.translate(R,R);c.rotate(i*A+A/2-Math.PI/2);c.textAlign="right";c.textBaseline="middle";
+    c.fillStyle=lum(col)>.6?"#2E0F20":"#FFFFFF";c.font="700 24px Outfit, sans-serif";
+    const w=(premios[i]||"…").replace(/^(Un|Una) /,"").split(" ");let l1="",l2="";
+    w.forEach(x=>{if(!l2&&(l1+" "+x).trim().length<=13)l1=(l1+" "+x).trim();else l2=(l2+" "+x).trim();});
+    if(l2.length>13)l2=l2.slice(0,12)+"…";
+    c.fillText(l1,R-30,l2?-14:0);if(l2)c.fillText(l2,R-30,14);c.restore();
+  }
+}
+function actualizar(){
+  const o=OCAS[oc],t=TEMAS[tema],r=document.documentElement.style;
+  r.setProperty("--fondo1",t.f[0]);r.setProperty("--fondo2",t.f[1]);r.setProperty("--a3",t.c[2]);
+  $("pvPre").textContent=o.pre;$("pvTit").textContent=$("para").value.trim()||(oc==="negocio"?"Tu negocio":"Tu persona especial");
+  $("pvSub").textContent=$("de").value.trim()&&oc!=="negocio"?`${o.sub} · De ${$("de").value.trim()}`:o.sub;
+  $("pvCentro").textContent=o.centro;pintarPremios();dibujar();
+}
+["para","de"].forEach(id=>$(id).addEventListener("input",()=>{actualizar();$("s2").classList.add("on");}));
+$("agua").innerHTML=Array(40).fill("<span>MUESTRA</span>").join("");
+
+/* Sonido */
+let ctx=null;function audio(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();}catch(e){}}
+function tono(f,d,ty="square",v=.035,t0=0){if(!ctx)return;const t=ctx.currentTime+t0,o=ctx.createOscillator(),g=ctx.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d);}
+
+$("girar").onclick=()=>{
+  if(girando)return;audio();girando=true;$("s3").classList.add("on");
+  const b=$("girar");b.disabled=true;b.textContent="Girando…";$("gana").classList.remove("show");
+  const N=premios.length,SEG=360/N,idx=Math.floor(Math.random()*N);
+  const obj=((-(idx*SEG+SEG/2)+(Math.random()-.5)*SEG*.5)%360+360)%360;
+  const ini=ang,fin=ang+(red()?3:7)*360+((obj-(ang%360))+360)%360,dur=red()?2000:5200,t0=performance.now();
+  let ult=-1;
+  (function paso(now){const t=Math.min(1,(now-t0)/dur),a=ini+(fin-ini)*(1-Math.pow(1-t,4));cv.style.transform=`rotate(${a}deg)`;
+    const s=Math.floor(((-a%360)+360)%360/SEG);if(s!==ult){ult=s;tono(1400,.03);}
+    if(t<1)requestAnimationFrame(paso);else{ang=fin;girando=false;
+      [523,659,784,1047].forEach((f,i)=>tono(f,.28,"triangle",.08,i*.11));
+      $("ganaTxt").textContent=premios[idx]||"…";$("gana").classList.add("show");confeti();
+      b.disabled=false;b.textContent="Girar otra vez";}
+  })(t0);
+};
+$("pagar").onclick=()=>$("modal").showModal();
+$("cerrar").onclick=()=>$("modal").close();
+
+function confeti(n=120){
+  if(red())return;const cnv=$("confeti"),x=cnv.getContext("2d");cnv.width=innerWidth;cnv.height=innerHeight;
+  const cols=[...TEMAS[tema].c,"#FFFFFF"],ps=[];
+  for(let i=0;i<n;i++)ps.push({x:innerWidth/2,y:innerHeight*.5,vx:(Math.random()-.5)*14,vy:-Math.random()*15-4,s:6+Math.random()*7,r:Math.random()*6,c:cols[i%cols.length]});
+  let k=0;(function loop(){x.clearRect(0,0,cnv.width,cnv.height);ps.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();});
+    if(++k<140)requestAnimationFrame(loop);else x.clearRect(0,0,cnv.width,cnv.height);})();
+}
+pintarOcasiones();pintarTemas();actualizar();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(dibujar);
+</script>
+<!-- Firma Creaciones Orozco™ -->
+<style>
+.co-firma{all:initial;display:block;box-sizing:border-box;width:100%;margin:32px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom,0px));background:#3F0F27;color:#FFF4F7;font:15px/1.5 "Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;position:relative;z-index:5;clear:both}
+.co-firma *{box-sizing:border-box}
+.co-firma .co-h{display:block;font-size:12px;color:#D8B7C6;letter-spacing:.02em}
+.co-firma .co-m{display:block;font-family:"Great Vibes","Snell Roundhand","Brush Script MT",cursive;font-size:32px;line-height:1.15;color:#E4C47E}
+.co-firma .co-p{margin:4px auto 14px;max-width:40ch;color:#F3CFDA;font-size:14px}
+.co-firma .co-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.co-firma a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;font-family:inherit}
+.co-firma .co-v{background:#E4C47E;color:#3F0F27}
+.co-firma .co-w{background:#1FA855;color:#fff}
+.co-firma a:focus-visible{outline:3px solid #E4C47E;outline-offset:3px}
+#coFirma{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))} /* deja libre la barra fija de pago */
+</style>
+<footer class="co-firma" id="coFirma"></footer>
+<script>
+{
+  const CO_TEL="17372583742"; // Número de WhatsApp de negocio con código de país, solo dígitos
+  const CO_WEB="index.html";
+  const coF=document.getElementById("coFirma");
+  const coTx={
+    es:{h:"Hecho con cariño por",p:"Calendarios, tarjetas y cupones digitales para regalar o para tu negocio. ¿Quieres uno así?",v:"Ver más diseños →",w:"💬 Pedir por WhatsApp",m:"¡Hola! Vi una creación de Creaciones Orozco™ y quiero una 😊"},
+    en:{h:"Made with love by",p:"Digital calendars, cards and coupons for gifts or your business. Want one like this?",v:"See more designs →",w:"💬 Order on WhatsApp",m:"Hi! I saw a Creaciones Orozco™ design and I want one 😊"}
+  };
+  const coPinta=()=>{
+    const t=coTx[(document.documentElement.lang||"es").slice(0,2)==="en"?"en":"es"];
+    coF.innerHTML=`<span class="co-h">${t.h}</span><span class="co-m">Creaciones Orozco™</span><p class="co-p">${t.p}</p><div class="co-b"><a class="co-v" href="${CO_WEB}" target="_blank" rel="noopener">${t.v}</a>${CO_TEL?`<a class="co-w" href="https://wa.me/${CO_TEL}?text=${encodeURIComponent(t.m)}" target="_blank" rel="noopener">${t.w}</a>`:""}</div>`;
+  };
+  coPinta();
+  const coObs=new MutationObserver(coPinta);
+  coObs.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+}
+</script>
+</body>
+</html>

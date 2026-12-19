@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para negocios · Creaciones Orozco™</title>
+<meta name="claude:search" content="Presentación para dueños de negocios de Creaciones Orozco™: ruletas de premios, tarjetas de lealtad, calendarios de promociones y cupones digitales para atraer clientes. Diapositivas a pantalla completa con una ruleta que se puede girar, planes y contacto por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--vino:#5A1838;--vino-d:#3F0F27;--vino-dd:#2A0A1A;--rubor:#F6D6DF;--crema:#FFF7F8;--oro:#B8893A;--oro-l:#E4C47E;--ink:#2E0F20;--soft:#7A5566;--wa:#1FA855;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Outfit",system-ui,sans-serif;color:var(--ink);background:var(--vino-dd);line-height:1.5;overflow:hidden}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.08}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--oro-l);outline-offset:3px;border-radius:10px}
+
+/* Barra superior */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;pointer-events:none}
+.top > *{pointer-events:auto}
+.volver{font-family:"Great Vibes",cursive;font-size:1.6rem;line-height:1.2;text-decoration:none;color:#FFF4F7;background:rgba(63,15,39,.82);padding:4px 16px;border-radius:999px;backdrop-filter:blur(6px)}
+.lang{display:flex;background:rgba(63,15,39,.82);border:1px solid rgba(228,196,126,.5);border-radius:999px;padding:3px;backdrop-filter:blur(6px)}
+.lang button{border:0;background:none;padding:6px 12px;border-radius:999px;font-weight:700;cursor:pointer;color:#FBE3EA}
+.lang button[aria-pressed="true"]{background:var(--oro-l);color:var(--vino-d)}
+
+/* Diapositivas */
+.deck{height:100svh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.sl{min-height:100svh;scroll-snap-align:start;position:relative;overflow:hidden;display:grid;place-items:center;padding:calc(70px + env(safe-area-inset-top,0px)) 20px calc(80px + env(safe-area-inset-bottom,0px))}
+.in{max-width:1000px;width:100%;position:relative;z-index:1}
+.oscuro{background:radial-gradient(circle at 20% 10%,#7A2550 0,transparent 45%),radial-gradient(circle at 90% 90%,rgba(228,196,126,.25) 0,transparent 40%),var(--vino);color:#FFF4F7}
+.claro{background:radial-gradient(circle at 85% 15%,var(--rubor) 0,transparent 45%),var(--crema)}
+.oro{background:linear-gradient(150deg,#F2D79A,#E4C47E 40%,#C99A48);color:var(--vino-d)}
+.eti{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:999px;border:1px solid currentColor;opacity:.85}
+.centro{text-align:center}
+.big{font-size:clamp(2.3rem,8vw,4.4rem);margin-top:14px}
+.big em{font-style:italic;color:var(--oro-l)}
+.claro .big em{color:var(--vino)}
+.oro .big em{color:var(--vino)}
+.lead{font-size:clamp(1.05rem,3.4vw,1.3rem);max-width:44ch;margin:16px auto 0;opacity:.92}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:15px 26px;font-weight:700;font-size:1.05rem;text-decoration:none;cursor:pointer;background:var(--oro-l);color:var(--vino-d);box-shadow:0 10px 24px rgba(0,0,0,.22);transition:transform .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn.vino{background:var(--vino);color:#FFF4F7}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.linea{background:transparent;color:inherit;border:1.5px solid currentColor;box-shadow:none}
+
+/* Animación de entrada */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.vista .rv{opacity:1;transform:none}
+.vista .rv:nth-child(2){transition-delay:.12s}.vista .rv:nth-child(3){transition-delay:.24s}.vista .rv:nth-child(4){transition-delay:.36s}.vista .rv:nth-child(5){transition-delay:.48s}.vista .rv:nth-child(6){transition-delay:.6s}
+
+/* Portada */
+.port{display:grid;gap:30px;align-items:center}
+@media (min-width:860px){.port{grid-template-columns:1.15fr .85fr}}
+.port .tx{text-align:center}
+@media (min-width:860px){.port .tx{text-align:left}.port .lead{margin-left:0}}
+.marca{font-size:clamp(1.8rem,6vw,2.4rem);color:var(--oro-l);display:block;line-height:1}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;justify-content:center}
+@media (min-width:860px){.ctas{justify-content:flex-start}}
+.ruedaDeco{width:min(300px,70vw);aspect-ratio:1;margin:0 auto;border-radius:50%;position:relative;animation:gira 14s linear infinite;box-shadow:0 0 0 10px rgba(228,196,126,.35),0 24px 60px rgba(0,0,0,.45)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.chispa{position:absolute;color:var(--oro-l);font-size:1.4rem;animation:brilla 2.6s ease-in-out infinite}
+@keyframes brilla{50%{opacity:.25;transform:scale(.7)}}
+.baja{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:.9rem;opacity:.85;text-decoration:none;color:#FBE3EA;z-index:2}
+.baja i{font-style:normal;font-size:1.4rem;animation:rebota 1.6s ease-in-out infinite}
+@keyframes rebota{50%{transform:translateY(7px)}}
+
+/* Problema */
+.vs{display:grid;gap:18px;margin-top:30px}
+@media (min-width:760px){.vs{grid-template-columns:1fr auto 1fr;align-items:center}}
+.caja{border-radius:26px;padding:26px 24px;text-align:left}
+.caja h3{font-size:1.4rem;margin-bottom:12px}
+.caja ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.caja li{padding-left:30px;position:relative}
+.caja li::before{position:absolute;left:0;top:-1px;font-size:1.1rem}
+.antes{background:#fff;border:1.5px solid #EAD3DB;color:var(--soft)}
+.antes h3{color:var(--soft)}
+.antes li::before{content:"✗";color:#B3264F;font-weight:700}
+.ahora{background:var(--vino);color:#FFF4F7;box-shadow:0 18px 40px rgba(90,24,56,.3)}
+.ahora h3{color:var(--oro-l)}
+.ahora li::before{content:"✓";color:var(--oro-l);font-weight:700}
+.flecha{font-size:2.4rem;color:var(--oro);text-align:center}
+@media (max-width:759px){.flecha{transform:rotate(90deg)}}
+
+/* Ruleta interactiva */
+.juego{display:grid;gap:30px;align-items:center;margin-top:10px}
+@media (min-width:860px){.juego{grid-template-columns:1fr 1fr}}
+.pasos{display:grid;gap:14px;text-align:left}
+.paso{display:flex;gap:14px;align-items:flex-start;background:rgba(255,244,247,.08);border:1px solid rgba(228,196,126,.35);border-radius:20px;padding:16px 18px}
+.paso .n{flex:0 0 44px;height:44px;border-radius:50%;background:var(--oro-l);color:var(--vino-d);display:grid;place-items:center;font-weight:700;font-size:1.2rem}
+.paso h3{font-size:1.15rem}
+.paso p{margin:2px 0 0;color:#F3CFDA;font-size:.96rem}
+.mesa{display:grid;justify-items:center;gap:16px}
+.rwrap{position:relative;width:min(320px,78vw);aspect-ratio:1}
+.puntero{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid var(--oro-l);z-index:3;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4))}
+.rueda{width:100%;height:100%;border-radius:50%;position:relative;transition:transform 4.2s cubic-bezier(.12,.75,.12,1);box-shadow:0 0 0 8px var(--oro-l),0 0 0 14px rgba(228,196,126,.3),0 26px 60px rgba(0,0,0,.5)}
+.rueda span{position:absolute;left:50%;top:50%;width:46%;transform-origin:0 50%;text-align:right;padding-right:14px;font-weight:700;font-size:clamp(.72rem,2.6vw,.9rem);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);margin-top:-.7em;white-space:nowrap}
+.eje{position:absolute;left:50%;top:50%;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;background:var(--crema);border:4px solid var(--oro-l);display:grid;place-items:center;font-family:"Great Vibes",cursive;font-size:1.6rem;color:var(--vino);z-index:2}
+.premio{min-height:2.6em;text-align:center;font-family:"Playfair Display",serif;font-size:1.3rem;color:var(--oro-l)}
+.premio.sale{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.12)}100%{transform:none;opacity:1}}
+.confeti{position:fixed;top:-20px;width:10px;height:14px;z-index:30;pointer-events:none;animation:cae linear forwards}
+@keyframes cae{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* Herramientas */
+.herr{display:grid;gap:16px;margin-top:30px}
+@media (min-width:620px){.herr{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.herr{grid-template-columns:repeat(4,1fr)}}
+.tool{background:#fff;border:1.5px solid #F0DCE3;border-radius:24px;padding:24px 20px;text-align:left;box-shadow:0 12px 30px rgba(90,24,56,.1);transition:transform .25s}
+.tool:hover{transform:translateY(-6px) rotate(-.5deg)}
+.tool .ico{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:1.8rem;background:linear-gradient(150deg,var(--vino),var(--vino-d));margin-bottom:12px}
+.tool h3{font-size:1.25rem}
+.tool p{margin:6px 0 0;color:var(--soft);font-size:.96rem}
+
+/* Ideal para */
+.negs{display:grid;gap:14px;margin-top:30px;grid-template-columns:1fr 1fr}
+@media (min-width:860px){.negs{grid-template-columns:repeat(4,1fr)}}
+.neg{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;background:rgba(255,244,247,.08);border:1px solid rgba(228,196,126,.4);border-radius:24px;padding:22px 14px;transition:transform .25s,background .25s}
+.neg:hover{transform:translateY(-5px);background:rgba(255,244,247,.16)}
+.neg .e{font-size:2.6rem;line-height:1}
+.neg b{font-family:"Playfair Display",serif;font-size:1.15rem}
+.neg small{color:#F3CFDA;font-size:.88rem}
+.neg .vm{margin-top:4px;font-weight:700;font-size:.85rem;color:var(--oro-l)}
+.mas{margin-top:18px;color:#F3CFDA}
+
+/* Por qué funciona */
+.razones{display:grid;gap:14px;margin-top:30px}
+@media (min-width:760px){.razones{grid-template-columns:repeat(3,1fr)}}
+.raz{background:rgba(255,255,255,.55);border:1.5px solid rgba(90,24,56,.18);border-radius:22px;padding:20px;text-align:left}
+.raz .e{font-size:1.8rem}
+.raz h3{font-size:1.15rem;margin-top:6px}
+.raz p{margin:4px 0 0;font-size:.95rem;color:#5A2A40}
+
+/* Planes */
+.planes{display:grid;gap:14px;margin-top:30px}
+@media (min-width:640px){.planes{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.planes{grid-template-columns:repeat(4,1fr)}}
+.plan{background:#fff;border:1.5px solid #F0DCE3;border-radius:24px;padding:22px 18px;text-align:left;position:relative;display:flex;flex-direction:column}
+.plan.top{border-color:var(--oro);box-shadow:0 16px 36px rgba(90,24,56,.18)}
+.plan .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--vino);color:#FFF4F7;font-size:.75rem;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.plan .e{font-size:1.7rem}
+.plan h3{font-size:1.3rem;margin-top:4px}
+.plan .g{color:var(--soft);font-style:italic;font-size:.93rem;margin:2px 0 0;flex:1}
+.plan .m{font-family:"Playfair Display",serif;font-weight:700;font-size:2.1rem;color:var(--vino);margin-top:10px;line-height:1}
+.plan .m small{font-family:"Outfit",sans-serif;font-size:.8rem;color:var(--soft);font-weight:500}
+.plan .btn{margin-top:14px;padding:11px 16px;font-size:.95rem;width:100%}
+
+/* Final */
+.final .script.t{font-size:clamp(3rem,13vw,5.5rem);color:var(--oro-l);line-height:1;display:block}
+.tel{display:inline-block;margin-top:18px;font-weight:700;font-size:1.2rem;text-decoration:none;color:#FFF4F7;border-bottom:2px solid rgba(228,196,126,.6)}
+
+/* Puntos de navegación */
+.puntos{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:10px}
+.puntos button{width:12px;height:12px;border-radius:50%;border:2px solid var(--oro-l);background:transparent;padding:0;cursor:pointer;transition:transform .2s,background .2s}
+.puntos button[aria-current="true"]{background:var(--oro-l);transform:scale(1.3)}
+@media (max-width:620px){.puntos{right:6px;gap:8px}.puntos button{width:9px;height:9px}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.deck{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="volver" href="index.html">Creaciones Orozco™</a>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button></div>
+</div>
+<nav class="puntos" id="puntos" aria-label="Diapositivas"></nav>
+
+<main class="deck" id="deck">
+  <!-- 1 Portada -->
+  <section class="sl oscuro" aria-label="Portada">
+    <div class="in port">
+      <div class="tx">
+        <span class="marca script rv">Creaciones Orozco™</span>
+        <span class="eti rv" data-t="p_eti"></span>
+        <h1 class="big rv" data-t="p_t"></h1>
+        <p class="lead rv" data-t="p_p"></p>
+        <div class="ctas rv"><a class="btn" href="#s3" data-t="p_b1"></a><a class="btn linea wa-link" target="_blank" rel="noopener" data-t="p_b2"></a></div>
+      </div>
+      <div class="rv" style="position:relative">
+        <div class="ruedaDeco" id="ruedaDeco" aria-hidden="true"></div>
+        <span class="chispa" style="top:4%;left:6%" aria-hidden="true">✦</span>
+        <span class="chispa" style="bottom:8%;right:4%;animation-delay:1s" aria-hidden="true">✦</span>
+        <span class="chispa" style="top:40%;right:-2%;animation-delay:.5s" aria-hidden="true">✦</span>
+      </div>
+    </div>
+    <a class="baja" href="#s2"><span data-t="baja"></span><i aria-hidden="true">↓</i></a>
+  </section>
+
+  <!-- 2 Antes / Ahora -->
+  <section class="sl claro" id="s2" aria-label="Antes y ahora">
+    <div class="in centro">
+      <span class="eti rv" style="color:var(--vino)" data-t="a_eti"></span>
+      <h2 class="big rv" data-t="a_t"></h2>
+      <div class="vs rv">
+        <div class="caja antes"><h3 data-t="a_h1"></h3><ul id="antes"></ul></div>
+        <div class="flecha" aria-hidden="true">➜</div>
+        <div class="caja ahora"><h3 data-t="a_h2"></h3><ul id="ahora"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Ruleta interactiva -->
+  <section class="sl oscuro" id="s3" aria-label="Pruébala">
+    <div class="in centro">
+      <span class="eti rv" data-t="r_eti"></span>
+      <h2 class="big rv" data-t="r_t"></h2>
+      <div class="juego rv">
+        <div class="pasos">
+          <div class="paso"><div class="n">1</div><div><h3 data-t="r1t"></h3><p data-t="r1"></p></div></div>
+          <div class="paso"><div class="n">2</div><div><h3 data-t="r2t"></h3><p data-t="r2"></p></div></div>
+          <div class="paso"><div class="n">3</div><div><h3 data-t="r3t"></h3><p data-t="r3"></p></div></div>
+        </div>
+        <div class="mesa">
+          <div class="rwrap"><div class="puntero" aria-hidden="true"></div><div class="rueda" id="rueda" aria-hidden="true"></div><div class="eje">CO</div></div>
+          <button class="btn" id="girar" data-t="r_b"></button>
+          <div class="premio" id="premio" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Herramientas -->
+  <section class="sl claro" aria-label="Herramientas">
+    <div class="in centro">
+      <span class="eti rv" style="color:var(--vino)" data-t="h_eti"></span>
+      <h2 class="big rv" data-t="h_t"></h2>
+      <div class="herr rv" id="herr"></div>
+    </div>
+  </section>
+
+  <!-- 5 Ideal para -->
+  <section class="sl oscuro" aria-label="Ideal para">
+    <div class="in centro">
+      <span class="eti rv" data-t="n_eti"></span>
+      <h2 class="big rv" data-t="n_t"></h2>
+      <div class="negs rv" id="negs"></div>
+      <p class="mas rv" data-t="n_mas"></p>
+    </div>
+  </section>
+
+  <!-- 6 Por qué funciona -->
+  <section class="sl oro" aria-label="Por qué funciona">
+    <div class="in centro">
+      <span class="eti rv" data-t="w_eti"></span>
+      <h2 class="big rv" data-t="w_t"></h2>
+      <div class="razones rv" id="razones"></div>
+    </div>
+  </section>
+
+  <!-- 7 Planes -->
+  <section class="sl claro" aria-label="Planes">
+    <div class="in centro">
+      <span class="eti rv" style="color:var(--vino)" data-t="pl_eti"></span>
+      <h2 class="big rv" data-t="pl_t"></h2>
+      <div class="planes rv" id="planes"></div>
+    </div>
+  </section>
+
+  <!-- 8 Final -->
+  <section class="sl oscuro final" aria-label="Contacto">
+    <div class="in centro">
+      <span class="script t rv" data-t="f_s"></span>
+      <h2 class="big rv" data-t="f_t"></h2>
+      <p class="lead rv" data-t="f_p"></p>
+      <div class="ctas rv" style="justify-content:center"><a class="btn wa wa-link" target="_blank" rel="noopener" data-t="f_b"></a></div>
+      <a class="tel rv wa-link" target="_blank" rel="noopener">💬 +1 (737) 258-3742</a>
+    </div>
+  </section>
+</main>
+
+<script>
+const TEL="17372583742";
+const PREMIOS={
+  es:["10% OFF","Taco gratis","2×1","Bebida gratis","15% OFF","Postre gratis"],
+  en:["10% OFF","Free taco","2-for-1","Free drink","15% OFF","Free dessert"]
+};
+const COLORES=["#D7263D","#1B7A5A","#E9A93A","#3C5AA6","#B3264F","#7A2550"];
+const T={
+  es:{
+    p_eti:"Para dueños de negocio",p_t:"Que giren, que ganen <em>y que regresen</em>",
+    p_p:"Ruletas de premios, tarjetas de lealtad y cupones digitales que convierten a quien pasa por tu puerta en cliente que vuelve. Todo desde el celular, sin apps.",
+    p_b1:"🎡 Pruébala ahora",p_b2:"💬 Hablemos",baja:"Desliza",
+    a_eti:"El problema",a_t:"Los volantes se tiran. <em>Las ofertas se olvidan.</em>",
+    a_h1:"Antes",a_h2:"Con Creaciones Orozco™",
+    antes:["El volante termina en la basura","El cliente compra una vez y no regresa","No sabes cómo contactarlo después","Tu promoción se ve igual a la de todos"],
+    ahora:["Un juego que da gusto abrir y compartir","Un premio que lo trae de vuelta","Te escribe directo a tu WhatsApp","Tu marca, tus colores, tu estilo"],
+    r_eti:"Pruébala tú",r_t:"Así de fácil <em>lo vive tu cliente</em>",
+    r1t:"Escanea el QR",r1:"En tu mostrador, mesa o ventana. Se abre al instante en su celular.",
+    r2t:"Gira la ruleta",r2:"La emoción de ganar algo hace que se quede y lo cuente.",
+    r3t:"Regresa a cobrar",r3:"Su premio tiene código y fecha: vuelve a tu negocio a usarlo.",
+    r_b:"🎡 ¡Girar!",r_g:"Girando…",r_w:"🎉 ¡Ganaste {p}! Muéstralo en caja",
+    h_eti:"Tus herramientas",h_t:"Todo lo que necesitas <em>para atraer gente</em>",
+    herr:[["🎡","Ruleta de premios","Tus clientes giran y ganan descuentos o productos. Un juego que da ganas de volver."],
+          ["⭐","Tarjeta de lealtad","Sellos digitales en el celular: a la quinta visita, premio. Sin tarjetas de papel que se pierden."],
+          ["📅","Calendario de promociones","Una oferta nueva cada día de tu temporada fuerte, con código y pedido por WhatsApp."],
+          ["🎟️","Cupones con código","Descuentos bonitos para compartir en redes y grupos. Cada uno lleva a tu negocio."]],
+    n_eti:"Ideal para",n_t:"Negocios que viven <em>de su gente</em>",
+    negs:[["🌮","Taquerías y restaurantes","Taco gratis, 2×1, bebida","taqueria-los-primos.html"],
+          ["💐","Florerías","Promos de San Valentín y Día de las Madres","floreria-petalos.html"],
+          ["💅","Salones de belleza","Citas por WhatsApp con oferta del día","bella-rosa.html"],
+          ["🥐","Panaderías y cafés","Ruleta + tarjeta de sellos","panaderia-dulce-hogar.html"]],
+    ver:"Ver ejemplo →",n_mas:"…y también tiendas, barberías, gimnasios, food trucks y cualquier negocio que quiera más clientes.",
+    w_eti:"Por qué funciona",w_t:"La gente regresa <em>por lo que se gana</em>",
+    raz:[["🎮","Es un juego","A todos nos gusta ganar. Girar una ruleta se siente como un regalo, no como un anuncio."],
+         ["🔁","Da una razón para volver","El premio se cobra en otra visita, así el cliente regresa a tu negocio."],
+         ["📲","Se comparte solo","Un enlace bonito se manda por WhatsApp y redes. Tus clientes te hacen la publicidad."],
+         ["💬","Directo a tu WhatsApp","Pedidos, citas y preguntas te llegan a ti, sin intermediarios."],
+         ["🌎","En español e inglés","Llega a toda tu comunidad, a los abuelos y a los nietos."],
+         ["⚡","Sin apps ni complicaciones","Se abre con un QR o un enlace. Listo en 48 horas."]],
+    pl_eti:"Planes para negocios",pl_t:"Empieza hoy, <em>crece cuando quieras</em>",usd:"USD",pop:"⭐ Más pedido",
+    planes:[["🚀","$39","Arranque","Para el negocio que apenas empieza.","Empezar"],
+            ["📈","$100","Crece","Ruleta + tarjeta de lealtad, bilingüe y con póster QR.","Quiero crecer",1],
+            ["🔥","$150","Temporada","Calendario de promociones diarias para tus fechas fuertes.","Armar mi temporada"],
+            ["💎","$250+","Marca a la medida","Diseño exclusivo y varias campañas al año.","Cotizar mi proyecto"]],
+    pl_msg:"¡Hola! Vi la presentación para negocios y me interesa el plan {p} 😊",
+    f_s:"¿Listo?",f_t:"Pon a girar <em>tu negocio</em>",
+    f_p:"Escríbeme y en 48 horas tienes tu ruleta, tu QR y tu promoción lista para atraer gente.",
+    f_b:"💬 Quiero mi ruleta",
+    wa:"¡Hola! Vi la presentación para negocios de Creaciones Orozco™ y quiero atraer más clientes 😊"
+  },
+  en:{
+    p_eti:"For business owners",p_t:"They spin, they win, <em>they come back</em>",
+    p_p:"Prize wheels, loyalty cards and digital coupons that turn people walking by into customers who return. All from their phone, no apps.",
+    p_b1:"🎡 Try it now",p_b2:"💬 Let’s talk",baja:"Swipe",
+    a_eti:"The problem",a_t:"Flyers get tossed. <em>Deals get forgotten.</em>",
+    a_h1:"Before",a_h2:"With Creaciones Orozco™",
+    antes:["The flyer ends up in the trash","Customers buy once and never return","No way to reach them afterwards","Your promo looks like everyone else’s"],
+    ahora:["A game people love to open and share","A prize that brings them back","They message your WhatsApp directly","Your brand, your colors, your style"],
+    r_eti:"Try it yourself",r_t:"This is how easy it is <em>for your customer</em>",
+    r1t:"Scan the QR",r1:"On your counter, table or window. Opens instantly on their phone.",
+    r2t:"Spin the wheel",r2:"The thrill of winning makes them stay and tell others.",
+    r3t:"Come back to claim",r3:"The prize has a code and a date: they return to use it.",
+    r_b:"🎡 Spin!",r_g:"Spinning…",r_w:"🎉 You won {p}! Show it at checkout",
+    h_eti:"Your tools",h_t:"Everything you need <em>to draw people in</em>",
+    herr:[["🎡","Prize wheel","Customers spin and win discounts or products. A game that makes them want to return."],
+          ["⭐","Loyalty card","Digital stamps on their phone: fifth visit, a reward. No paper cards to lose."],
+          ["📅","Promo calendar","A new deal every day of your busy season, with a code and WhatsApp ordering."],
+          ["🎟️","Coupon codes","Beautiful discounts to share on social media and group chats. Each one leads to you."]],
+    n_eti:"Perfect for",n_t:"Businesses that live <em>on their people</em>",
+    negs:[["🌮","Taquerias & restaurants","Free taco, 2-for-1, drinks","taqueria-los-primos.html"],
+          ["💐","Florists","Valentine’s and Mother’s Day promos","floreria-petalos.html"],
+          ["💅","Beauty salons","WhatsApp bookings with a daily deal","bella-rosa.html"],
+          ["🥐","Bakeries & cafés","Prize wheel + stamp card","panaderia-dulce-hogar.html"]],
+    ver:"See example →",n_mas:"…and also shops, barbers, gyms, food trucks and any business that wants more customers.",
+    w_eti:"Why it works",w_t:"People come back <em>for what they win</em>",
+    raz:[["🎮","It’s a game","Everyone loves to win. Spinning a wheel feels like a gift, not an ad."],
+         ["🔁","A reason to return","The prize is claimed on another visit, so customers come back."],
+         ["📲","It shares itself","A beautiful link travels through WhatsApp and social media. Customers advertise for you."],
+         ["💬","Straight to your WhatsApp","Orders, bookings and questions come to you, no middlemen."],
+         ["🌎","Spanish and English","Reach your whole community, grandparents and grandkids."],
+         ["⚡","No apps, no hassle","Opens with a QR or a link. Ready in 48 hours."]],
+    pl_eti:"Business plans",pl_t:"Start today, <em>grow whenever you want</em>",usd:"USD",pop:"⭐ Most popular",
+    planes:[["🚀","$39","Starter","For the business just getting started.","Get started"],
+            ["📈","$100","Grow","Wheel + loyalty card, bilingual, with a QR poster.","I want to grow",1],
+            ["🔥","$150","Season","Daily promo calendar for your busiest dates.","Build my season"],
+            ["💎","$250+","Custom Brand","Exclusive design and several campaigns a year.","Quote my project"]],
+    pl_msg:"Hi! I saw the business presentation and I’m interested in the {p} plan 😊",
+    f_s:"Ready?",f_t:"Get your business <em>spinning</em>",
+    f_p:"Message me and in 48 hours you’ll have your wheel, your QR and your promo ready to bring people in.",
+    f_b:"💬 I want my wheel",
+    wa:"Hi! I saw the Creaciones Orozco™ business presentation and I want more customers 😊"
+  }
+};
+let L="es",giros=0,girando=false;
+const $=id=>document.getElementById(id);
+const wa=m=>`https://wa.me/${TEL}?text=${encodeURIComponent(m)}`;
+
+function pintarRueda(el,etiquetas){
+  const n=COLORES.length,paso=360/n;
+  el.style.background=`conic-gradient(${COLORES.map((c,i)=>`${c} ${i*paso}deg ${(i+1)*paso}deg`).join(",")})`;
+  el.innerHTML=etiquetas?etiquetas.map((p,i)=>`<span style="transform:rotate(${i*paso+paso/2-90}deg)">${p}</span>`).join(""):"";
+}
+
+function idioma(l){
+  L=l;document.documentElement.lang=l;const t=T[l];
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  document.querySelectorAll("[data-t]").forEach(e=>{if(t[e.dataset.t]!=null)e.innerHTML=t[e.dataset.t];});
+  $("antes").innerHTML=t.antes.map(x=>`<li>${x}</li>`).join("");
+  $("ahora").innerHTML=t.ahora.map(x=>`<li>${x}</li>`).join("");
+  $("herr").innerHTML=t.herr.map(([e,h,p])=>`<div class="tool"><div class="ico">${e}</div><h3>${h}</h3><p>${p}</p></div>`).join("");
+  $("negs").innerHTML=t.negs.map(([e,h,p,u])=>`<a class="neg" href="${u}"><span class="e">${e}</span><b>${h}</b><small>${p}</small><span class="vm">${t.ver}</span></a>`).join("");
+  $("razones").innerHTML=t.raz.map(([e,h,p])=>`<div class="raz"><div class="e">${e}</div><h3>${h}</h3><p>${p}</p></div>`).join("");
+  $("planes").innerHTML=t.planes.map(([e,m,h,g,b,top])=>`<div class="plan${top?" top":""}">${top?`<span class="tag">${t.pop}</span>`:""}<div class="e">${e}</div><h3>${h}</h3><p class="g">${g}</p><div class="m">${m} <small>${t.usd}</small></div><a class="btn ${top?"":"vino"}" target="_blank" rel="noopener" href="${wa(t.pl_msg.replace("{p}",h+" ("+m+")"))}">${b}</a></div>`).join("");
+  document.querySelectorAll(".wa-link").forEach(a=>a.href=wa(t.wa));
+  pintarRueda($("rueda"),PREMIOS[l]);
+  $("premio").textContent="";
+}
+
+$("girar").onclick=()=>{
+  if(girando)return;girando=true;
+  const n=PREMIOS[L].length,paso=360/n,gana=Math.floor(Math.random()*n);
+  giros+=5;
+  const destino=giros*360+(360-(gana*paso+paso/2));
+  $("rueda").style.transform=`rotate(${destino}deg)`;
+  $("girar").textContent=T[L].r_g;$("premio").textContent="";$("premio").classList.remove("sale");
+  const fin=()=>{
+    girando=false;$("girar").textContent=T[L].r_b;
+    $("premio").textContent=T[L].r_w.replace("{p}",PREMIOS[L][gana]);
+    void $("premio").offsetWidth;$("premio").classList.add("sale");confeti();
+  };
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){fin();}else{setTimeout(fin,4300);}
+};
+function confeti(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const cs=["#E4C47E","#F6D6DF","#D7263D","#1B7A5A","#3C5AA6","#fff"];
+  for(let i=0;i<70;i++){const d=document.createElement("i");d.className="confeti";
+    d.style.left=Math.random()*100+"vw";d.style.background=cs[i%cs.length];
+    d.style.animationDuration=(1.8+Math.random()*1.6)+"s";d.style.animationDelay=Math.random()*.4+"s";
+    d.style.borderRadius=i%3?"2px":"50%";document.body.appendChild(d);setTimeout(()=>d.remove(),4000);}
+}
+
+// Puntos y animaciones de entrada
+const slides=[...document.querySelectorAll(".sl")];
+$("puntos").innerHTML=slides.map((s,i)=>`<button aria-label="${s.getAttribute("aria-label")}" data-i="${i}"></button>`).join("");
+$("puntos").onclick=e=>{const b=e.target.closest("button");if(b)slides[b.dataset.i].scrollIntoView();};
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting){en.target.classList.add("vista");
+    const i=slides.indexOf(en.target);
+    document.querySelectorAll(".puntos button").forEach((b,j)=>b.setAttribute("aria-current",j===i));}
+}),{threshold:.45});
+slides.forEach(s=>io.observe(s));
+document.addEventListener("keydown",e=>{
+  const i=slides.findIndex(s=>Math.abs(s.getBoundingClientRect().top)<innerHeight/2);
+  if(["ArrowDown","PageDown"," "].includes(e.key)&&e.target.tagName!=="BUTTON"){e.preventDefault();slides[Math.min(i+1,slides.length-1)].scrollIntoView();}
+  if(["ArrowUp","PageUp"].includes(e.key)){e.preventDefault();slides[Math.max(i-1,0)].scrollIntoView();}
+});
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>idioma(b.dataset.l));
+pintarRueda($("ruedaDeco"));
+idioma(new URLSearchParams(location.search).get("lang")==="en"?"en":"es");
+</script>
+</body>
+</html>

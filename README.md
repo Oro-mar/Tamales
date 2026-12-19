@@ -71,6 +71,16 @@ Página para presentar el proyecto: 15 muestras ya personalizadas, cada una con 
 hacer en vivo y un QR grande para que el público la pruebe en su celular.
 "Empezar presentación" recorre los QR con las flechas ← →. No aparece en buscadores (noindex).
 
+## Páginas de muestra
+
+Cada producto del catálogo abre su propia página en este mismo sitio:
+`crea-tu-ruleta.html`, `san-valentin.html`, `para-mama.html`, `cumpleanos-karla.html`, `dia-del-padre.html`,
+`calendario-mariana.html`, `crea-tu-calendario.html`, `taqueria-los-primos.html`, `floreria-petalos.html`,
+`bella-rosa.html`, `panaderia-dulce-hogar.html`. Además: `ruleta-bienvenida.html` (descuento para primeros clientes),
+`navidad.html`, `cumple-aniversario.html` y `negocios.html` (aparecen como destacados en la página principal).
+
+**Importante:** Render publica la rama `main` de este repositorio (`Oro-mar/Creaciones`).
+
 ## Cómo editar
 
 | Qué quieres cambiar | Archivo |

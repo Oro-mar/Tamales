@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Florería Pétalos: San Valentín</title>
+<meta name="claude:search" content="Página promocional de muestra de San Valentín para la Florería Pétalos con una ruleta de premios interactiva. Cada cliente gira una vez y obtiene un descuento o regalo con código para su pedido. Incluye dirección, horario, productos destacados y botón para encargar por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#FFE3EC;--bg2:#FFF6F8;--texto:#3B1424;--titulo:#5A1530;--suave:#8A5468;--acento:#E23D74;--acento2:#A8164A;--sobreAcento:#FFFFFF;--oro:#C99A3C;--oro2:#8C6420;--sobreOro:#3B1424;--papel:#FFFFFF;--papelTxt:#3B1424;--papelSoft:#FFE7EF;--portada:#E23D74;--portadaTxt:#FFFFFF;--tarjeta:#FFFFFF;--borde:#F2C9D6;--chip:#FFE7EF;--aro:#A8164A;--foco:#FFF1C9;--f-script:'Great Vibes';--f-titulo:'Playfair Display';--f-body:'Outfit';
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#FFE3EC;--bg2:#FFF6F8;--texto:#3B1424;--titulo:#5A1530;--suave:#8A5468;--acento:#E23D74;--acento2:#A8164A;--sobreAcento:#FFFFFF;--oro:#C99A3C;--oro2:#8C6420;--sobreOro:#3B1424;--papel:#FFFFFF;--papelTxt:#3B1424;--papelSoft:#FFE7EF;--portada:#E23D74;--portadaTxt:#FFFFFF;--tarjeta:#FFFFFF;--borde:#F2C9D6;--chip:#FFE7EF;--aro:#A8164A;--foco:#FFF1C9;--f-script:'Great Vibes';--f-titulo:'Playfair Display';--f-body:'Outfit'; color-scheme:light}}
+:root[data-theme="dark"]{--bg1:#FFE3EC;--bg2:#FFF6F8;--texto:#3B1424;--titulo:#5A1530;--suave:#8A5468;--acento:#E23D74;--acento2:#A8164A;--sobreAcento:#FFFFFF;--oro:#C99A3C;--oro2:#8C6420;--sobreOro:#3B1424;--papel:#FFFFFF;--papelTxt:#3B1424;--papelSoft:#FFE7EF;--portada:#E23D74;--portadaTxt:#FFFFFF;--tarjeta:#FFFFFF;--borde:#F2C9D6;--chip:#FFE7EF;--aro:#A8164A;--foco:#FFF1C9;--f-script:'Great Vibes';--f-titulo:'Playfair Display';--f-body:'Outfit'; color-scheme:light}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;min-height:100%;color:var(--texto);background:var(--bg2);
+  background:radial-gradient(120% 70% at 50% 0%,var(--bg1),var(--bg2) 70%) fixed;
+  font-family:var(--f-body),system-ui,-apple-system,sans-serif;line-height:1.6;font-size:1.04rem;overflow-x:hidden}
+.script{font-family:var(--f-script),"Snell Roundhand","Brush Script MT",cursive;font-weight:400;line-height:1}
+h1,h2,h3{font-family:var(--f-titulo),Georgia,serif;margin:0;line-height:1.12}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:4px;border-radius:10px}
+main{max-width:520px;margin:0 auto;padding:22px 18px 80px;position:relative;z-index:1}
+
+/* Partículas de fondo */
+#fondo{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#fondo span{position:absolute;bottom:-40px;opacity:.55;animation:flotar linear infinite}
+@keyframes flotar{to{transform:translateY(-115vh) rotate(260deg)}}
+
+/* ---------- Regalo: tarjeta ---------- */
+.escena{perspective:1600px;margin:24px auto 0;width:min(86vw,370px);aspect-ratio:3/4;position:relative}
+.interior,.portada{position:absolute;inset:0;border-radius:20px}
+.interior{background:var(--papel);color:var(--papelTxt);box-shadow:0 26px 60px rgba(0,0,0,.35);padding:30px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.interior::before{content:"";position:absolute;inset:10px;border:1.5px solid var(--oro);border-radius:14px;opacity:.6;pointer-events:none}
+.interior .icono{font-size:3.2rem;margin-bottom:6px}
+.interior .script{font-size:clamp(2.3rem,10vw,2.8rem);color:var(--acento2)}
+.interior p{font-family:var(--f-titulo),Georgia,serif;font-style:italic;font-size:1.03rem;margin:12px 0 0}
+.interior .firma{font-family:var(--f-script),cursive;font-size:1.8rem;color:var(--oro2);margin-top:14px}
+.portada{transform-origin:left center;transition:transform 1.4s cubic-bezier(.6,.05,.25,1);transform-style:preserve-3d;cursor:pointer;border:0;padding:0;background:none;z-index:3}
+.portada .cara,.portada .dorso{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.portada .cara{background:var(--portada);color:var(--portadaTxt);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;box-shadow:0 26px 60px rgba(0,0,0,.45);overflow:hidden}
+.portada .cara::before{content:"";position:absolute;inset:12px;border:1.5px solid var(--oro);border-radius:14px;opacity:.75}
+.portada .cara::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,255,255,.22) 80%,transparent 90%);animation:brillo 4s linear infinite}
+@keyframes brillo{to{transform:rotate(360deg)}}
+.portada .emblema{font-size:4.4rem;position:relative;z-index:1;animation:late 1.8s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.1)}}
+.portada .pre{position:relative;z-index:1;font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--oro);margin-top:10px}
+.portada .nombre{position:relative;z-index:1;font-size:clamp(3rem,14vw,4rem);margin-top:6px}
+.portada .toca{position:relative;z-index:1;margin-top:20px;font-size:.86rem;letter-spacing:.06em;opacity:.85;animation:parp 2s ease-in-out infinite}
+@keyframes parp{50%{opacity:.35}}
+.portada .dorso{background:var(--portada);filter:brightness(.8);transform:rotateY(180deg)}
+.escena.abierta .portada{transform:rotateY(-170deg)}
+.escena.abierta .portada .toca{opacity:0}
+.bajar{display:block;margin:26px auto 0;opacity:0;pointer-events:none;transition:opacity .6s}
+.bajar.ver{opacity:1;pointer-events:auto}
+
+/* ---------- Negocio: encabezado ---------- */
+.neg-hero{text-align:center;padding:16px 0 6px}
+.logo{width:92px;height:92px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--acento);color:var(--sobreAcento);font-family:var(--f-titulo),serif;font-weight:800;font-size:2rem;box-shadow:0 0 0 5px var(--bg2),0 0 0 8px var(--oro)}
+.neg-hero h1{font-size:clamp(2.3rem,11vw,3rem);margin-top:16px;color:var(--titulo)}
+.neg-hero .lema{color:var(--suave);margin:6px auto 0;max-width:32ch}
+.banda{display:inline-block;margin-top:14px;background:var(--oro);color:var(--sobreOro);font-weight:800;padding:8px 16px;border-radius:999px;font-size:.95rem;animation:late 2.2s ease-in-out infinite}
+
+/* ---------- Ruleta ---------- */
+.ruleta-sec{margin-top:40px;text-align:center}
+.oculto{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.oculto.ver{opacity:1;transform:none}
+.ruleta-sec .script{font-size:2.3rem;color:var(--oro)}
+.ruleta-sec h2{font-size:clamp(1.7rem,7.5vw,2.2rem);margin-top:4px;color:var(--titulo)}
+.ruleta-sec .hint{color:var(--suave);margin:8px auto 0;max-width:34ch}
+.rw{position:relative;width:min(86vw,350px);aspect-ratio:1;margin:30px auto 18px}
+.aro{position:absolute;inset:-16px;width:calc(100% + 32px);height:calc(100% + 32px);z-index:0}
+#rueda{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;will-change:transform}
+.foco{animation:foco .5s steps(1) infinite}
+.foco.b{animation-delay:.25s}
+@keyframes foco{50%{opacity:.25}}
+.puntero{position:absolute;top:-30px;left:50%;transform:translateX(-50%);z-index:3;width:40px;height:52px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.centro{position:absolute;inset:50%;width:74px;height:74px;margin:-37px;border-radius:50%;z-index:2;background:radial-gradient(circle at 35% 30%,var(--acento),var(--acento2));border:4px solid var(--oro);display:grid;place-items:center;color:var(--sobreAcento);font-size:1.7rem;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.giros{color:var(--suave);font-size:.95rem;margin:4px 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:16px 34px;font-weight:800;cursor:pointer;
+  background:linear-gradient(135deg,var(--acento),var(--acento2));color:var(--sobreAcento);font-size:1.05rem;letter-spacing:.02em;box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:active{transform:translateY(2px)}
+.btn.sec{background:transparent;color:var(--texto);border:1.5px solid var(--borde);box-shadow:none;padding:12px 22px;font-size:.95rem}
+.sonido{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top,0px));z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid var(--borde);background:var(--tarjeta);color:var(--texto);cursor:pointer;font-size:1.2rem}
+
+/* Premio */
+.premio{display:none;margin:24px auto 0;max-width:360px;background:var(--papel);color:var(--papelTxt);border-radius:18px;padding:24px 20px;position:relative;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.premio.show{display:block;animation:entra .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes entra{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.premio::before{content:"";position:absolute;inset:9px;border:2px dashed var(--oro);border-radius:12px;pointer-events:none}
+.premio small{letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;color:var(--oro2);font-weight:700}
+.premio .ic{font-size:2.8rem;margin-top:4px}
+.premio h3{font-size:1.6rem;margin:4px 0 4px;color:var(--acento2)}
+.premio .script{font-size:1.5rem;color:var(--oro2)}
+.premio .codigo{display:inline-block;margin:10px 0 2px;padding:8px 18px;border-radius:10px;background:var(--papelSoft);font-weight:800;letter-spacing:.18em;font-size:1.3rem}
+.premio .cond{font-size:.85rem;opacity:.75;margin:8px 0 0}
+.premio .acc{margin-top:16px}
+.premio .btn{padding:12px 22px;font-size:.95rem}
+.lista{margin:26px auto 0;max-width:360px;text-align:left;display:none}
+.lista.show{display:block}
+.lista h3{font-size:1.15rem;text-align:center;margin-bottom:10px;color:var(--titulo)}
+.lista ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.lista li{background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:10px 14px;display:flex;gap:10px}
+
+/* Info negocio */
+.info{margin-top:36px;background:var(--tarjeta);border:1px solid var(--borde);border-radius:22px;padding:22px 20px}
+.info h2{font-size:1.5rem;color:var(--titulo);margin-bottom:10px}
+.info .fila{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--borde)}
+.info .fila:last-of-type{border-bottom:0}
+.info .fila span:first-child{font-size:1.3rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chips span{background:var(--chip);color:var(--texto);border-radius:999px;padding:6px 12px;font-size:.9rem;font-weight:600}
+.info .acc{display:grid;gap:8px;margin-top:16px}
+.info .btn{width:100%}
+.demo{text-align:center;margin-top:20px;color:var(--suave);font-size:.85rem}
+.marca{text-align:center;margin-top:42px;color:var(--suave);font-size:.85rem}
+.marca .script{display:block;font-size:1.5rem;color:var(--texto)}
+
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:40;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .oculto{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="fondo" aria-hidden="true"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<button class="sonido" id="sonido" aria-label="Silenciar sonido">🔊</button>
+<main id="main"></main>
+
+<script>
+const C={"id": "petalos", "tipo": "negocio", "particulas": ["🌸", "🌷", "💗", "🌹"], "confeti": ["#E23D74", "#FFC2D6", "#C99A3C", "#A8164A", "#FFFFFF"], "negocio": {"nombre": "Florería Pétalos", "iniciales": "FP", "lema": "Ramos y arreglos hechos a mano para decir te quiero.", "banda": "💘 Especial de San Valentín", "direccion": "Calle Jardín 45, Aurora, IL", "horario": "Lunes a sábado, 9:00 a. m. – 7:00 p. m.", "destacados": ["🌹 Ramos de rosas", "💐 Arreglos", "🍫 Chocolates", "🎈 Globos"], "cta": "Encargar por WhatsApp", "msgWa": "Hola Florería Pétalos 💐 quiero encargar un ramo", "condiciones": "Válido hasta el 14 de febrero en compras en tienda o por WhatsApp.", "prefijo": "AMOR"}, "ruleta": {"pre": "San Valentín", "titulo": "Gira y gana tu regalo", "hint": "Un giro por cliente. Usa tu premio en tu pedido de San Valentín.", "centro": "💐", "boton": "Girar la ruleta", "colores": ["#E23D74", "#FFE7EF", "#A8164A", "#F6DFA8"], "lineas": "rgba(255,255,255,.8)", "txtOscuro": "#5A1530", "premios": [["💐", "10 % en ramos"], ["🍫", "Chocolates gratis"], ["💌", "Tarjeta personalizada gratis", "Tarjeta gratis"], ["🚚", "Envío gratis"], ["🌹", "15 % en arreglos"], ["🎈", "Globo gratis"], ["🌷", "2×1 en rosas sueltas", "2×1 en rosas"], ["🎟️", "20 % en tu próxima compra", "20 % próxima"]]}};
+const $=id=>document.getElementById(id);
+const red=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- Construir página ---------- */
+const M=$("main");
+let html="";
+if(C.tipo==="regalo"){
+  html+=`<div class="escena" id="escena">
+    <div class="interior"><div class="icono">${C.interior.icono}</div><div class="script">${esc(C.interior.saludo)}</div>
+      <p>${esc(C.interior.mensaje)}</p><div class="firma">${esc(C.interior.firma)}</div></div>
+    <button class="portada" id="portada" aria-label="Abrir la tarjeta"><span class="cara">
+      <span class="emblema" aria-hidden="true">${C.portada.emblema}</span>
+      <span class="pre">${esc(C.portada.pre)}</span><span class="nombre script">${esc(C.portada.nombre)}</span>
+      <span class="toca">Toca para abrir</span></span><span class="dorso"></span></button>
+  </div>
+  <button class="btn sec bajar" id="bajar">${esc(C.portada.bajar||"Hay una sorpresa más ↓")}</button>`;
+}else{
+  const N=C.negocio;
+  html+=`<header class="neg-hero"><div class="logo" aria-hidden="true">${esc(N.iniciales)}</div>
+    <h1>${esc(N.nombre)}</h1><p class="lema">${esc(N.lema)}</p><span class="banda">${esc(N.banda)}</span></header>`;
+}
+html+=`<section class="ruleta-sec ${C.tipo==="regalo"?"oculto":""}" id="ruletaSec" aria-labelledby="tr">
+  <div class="script">${esc(C.ruleta.pre)}</div><h2 id="tr">${esc(C.ruleta.titulo)}</h2><p class="hint">${esc(C.ruleta.hint)}</p>
+  <div class="rw"><svg class="aro" id="aro" viewBox="0 0 400 400" aria-hidden="true"></svg>
+    <svg class="puntero" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 52 3 16a17 17 0 1 1 34 0z" fill="var(--oro)"/><circle cx="20" cy="17" r="7" fill="var(--papel)"/></svg>
+    <canvas id="rueda" width="700" height="700" aria-hidden="true"></canvas><div class="centro" aria-hidden="true">${C.ruleta.centro}</div></div>
+  <div class="giros" id="giros"></div>
+  <button class="btn" id="girar">${esc(C.ruleta.boton||"Girar la ruleta")}</button>
+  <div class="premio" id="premio" aria-live="polite"><small>${esc(C.tipo==="regalo"?"Vale por":"¡Ganaste!")}</small><div class="ic" id="pic"></div><h3 id="ptit"></h3>
+    ${C.tipo==="regalo"?`<div class="script">canjeable cuando tú quieras</div>`:`<div class="codigo" id="pcod"></div><p class="cond">${esc(C.negocio.condiciones)}</p>`}
+    <div class="acc"><a class="btn" id="pbtn" target="_blank" rel="noopener"></a></div></div>
+  <div class="lista" id="lista"><h3>${esc(C.ruleta.listaTitulo||"Tus regalos")}</h3><ul id="ul"></ul></div>
+</section>`;
+if(C.tipo==="negocio"){
+  const N=C.negocio;
+  html+=`<section class="info" aria-labelledby="ti"><h2 id="ti">Visítanos</h2>
+    <div class="fila"><span aria-hidden="true">📍</span><span>${esc(N.direccion)}</span></div>
+    <div class="fila"><span aria-hidden="true">🕘</span><span>${esc(N.horario)}</span></div>
+    <div class="chips">${N.destacados.map(d=>`<span>${esc(d)}</span>`).join("")}</div>
+    <div class="acc"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(N.msgWa)}">💬 ${esc(N.cta)}</a>
+    <a class="btn sec" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(N.direccion)}">📍 Cómo llegar</a></div></section>
+    <p class="demo">Muestra para negocios · <button class="btn sec" id="reset" style="padding:6px 14px;font-size:.85rem">Reiniciar muestra</button></p>`;
+}
+html+=`<div class="marca"><span class="script">Creaciones Orozco™</span>Tarjetas y ruletas personalizadas</div>`;
+M.innerHTML=html;
+
+/* ---------- Partículas de fondo ---------- */
+if(!red()){const f=$("fondo");for(let i=0;i<14;i++){const s=document.createElement("span");s.textContent=C.particulas[i%C.particulas.length];
+  s.style.left=Math.random()*100+"vw";s.style.fontSize=(14+Math.random()*18)+"px";s.style.animationDuration=(14+Math.random()*16)+"s";s.style.animationDelay=(-Math.random()*25)+"s";f.appendChild(s);}}
+
+/* ---------- Sonido ---------- */
+let ctx=null,mute=false;
+function audio(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();}catch(e){}}
+function tono(f,d,tipo="square",v=.04,t0=0){if(mute||!ctx)return;const t=ctx.currentTime+t0,o=ctx.createOscillator(),g=ctx.createGain();o.type=tipo;o.frequency.value=f;
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d);}
+function tick(){tono(1400,.03,"square",.035);}
+function fanfarria(){[523,659,784,1047].forEach((f,i)=>tono(f,.28,"triangle",.09,i*.11));}
+$("sonido").onclick=()=>{mute=!mute;$("sonido").textContent=mute?"🔇":"🔊";$("sonido").setAttribute("aria-label",mute?"Activar sonido":"Silenciar sonido");};
+
+/* ---------- Ruleta ---------- */
+const P=C.ruleta.premios,N=P.length,SEG=360/N,cv=$("rueda"),c=cv.getContext("2d"),R=350;
+function lum(h){const n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (0.299*r+0.587*g+0.114*b)/255;}
+function dibujar(){
+  c.clearRect(0,0,700,700);
+  const A=2*Math.PI/N;
+  for(let i=0;i<N;i++){
+    const col=C.ruleta.colores[i%C.ruleta.colores.length];
+    const g=c.createRadialGradient(R,R,40,R,R,R);g.addColorStop(0,col);g.addColorStop(1,col);
+    c.beginPath();c.moveTo(R,R);c.arc(R,R,R-4,i*A-Math.PI/2,(i+1)*A-Math.PI/2);c.closePath();c.fillStyle=g;c.fill();
+    c.strokeStyle=C.ruleta.lineas||"rgba(255,255,255,.6)";c.lineWidth=3;c.stroke();
+    c.save();c.translate(R,R);c.rotate(i*A+A/2-Math.PI/2);c.textAlign="right";c.textBaseline="middle";
+    c.font="48px sans-serif";c.fillText(P[i][0],R-28,0);
+    c.fillStyle=lum(col)>.6?(C.ruleta.txtOscuro||"#2A1020"):(C.ruleta.txtClaro||"#FFFFFF");
+    c.font=`700 23px ${getComputedStyle(document.documentElement).getPropertyValue("--f-body")}, sans-serif`;
+    const w=(P[i][2]||P[i][1]).split(" ");let l1="",l2="";
+    w.forEach(x=>{if(!l2&&(l1+" "+x).trim().length<=12)l1=(l1+" "+x).trim();else l2=(l2+" "+x).trim();});
+    if(l2.length>12)l2=l2.slice(0,11)+"…";
+    c.fillText(l1,R-92,l2?-14:0);if(l2)c.fillText(l2,R-92,14);
+    c.restore();
+  }
+  // brillo
+  const s=c.createRadialGradient(R*.7,R*.6,10,R,R,R);s.addColorStop(0,"rgba(255,255,255,.18)");s.addColorStop(.6,"rgba(255,255,255,0)");
+  c.beginPath();c.arc(R,R,R-4,0,2*Math.PI);c.fillStyle=s;c.fill();
+}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(dibujar);dibujar();
+// Aro con focos
+(function(){const a=$("aro");let h=`<circle cx="200" cy="200" r="190" fill="none" stroke="var(--aro)" stroke-width="20"/><circle cx="200" cy="200" r="181" fill="none" stroke="var(--oro)" stroke-width="2"/><circle cx="200" cy="200" r="199" fill="none" stroke="var(--oro)" stroke-width="2"/>`;
+  for(let i=0;i<20;i++){const t=i/20*2*Math.PI,x=200+190*Math.cos(t),y=200+190*Math.sin(t);h+=`<circle class="foco ${i%2?"b":""}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="var(--foco)"/>`;}
+  a.innerHTML=h;})();
+
+const KEY="co-"+C.id;
+const st={get(d){try{const v=localStorage.getItem(KEY);return v?JSON.parse(v):d;}catch(e){return d;}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}}};
+const maxG=C.tipo==="regalo"?(C.ruleta.giros||3):1;
+let estado=C.tipo==="negocio"?st.get({ganados:[],cod:null}):{ganados:[],cod:null};
+let ang=0,girando=false;
+function textoGiros(){const q=maxG-estado.ganados.length;
+  $("giros").textContent=q>0?(maxG>1?`Te quedan ${q} giro${q===1?"":"s"}`:"Un giro por cliente"):(C.tipo==="regalo"?"¡Ya tienes todos tus regalos! 💝":"Ya usaste tu giro. ¡Te esperamos!");
+  $("girar").disabled=q<=0;if(q<=0)$("girar").textContent=C.tipo==="regalo"?"Giros terminados":"Ya participaste";}
+function mostrarPremio(idx){
+  const [ic,t]=P[idx];$("pic").textContent=ic;$("ptit").textContent=t;
+  const b=$("pbtn");
+  if(C.tipo==="regalo"){b.textContent="💬 "+C.canjear.texto;b.href="https://wa.me/?text="+encodeURIComponent(C.canjear.msg.replace("{p}",t));}
+  else{$("pcod").textContent=estado.cod;b.textContent="💬 Apartar con mi código";b.href="https://wa.me/?text="+encodeURIComponent(`Hola ${C.negocio.nombre}, gané "${t}" con el código ${estado.cod}. ¿Cuándo puedo pasar?`);}
+  $("premio").classList.remove("show");void $("premio").offsetWidth;$("premio").classList.add("show");
+  $("ul").innerHTML=estado.ganados.map(i=>`<li><span>${P[i][0]}</span>${esc(P[i][1])}</li>`).join("");
+  $("lista").classList.toggle("show",estado.ganados.length>1);
+}
+textoGiros();if(estado.ganados.length){mostrarPremio(estado.ganados[estado.ganados.length-1]);}
+
+function ease(t){return 1-Math.pow(1-t,4);}
+$("girar").onclick=()=>{
+  if(girando||estado.ganados.length>=maxG)return;
+  audio();girando=true;const b=$("girar");b.disabled=true;b.textContent="Girando…";$("premio").classList.remove("show");
+  const libres=[...Array(N).keys()].filter(i=>!estado.ganados.includes(i)&&!(C.ruleta.nunca||[]).includes(i));
+  const idx=libres[Math.floor(Math.random()*libres.length)];
+  const jit=(Math.random()-.5)*SEG*.55;
+  const objetivo=((-(idx*SEG+SEG/2)+jit)%360+360)%360;
+  const vueltas=red()?3:7;
+  const ini=ang,fin=ang+vueltas*360+((objetivo-(ang%360))+360)%360;
+  const dur=red()?2000:5600,t0=performance.now();let ult=Math.floor(((-ini%360)+360)%360/SEG);
+  function paso(now){
+    const t=Math.min(1,(now-t0)/dur),a=ini+(fin-ini)*ease(t);
+    cv.style.transform=`rotate(${a}deg)`;
+    const seg=Math.floor(((-a%360)+360)%360/SEG);if(seg!==ult){ult=seg;tick();}
+    if(t<1)requestAnimationFrame(paso);
+    else{ang=fin;girando=false;estado.ganados.push(idx);
+      if(C.tipo==="negocio"){estado.cod=C.negocio.prefijo+"-"+Math.floor(1000+Math.random()*9000);st.set(estado);}
+      fanfarria();confeti();mostrarPremio(idx);textoGiros();
+      if(estado.ganados.length<maxG){b.disabled=false;b.textContent=C.ruleta.otra||"Girar otra vez";}
+      setTimeout(()=>$("premio").scrollIntoView({behavior:red()?"auto":"smooth",block:"center"}),400);}
+  }
+  requestAnimationFrame(paso);
+};
+if($("reset"))$("reset").onclick=()=>{estado={ganados:[],cod:null};st.set(estado);$("premio").classList.remove("show");$("lista").classList.remove("show");$("girar").textContent=C.ruleta.boton||"Girar la ruleta";textoGiros();};
+
+/* ---------- Abrir tarjeta ---------- */
+if(C.tipo==="regalo"){
+  $("portada").addEventListener("click",()=>{
+    if($("escena").classList.contains("abierta"))return;audio();
+    $("escena").classList.add("abierta");
+    [659,784,988].forEach((f,i)=>tono(f,.35,"sine",.07,i*.12));
+    setTimeout(()=>{confeti(70);$("ruletaSec").classList.add("ver");$("bajar").classList.add("ver");},red()?50:1100);
+    setTimeout(()=>{$("portada").style.pointerEvents="none";},1500);
+  });
+  $("bajar").onclick=()=>$("ruletaSec").scrollIntoView({behavior:red()?"auto":"smooth"});
+}
+
+/* ---------- Confeti ---------- */
+function confeti(n=140){
+  if(red())return;
+  const cnv=$("confeti"),x=cnv.getContext("2d");cnv.width=innerWidth;cnv.height=innerHeight;
+  const cols=C.confeti,ps=[];
+  for(let i=0;i<n;i++)ps.push({x:innerWidth/2+(Math.random()-.5)*80,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*16-4,s:6+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],f:Math.random()<.5});
+  let t=0;(function loop(){x.clearRect(0,0,cnv.width,cnv.height);
+    ps.forEach(p=>{p.vy+=.45;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;
+      if(p.f){x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);}else{x.beginPath();x.arc(0,0,p.s/3,0,7);x.fill();}x.restore();});
+    if(++t<150)requestAnimationFrame(loop);else x.clearRect(0,0,cnv.width,cnv.height);})();
+}
+</script>
+<!-- Firma Creaciones Orozco™ -->
+<style>
+.co-firma{all:initial;display:block;box-sizing:border-box;width:100%;margin:32px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom,0px));background:#3F0F27;color:#FFF4F7;font:15px/1.5 "Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;position:relative;z-index:5;clear:both}
+.co-firma *{box-sizing:border-box}
+.co-firma .co-h{display:block;font-size:12px;color:#D8B7C6;letter-spacing:.02em}
+.co-firma .co-m{display:block;font-family:"Great Vibes","Snell Roundhand","Brush Script MT",cursive;font-size:32px;line-height:1.15;color:#E4C47E}
+.co-firma .co-p{margin:4px auto 14px;max-width:40ch;color:#F3CFDA;font-size:14px}
+.co-firma .co-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.co-firma a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;font-family:inherit}
+.co-firma .co-v{background:#E4C47E;color:#3F0F27}
+.co-firma .co-w{background:#1FA855;color:#fff}
+.co-firma a:focus-visible{outline:3px solid #E4C47E;outline-offset:3px}
+</style>
+<footer class="co-firma" id="coFirma"></footer>
+<script>
+{
+  const CO_TEL="17372583742"; // Número de WhatsApp de negocio con código de país, solo dígitos
+  const CO_WEB="index.html";
+  const coF=document.getElementById("coFirma");
+  const coTx={
+    es:{h:"Diseño digital por",p:"¿Quieres una ruleta, calendario o cupones así para tu negocio?",v:"Ver más diseños →",w:"💬 Pedir por WhatsApp",m:"¡Hola! Vi una creación de Creaciones Orozco™ y quiero una 😊"},
+    en:{h:"Digital design by",p:"Want a prize wheel, calendar or coupons like this for your business?",v:"See more designs →",w:"💬 Order on WhatsApp",m:"Hi! I saw a Creaciones Orozco™ design and I want one 😊"}
+  };
+  const coPinta=()=>{
+    const t=coTx[(document.documentElement.lang||"es").slice(0,2)==="en"?"en":"es"];
+    coF.innerHTML=`<span class="co-h">${t.h}</span><span class="co-m">Creaciones Orozco™</span><p class="co-p">${t.p}</p><div class="co-b"><a class="co-v" href="${CO_WEB}" target="_blank" rel="noopener">${t.v}</a>${CO_TEL?`<a class="co-w" href="https://wa.me/${CO_TEL}?text=${encodeURIComponent(t.m)}" target="_blank" rel="noopener">${t.w}</a>`:""}</div>`;
+  };
+  coPinta();
+  const coObs=new MutationObserver(coPinta);
+  coObs.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+}
+</script>
+</body>
+</html>

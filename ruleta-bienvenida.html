@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruleta de bienvenida · Creaciones Orozco™</title>
+<meta name="claude:search" content="Ruleta de descuentos de bienvenida de Creaciones Orozco™ para sus primeros clientes: se gira una vez, se gana un cupón con código y se cobra por WhatsApp. En español e inglés, estilo vino y dorado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--vino:#5A1838;--vino-d:#3F0F27;--crema:#FFF7F8;--oro:#B8893A;--oro-l:#E4C47E;--wa:#1FA855;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100svh;font-family:"Outfit",system-ui,sans-serif;color:#FFF4F7;line-height:1.5;
+  background:radial-gradient(circle at 15% 5%,#7A2550 0,transparent 45%),radial-gradient(circle at 90% 95%,rgba(228,196,126,.28) 0,transparent 40%),var(--vino);overflow-x:hidden}
+h1,h2{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.08}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--oro-l);outline-offset:3px;border-radius:10px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 0;max-width:900px;margin:0 auto}
+.volver{font-family:"Great Vibes",cursive;font-size:1.7rem;text-decoration:none;color:var(--oro-l)}
+.lang{display:flex;background:rgba(63,15,39,.8);border:1px solid rgba(228,196,126,.5);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;padding:6px 12px;border-radius:999px;font-weight:700;cursor:pointer;color:#FBE3EA}
+.lang button[aria-pressed="true"]{background:var(--oro-l);color:var(--vino-d)}
+main{max-width:900px;margin:0 auto;padding:18px 18px 60px;text-align:center}
+.eti{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:999px;border:1px solid var(--oro-l);color:var(--oro-l)}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);margin-top:14px}
+h1 em{color:var(--oro-l)}
+.lead{max-width:40ch;margin:12px auto 0;color:#F3CFDA;font-size:1.08rem}
+.mesa{display:grid;justify-items:center;gap:18px;margin-top:28px}
+.rwrap{position:relative;width:min(340px,82vw);aspect-ratio:1}
+.puntero{position:absolute;top:-16px;left:50%;transform:translateX(-50%);border-left:17px solid transparent;border-right:17px solid transparent;border-top:32px solid var(--oro-l);z-index:3;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4))}
+.rueda{width:100%;height:100%;border-radius:50%;position:relative;transition:transform 4.4s cubic-bezier(.12,.75,.12,1);box-shadow:0 0 0 9px var(--oro-l),0 0 0 16px rgba(228,196,126,.3),0 26px 60px rgba(0,0,0,.5)}
+.rueda span{position:absolute;left:50%;top:50%;width:46%;transform-origin:0 50%;text-align:right;padding-right:16px;margin-top:-.75em;font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(1.05rem,4.4vw,1.35rem);color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.45);white-space:nowrap}
+.eje{position:absolute;left:50%;top:50%;width:66px;height:66px;transform:translate(-50%,-50%);border-radius:50%;background:var(--crema);border:4px solid var(--oro-l);display:grid;place-items:center;font-family:"Great Vibes",cursive;font-size:1.7rem;color:var(--vino);z-index:2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:16px 30px;font-weight:700;font-size:1.1rem;text-decoration:none;cursor:pointer;background:var(--oro-l);color:var(--vino-d);box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn[disabled]{opacity:.6;cursor:default;transform:none}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.linea{background:transparent;color:#FFF4F7;border:1.5px solid rgba(255,244,247,.5);box-shadow:none}
+
+/* Cupón ganado */
+.cup-wrap{margin-top:26px;display:none;justify-items:center;gap:16px}
+.cup-wrap.ver{display:grid;animation:pop .7s ease-out}
+@keyframes pop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.05)}100%{transform:none;opacity:1}}
+.cupon{width:min(420px,92vw);background:var(--crema);color:var(--vino);border-radius:18px;display:grid;grid-template-columns:1fr 84px;filter:drop-shadow(0 18px 26px rgba(0,0,0,.35));
+  -webkit-mask:radial-gradient(circle at calc(100% - 84px) 0,#0000 14px,#000 15px) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 84px) 100%,#0000 14px,#000 15px) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle at calc(100% - 84px) 0,#0000 14px,#000 15px) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 84px) 100%,#0000 14px,#000 15px) bottom/100% 51% no-repeat}
+.cupon .iz{padding:22px 18px;display:grid;gap:4px;justify-items:center}
+.cupon .marca{font-family:"Great Vibes",cursive;font-size:1.5rem;color:var(--oro);line-height:1}
+.cupon .pct{font-family:"Playfair Display",serif;font-weight:700;font-size:3.4rem;line-height:1}
+.cupon .de{font-weight:700;letter-spacing:.08em;font-size:.85rem}
+.cupon .cod{margin-top:8px;font-weight:700;font-size:1.05rem;letter-spacing:.06em;border:2px dashed var(--oro);border-radius:10px;padding:6px 14px;background:#fff}
+.cupon .vig{font-size:.8rem;color:#7A5566;margin-top:4px}
+.cupon .de2{border-left:2px dashed var(--oro);writing-mode:vertical-rl;transform:rotate(180deg);display:grid;place-items:center;font-weight:700;letter-spacing:.2em;font-size:.95rem;background:linear-gradient(180deg,#F6D6DF,#FCEFF3)}
+.acc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.nota{font-size:.88rem;color:#F3CFDA;max-width:44ch;margin:0 auto}
+.reglas{margin:34px auto 0;max-width:520px;text-align:left;background:rgba(255,244,247,.07);border:1px solid rgba(228,196,126,.35);border-radius:20px;padding:18px 22px}
+.reglas h2{font-size:1.15rem;color:var(--oro-l)}
+.reglas ul{margin:8px 0 0;padding-left:20px;color:#F3CFDA;font-size:.95rem;display:grid;gap:4px}
+.confeti{position:fixed;top:-20px;width:10px;height:14px;z-index:30;pointer-events:none;animation:cae linear forwards}
+@keyframes cae{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="volver" href="index.html">Creaciones Orozco™</a>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button></div>
+</div>
+<main>
+  <span class="eti" data-t="eti"></span>
+  <h1 data-t="t"></h1>
+  <p class="lead" data-t="p"></p>
+
+  <div class="mesa">
+    <div class="rwrap"><div class="puntero" aria-hidden="true"></div><div class="rueda" id="rueda" aria-hidden="true"></div><div class="eje">CO</div></div>
+    <button class="btn" id="girar"></button>
+  </div>
+
+  <div class="cup-wrap" id="cupWrap" aria-live="polite">
+    <div class="cupon">
+      <div class="iz">
+        <span class="marca">Creaciones Orozco™</span>
+        <div class="pct" id="pct"></div>
+        <div class="de" data-t="de"></div>
+        <div class="cod" id="cod"></div>
+        <div class="vig" data-t="vig"></div>
+      </div>
+      <div class="de2" data-t="cupon"></div>
+    </div>
+    <div class="acc">
+      <a class="btn wa" id="cobrar" target="_blank" rel="noopener" data-t="cobrar"></a>
+      <button class="btn linea" id="copiar" data-t="copiar"></button>
+    </div>
+    <p class="nota" data-t="nota"></p>
+  </div>
+
+  <section class="reglas">
+    <h2 data-t="r_t"></h2>
+    <ul id="reglas"></ul>
+  </section>
+</main>
+
+<script>
+// ===== Ajustes fáciles =====
+const TEL="17372583742";
+const VENCE={es:"31 de enero de 2027",en:"January 31, 2027"};
+// Premios de la ruleta: porcentaje de descuento y código del cupón
+const PREMIOS=[
+  {pct:10,cod:"BIENVENIDA10",color:"#D7263D"},
+  {pct:15,cod:"BIENVENIDA15",color:"#1B7A5A"},
+  {pct:10,cod:"BIENVENIDA10",color:"#3C5AA6"},
+  {pct:20,cod:"BIENVENIDA20",color:"#E9A93A"},
+  {pct:15,cod:"BIENVENIDA15",color:"#7A2550"},
+  {pct:25,cod:"BIENVENIDA25",color:"#B3264F"}
+];
+// ===========================
+const T={
+  es:{eti:"Solo para mis primeros clientes",t:"Gira y gana <em>tu descuento</em>",
+    p:"Gracias por estar desde el principio. Gira la ruleta una vez y llévate un cupón para tu primer calendario, tarjeta o cupón digital.",
+    b:"🎡 ¡Girar la ruleta!",g:"Girando…",ya:"✓ Ya giraste",de:"DE DESCUENTO",cupon:"CUPÓN",
+    vig:`Válido hasta el ${VENCE.es} · 1 por cliente`,cobrar:"💬 Cobrar por WhatsApp",copiar:"📋 Copiar código",copiado:"✓ Código copiado",
+    nota:"Toma captura de pantalla de tu cupón o mándame el código por WhatsApp para apartar tu pedido.",
+    r_t:"Cómo funciona",
+    reglas:["Una vuelta por persona.","El descuento aplica a cualquier plan para personas o negocios.","Mándame tu código por WhatsApp antes de que venza.","No se junta con otras promociones."],
+    msg:c=>`¡Hola! Gané el cupón ${c.cod} (${c.pct}% de descuento) en la ruleta de bienvenida de Creaciones Orozco™ y lo quiero usar 😊`},
+  en:{eti:"Only for my first customers",t:"Spin and win <em>your discount</em>",
+    p:"Thank you for being here from the start. Spin the wheel once and get a coupon for your first digital calendar, card or coupon.",
+    b:"🎡 Spin the wheel!",g:"Spinning…",ya:"✓ Already spun",de:"OFF",cupon:"COUPON",
+    vig:`Valid until ${VENCE.en} · 1 per customer`,cobrar:"💬 Claim on WhatsApp",copiar:"📋 Copy code",copiado:"✓ Code copied",
+    nota:"Take a screenshot of your coupon or send me the code on WhatsApp to book your order.",
+    r_t:"How it works",
+    reglas:["One spin per person.","The discount applies to any personal or business plan.","Send me your code on WhatsApp before it expires.","Cannot be combined with other promotions."],
+    msg:c=>`Hi! I won coupon ${c.cod} (${c.pct}% off) on the Creaciones Orozco™ welcome wheel and I’d like to use it 😊`}
+};
+const $=id=>document.getElementById(id);
+const CLAVE="co_ruleta_bienvenida";
+let L="es",girando=false,gano=null;
+const n=PREMIOS.length,paso=360/n;
+$("rueda").style.background=`conic-gradient(${PREMIOS.map((p,i)=>`${p.color} ${i*paso}deg ${(i+1)*paso}deg`).join(",")})`;
+$("rueda").innerHTML=PREMIOS.map((p,i)=>`<span style="transform:rotate(${i*paso+paso/2-90}deg)">${p.pct}%</span>`).join("");
+
+function mostrar(i,animar){
+  gano=PREMIOS[i];
+  $("pct").textContent=gano.pct+"%";$("cod").textContent=gano.cod;
+  $("cobrar").href=`https://wa.me/${TEL}?text=${encodeURIComponent(T[L].msg(gano))}`;
+  $("cupWrap").classList.remove("ver");void $("cupWrap").offsetWidth;$("cupWrap").classList.add("ver");
+  $("girar").disabled=true;$("girar").textContent=T[L].ya;
+  $("rueda").style.transition=animar?"":"none";
+  if(!animar)$("rueda").style.transform=`rotate(${360-(i*paso+paso/2)}deg)`;
+}
+function idioma(l){
+  L=l;document.documentElement.lang=l;const t=T[l];
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+  document.querySelectorAll("[data-t]").forEach(e=>{if(typeof t[e.dataset.t]==="string")e.innerHTML=t[e.dataset.t];});
+  $("reglas").innerHTML=t.reglas.map(r=>`<li>${r}</li>`).join("");
+  $("girar").textContent=gano?t.ya:(girando?t.g:t.b);
+  if(gano)$("cobrar").href=`https://wa.me/${TEL}?text=${encodeURIComponent(t.msg(gano))}`;
+}
+$("girar").onclick=()=>{
+  if(girando||gano)return;girando=true;
+  const i=Math.floor(Math.random()*n);
+  $("rueda").style.transform=`rotate(${6*360+360-(i*paso+paso/2)}deg)`;
+  $("girar").textContent=T[L].g;
+  const fin=()=>{girando=false;try{localStorage.setItem(CLAVE,String(i));}catch(e){}mostrar(i,true);confeti();$("cupWrap").scrollIntoView({behavior:"smooth",block:"center"});};
+  matchMedia("(prefers-reduced-motion:reduce)").matches?fin():setTimeout(fin,4500);
+};
+$("copiar").onclick=async()=>{
+  try{await navigator.clipboard.writeText(gano.cod);}catch(e){}
+  $("copiar").textContent=T[L].copiado;setTimeout(()=>$("copiar").textContent=T[L].copiar,2000);
+};
+function confeti(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const cs=["#E4C47E","#F6D6DF","#D7263D","#1B7A5A","#3C5AA6","#fff"];
+  for(let k=0;k<80;k++){const d=document.createElement("i");d.className="confeti";
+    d.style.left=Math.random()*100+"vw";d.style.background=cs[k%cs.length];
+    d.style.animationDuration=(1.8+Math.random()*1.6)+"s";d.style.animationDelay=Math.random()*.4+"s";
+    d.style.borderRadius=k%3?"2px":"50%";document.body.appendChild(d);setTimeout(()=>d.remove(),4200);}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>idioma(b.dataset.l));
+idioma(new URLSearchParams(location.search).get("lang")==="en"?"en":"es");
+// Si ya giró en este celular, se muestra su cupón otra vez
+try{const g=localStorage.getItem(CLAVE);if(g!==null&&PREMIOS[+g])mostrar(+g,false);}catch(e){}
+</script>
+</body>
+</html>

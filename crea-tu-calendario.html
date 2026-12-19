@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creaciones Orozco™ · Crea tu calendario de sorpresas</title>
+<meta name="claude:search" content="Creador de calendarios de sorpresas de 24 días de Creaciones Orozco™. Escribes el nombre, eliges tono y foto, llenas los 24 mensajes o vales con ideas sugeridas y ves una vista previa antes de pagar y recibir el enlace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F1FB; --card:#FFFFFF; --ink:#1E1B3A; --soft:#5E5A7D; --field:#F1EEF9; --line:#DAD3EE;
+  --rojo:#D7263D; --verde:#1B7A5A; --oro:#E9A93A; --azul:#3C5AA6; --acento:#D7263D;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#141228;--card:#1F1C3A;--ink:#F3F1FF;--soft:#B5B0D6;--field:#19172F;--line:#37325D;--acento:#FF6B7D;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#141228;--card:#1F1C3A;--ink:#F3F1FF;--soft:#B5B0D6;--field:#19172F;--line:#37325D;--acento:#FF6B7D;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Outfit",system-ui,-apple-system,sans-serif;line-height:1.55;font-size:1.02rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:10px}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--card);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.marca{font-family:"Fraunces",serif;font-weight:800;font-size:1.25rem}
+.pasos{display:flex;gap:6px}
+.pasos i{width:28px;height:6px;border-radius:9px;background:var(--line)}
+.pasos i.on{background:var(--acento)}
+
+main{max-width:560px;margin:0 auto;padding:22px 16px 110px}
+.intro h1{font-size:clamp(2rem,9vw,2.6rem)}
+.intro p{color:var(--soft);margin:8px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px;margin-top:18px}
+.card h2{font-size:1.4rem;margin-bottom:4px}
+.card .hint{color:var(--soft);margin:0 0 6px;font-size:.95rem}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acento);color:#fff;font-weight:800;font-size:.9rem;margin-right:8px;vertical-align:2px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 20px;font-weight:800;cursor:pointer;background:var(--rojo);color:#fff}
+.btn.sec{background:var(--field);color:var(--ink);border:1.5px solid var(--line)}
+.btn.full{width:100%}
+.btn:active{transform:translateY(2px)}
+
+details.dia{border:1.5px solid var(--line);border-radius:14px;margin-top:8px;background:var(--field)}
+details.dia summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:10px}
+details.dia summary::-webkit-details-marker{display:none}
+.dn{min-width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--azul)}
+.dt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--soft)}
+.dt.vacio{font-style:italic;opacity:.7}
+.tipo{font-size:.8rem;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--card)}
+details.dia[open] summary{border-bottom:1.5px solid var(--line)}
+.dia-body{padding:4px 14px 14px}
+.dia-body label{margin-top:10px}
+
+.foto-prev{display:none;margin-top:10px;width:100%;max-height:180px;object-fit:cover;border-radius:14px}
+.foto-prev.show{display:block}
+
+/* Vista previa */
+#preview{display:none}
+#preview.show{display:block}
+.marco{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#0F1630,#1A2347);color:#F2F5FF;padding:22px 14px 18px;margin-top:18px}
+.marco .portada{width:84px;height:84px;border-radius:50%;object-fit:cover;display:none;margin:0 auto 10px;border:3px solid #E9A93A}
+.marco .portada.show{display:block}
+.marco .para{text-align:center;color:#AEB9D8;font-weight:600}
+.marco h3{text-align:center;font-size:clamp(1.6rem,8vw,2.1rem);margin:4px 0 16px}
+.marco h3 em{font-style:normal;color:#FF6B7D}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.p{position:relative;aspect-ratio:1/1.1;border:0;border-radius:12px;color:#fff;font-family:"Fraunces",serif;font-weight:800;font-size:1.4rem;cursor:pointer;display:grid;place-items:center}
+.p.c0{background:#D7263D}.p.c1{background:#1B7A5A}.p.c2{background:#E9A93A;color:#3A2600}.p.c3{background:#3C5AA6}
+.p.lock{filter:saturate(.3) brightness(.75)}
+.p.lock::after{content:"🔒";position:absolute;bottom:4px;right:6px;font-size:.75rem}
+.agua{position:absolute;inset:-40%;pointer-events:none;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:40px 60px;transform:rotate(-24deg);z-index:2}
+.agua span{font-family:"Outfit",sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:.15em;color:rgba(255,255,255,.17)}
+.firma{text-align:center;font-size:.8rem;color:#AEB9D8;margin-top:14px}
+
+.pagar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:none}
+.pagar.show{display:block}
+.pagar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.pagar .precio{font-weight:800;font-size:1.2rem;white-space:nowrap}
+.pagar .precio small{display:block;font-weight:400;font-size:.75rem;color:var(--soft)}
+
+dialog{border:0;padding:0;border-radius:22px;max-width:min(420px,92vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(10,10,30,.6)}
+.m{padding:24px 20px;text-align:center;position:relative;overflow:hidden}
+.m .ic{font-size:3rem}
+.m h3{font-size:1.5rem;margin:6px 0}
+.m .cupon{border:3px dashed var(--oro);border-radius:14px;padding:14px;margin:10px 0;background:var(--field)}
+.m .cupon b{font-family:"Fraunces",serif;font-size:1.25rem;display:block}
+.m .agua-m{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-weight:800;font-size:2.6rem;color:rgba(215,38,61,.12);transform:rotate(-20deg);letter-spacing:.2em}
+
+.toast{position:fixed;left:50%;bottom:0;transform:translate(-50%,200%);margin-bottom:calc(90px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;z-index:30;transition:transform .3s;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.demo{background:#FFF4D6;color:#5A4300;border-radius:14px;padding:12px 14px;font-size:.92rem;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="marca">Creaciones Orozco™</div>
+  <div class="pasos" aria-label="Progreso"><i id="p1" class="on"></i><i id="p2"></i><i id="p3"></i></div>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Crea tu calendario de sorpresas</h1>
+    <p>Llénalo en 5 minutos, mira cómo queda y recíbelo al instante.</p>
+  </section>
+
+  <section class="card" aria-labelledby="t1">
+    <h2 id="t1"><span class="num">1</span>¿Para quién es?</h2>
+    <div class="dos">
+      <div><label for="para">Su nombre</label><input id="para" placeholder="Ej. Mariana" autocomplete="off"></div>
+      <div><label for="de">Firmado por</label><input id="de" placeholder="Ej. Daniel" autocomplete="off"></div>
+    </div>
+    <div class="dos">
+      <div><label for="rel">Es tu…</label>
+        <select id="rel"><option value="pareja">Pareja</option><option value="mama">Mamá</option><option value="amiga">Amiga</option><option value="hijo">Hijo o hija</option></select></div>
+      <div><label for="tono">Tono</label>
+        <select id="tono"><option value="romantico">Romántico</option><option value="tierno">Tierno</option><option value="chistoso">Chistoso</option></select></div>
+    </div>
+    <label for="foto">Foto de portada (opcional)</label>
+    <input id="foto" type="file" accept="image/*">
+    <img id="fotoPrev" class="foto-prev" alt="Foto de portada elegida">
+    <button class="btn full" id="ideas" style="margin-top:16px">✨ Llenar con ideas</button>
+  </section>
+
+  <section class="card" aria-labelledby="t2">
+    <h2 id="t2"><span class="num">2</span>Tus 24 sorpresas</h2>
+    <p class="hint">Toca un día para cambiar su mensaje. Puedes dejar nuestras ideas o escribir las tuyas.</p>
+    <div id="dias"></div>
+  </section>
+
+  <section class="card" aria-labelledby="t3">
+    <h2 id="t3"><span class="num">3</span>Mira cómo queda</h2>
+    <p class="hint">Puedes abrir los primeros 3 días. El calendario completo se activa al pagar.</p>
+    <button class="btn sec full" id="verPrev" style="margin-top:8px">👀 Ver vista previa</button>
+    <div id="preview">
+      <div class="marco" id="marco">
+        <div class="agua" aria-hidden="true" id="agua"></div>
+        <img class="portada" id="portada" alt="">
+        <div class="para" id="pv-para"></div>
+        <h3>24 días de <em>sorpresas</em></h3>
+        <div class="g" id="pv-grid"></div>
+        <div class="firma">Hecho con 💛 por Creaciones Orozco™ · <a href="index.html" target="_blank" rel="noopener" style="color:inherit;position:relative;z-index:5">Ver más diseños</a></div>
+      </div>
+    </div>
+    <div class="demo">Esto es una muestra: en la versión real, aquí se conecta el pago (Mercado Pago, tarjeta o PayPal) y el cliente recibe su enlace en ese momento.</div>
+  </section>
+</main>
+
+<div class="pagar" id="pagar">
+  <div class="in">
+    <div class="precio">$249<small>pago único</small></div>
+    <button class="btn full" id="btnPagar">Pagar y recibir mi enlace</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="modal" aria-labelledby="mt"><div class="m" id="mbody"></div>
+  <div style="padding:0 20px 20px"><button class="btn full" id="mcerrar">Cerrar</button></div></dialog>
+
+<script>
+/* ---------- Ideas ---------- */
+const mensajes={
+  romantico:[
+    "Cada día contigo es mi regalo favorito, {p}.",
+    "Si pudiera elegir otra vez, te elegiría a ti, mil veces.",
+    "Hoy me acordé de nuestra primera cita y sonreí como tonto.",
+    "Eres mi lugar seguro en este mundo tan loco.",
+    "Gracias por quedarte, incluso en mis días difíciles.",
+    "Me encanta cómo se ilumina tu cara cuando te ríes.",
+    "Contigo hasta los lunes son bonitos.",
+    "No hay Navidad completa sin ti."],
+  tierno:[
+    "Hoy solo quería recordarte lo especial que eres, {p}.",
+    "Tu abrazo arregla cualquier día.",
+    "Eres de esas personas que hacen mejor el mundo.",
+    "Gracias por todo lo que haces sin que nadie te lo pida.",
+    "Ojalá hoy te pase algo tan bonito como tú.",
+    "Pienso en ti y se me calienta el corazón.",
+    "Tenerte en mi vida es mi mayor suerte.",
+    "Eres mi persona favorita para compartir la Navidad."],
+  chistoso:[
+    "Día de hoy: oficialmente aguantas mis chistes malos. Gracias, {p}.",
+    "Te quiero más que al último pedazo de pizza. Bueno… casi.",
+    "Si fueras un tamal, serías el de rajas: el mejor.",
+    "Hoy tu misión: no comerte todas las galletas. Suerte.",
+    "Eres como el wifi: si no estás, me desespero.",
+    "Prometo no cantar villancicos desafinados… mucho.",
+    "Eres la estrella de mi árbol (y no la que se cae).",
+    "Alerta: hoy te toca un abrazo obligatorio."]
+};
+const comunes=[
+  "Hoy pon tu canción favorita a todo volumen y báilala.",
+  "Escribe tres cosas buenas que te pasaron este año.",
+  "Hoy tómate un café con calma. Te lo mereces.",
+  "Mírate al espejo y repite: soy increíble. (Es verdad).",
+  "Hoy toca ver una película navideña con cobijita.",
+  "Manda un mensaje bonito a alguien que extrañas.",
+  "Sal a caminar 10 minutos y mira las luces navideñas.",
+  "Hoy prepárate tu antojo favorito sin culpa."];
+const vales={
+  pareja:["Un desayuno en la cama","Una cita sorpresa","Un masaje de 20 minutos","Una película que tú elijas","Un día sin tareas de la casa","Una cena hecha por mí","Una noche de baile en la sala","Un abrazo de 5 minutos"],
+  mama:["Un día sin cocinar","Una tarde de compras juntas","Un desayuno en tu lugar favorito","Una limpieza de casa completa","Una película con palomitas","Un ramo de flores","Una tarde de juegos","Un abrazo larguísimo"],
+  amiga:["Un café invitado","Una tarde de chismecito","Una sesión de fotos juntas","Una noche de pelis","Un postre a tu elección","Un paseo sin prisas","Una salida a cenar","Un concierto en el coche"],
+  hijo:["Una salida al parque","Un día de videojuegos juntos","Tu comida favorita","Una noche de pijamada","Un helado doble","Un día sin tareas","Una película en el cine","Un permiso especial"]
+};
+
+/* ---------- Estado ---------- */
+let dias=Array.from({length:24},()=>({tipo:"mensaje",texto:""}));
+let fotoURL="";
+const $=id=>document.getElementById(id);
+function nombre(){return $("para").value.trim()||"mi persona favorita";}
+function guardar(){try{localStorage.setItem("puertitas-borrador",JSON.stringify({dias,para:$("para").value,de:$("de").value,rel:$("rel").value,tono:$("tono").value}));}catch(e){}}
+function cargar(){try{const g=JSON.parse(localStorage.getItem("puertitas-borrador")||"null");
+  if(g&&Array.isArray(g.dias)&&g.dias.length===24){dias=g.dias;$("para").value=g.para||"";$("de").value=g.de||"";$("rel").value=g.rel||"pareja";$("tono").value=g.tono||"romantico";}}catch(e){}}
+
+function llenar(){
+  const t=$("tono").value,r=$("rel").value,p=nombre();
+  let mi=0,ci=0,vi=0;
+  dias=dias.map((_,i)=>{
+    const n=i+1;
+    if(n===1) return {tipo:"mensaje",texto:`¡Empieza la cuenta regresiva, ${p}! Cada día de diciembre tendrás una sorpresa nueva.`};
+    if(n===24) return {tipo:"mensaje",texto:`¡Feliz Nochebuena, ${p}! Tu última sorpresa te espera debajo del árbol 🎁`};
+    if(n%3===2) return {tipo:"vale",texto:vales[r][vi++%8]};
+    const usarTono=(mi+ci)%2===0;
+    const tx=usarTono?mensajes[t][mi++%8]:comunes[ci++%8];
+    return {tipo:"mensaje",texto:tx.replace("{p}",p)};
+  });
+  pintarDias();guardar();aviso("¡Listo! Revisa y cambia lo que quieras ✨");
+  $("p2").classList.add("on");
+}
+
+function pintarDias(){
+  const box=$("dias");box.innerHTML="";
+  dias.forEach((d,i)=>{
+    const el=document.createElement("details");el.className="dia";
+    el.innerHTML=`<summary><span class="dn">${i+1}</span><span class="dt ${d.texto?"":"vacio"}">${d.texto?esc(d.texto):"Sin mensaje todavía"}</span><span class="tipo">${d.tipo==="vale"?"🎟️ Vale":"💌 Mensaje"}</span></summary>
+      <div class="dia-body">
+        <label for="t${i}">Tipo</label>
+        <select id="t${i}"><option value="mensaje">Mensaje</option><option value="vale">Vale canjeable</option></select>
+        <label for="x${i}">${d.tipo==="vale"?"Vale por…":"Mensaje"}</label>
+        <textarea id="x${i}" maxlength="280"></textarea>
+      </div>`;
+    box.appendChild(el);
+    const sel=el.querySelector("select"),ta=el.querySelector("textarea");
+    sel.value=d.tipo;ta.value=d.texto;
+    sel.onchange=()=>{dias[i].tipo=sel.value;el.querySelector(".tipo").textContent=sel.value==="vale"?"🎟️ Vale":"💌 Mensaje";el.querySelector(`label[for="x${i}"]`).textContent=sel.value==="vale"?"Vale por…":"Mensaje";guardar();};
+    ta.oninput=()=>{dias[i].texto=ta.value;const dt=el.querySelector(".dt");dt.textContent=ta.value||"Sin mensaje todavía";dt.classList.toggle("vacio",!ta.value);guardar();};
+  });
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+/* ---------- Foto ---------- */
+$("foto").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{fotoURL=r.result;$("fotoPrev").src=fotoURL;$("fotoPrev").classList.add("show");};r.readAsDataURL(f);
+});
+
+/* ---------- Vista previa ---------- */
+const orden=[7,1,19,12,3,22,9,16,5,24,14,2,20,10,6,17,23,4,11,15,21,8,13,18];
+function verPrevia(){
+  if(!dias.some(d=>d.texto)){llenar();}
+  $("agua").innerHTML=Array(40).fill("<span>MUESTRA</span>").join("");
+  $("pv-para").textContent=`Para ${nombre()}${$("de").value.trim()?", de "+$("de").value.trim():""}`;
+  const pt=$("portada");if(fotoURL){pt.src=fotoURL;pt.classList.add("show");}else pt.classList.remove("show");
+  const g=$("pv-grid");g.innerHTML="";
+  orden.forEach((n,i)=>{
+    const b=document.createElement("button");
+    b.className="p c"+(i%4)+(n>3?" lock":"");b.textContent=n;
+    b.setAttribute("aria-label",n>3?`Día ${n}, se desbloquea al pagar`:`Abrir el día ${n}`);
+    b.onclick=()=>abrir(n);g.appendChild(b);
+  });
+  $("preview").classList.add("show");$("pagar").classList.add("show");$("p3").classList.add("on");
+  $("marco").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function abrir(n){
+  if(n>3){aviso("🔒 Este día se desbloquea al pagar");return;}
+  const d=dias[n-1];
+  $("mbody").innerHTML=`<div class="agua-m" aria-hidden="true">MUESTRA</div><div class="ic">${d.tipo==="vale"?"🎟️":"💌"}</div><h3>${n} de diciembre</h3>`+
+    (d.tipo==="vale"?`<div class="cupon"><small>Vale por</small><b>${esc(d.texto||"…")}</b></div>`:`<p>${esc(d.texto||"…")}</p>`);
+  $("modal").showModal();
+}
+$("mcerrar").onclick=()=>$("modal").close();
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").close();});
+
+$("btnPagar").onclick=()=>{
+  $("mbody").innerHTML=`<div class="ic">💳</div><h3>Aquí va el pago</h3><p>En la versión real, el cliente paga aquí con Mercado Pago, tarjeta o PayPal. En cuanto se confirma el pago, recibe su enlace con el calendario completo, sin marca de agua y con todas las puertas funcionando día a día.</p>`;
+  $("modal").showModal();
+};
+
+let tt;function aviso(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),2300);}
+
+$("ideas").onclick=llenar;
+$("verPrev").onclick=verPrevia;
+["para","de"].forEach(id=>$(id).addEventListener("input",guardar));
+cargar();pintarDias();
+</script>
+<!-- Firma Creaciones Orozco™ -->
+<style>
+.co-firma{all:initial;display:block;box-sizing:border-box;width:100%;margin:32px 0 0;padding:22px 18px calc(24px + env(safe-area-inset-bottom,0px));background:#3F0F27;color:#FFF4F7;font:15px/1.5 "Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;position:relative;z-index:5;clear:both}
+.co-firma *{box-sizing:border-box}
+.co-firma .co-h{display:block;font-size:12px;color:#D8B7C6;letter-spacing:.02em}
+.co-firma .co-m{display:block;font-family:"Great Vibes","Snell Roundhand","Brush Script MT",cursive;font-size:32px;line-height:1.15;color:#E4C47E}
+.co-firma .co-p{margin:4px auto 14px;max-width:40ch;color:#F3CFDA;font-size:14px}
+.co-firma .co-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.co-firma a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;font-family:inherit}
+.co-firma .co-v{background:#E4C47E;color:#3F0F27}
+.co-firma .co-w{background:#1FA855;color:#fff}
+.co-firma a:focus-visible{outline:3px solid #E4C47E;outline-offset:3px}
+#pagar.show ~ #coFirma{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))} /* deja libre la barra fija de pago cuando aparece */
+</style>
+<footer class="co-firma" id="coFirma"></footer>
+<script>
+{
+  const CO_TEL="17372583742"; // Número de WhatsApp de negocio con código de país, solo dígitos
+  const CO_WEB="index.html";
+  const coF=document.getElementById("coFirma");
+  const coTx={
+    es:{h:"Hecho con cariño por",p:"Calendarios, tarjetas y cupones digitales para regalar o para tu negocio. ¿Quieres uno así?",v:"Ver más diseños →",w:"💬 Pedir por WhatsApp",m:"¡Hola! Vi una creación de Creaciones Orozco™ y quiero una 😊"},
+    en:{h:"Made with love by",p:"Digital calendars, cards and coupons for gifts or your business. Want one like this?",v:"See more designs →",w:"💬 Order on WhatsApp",m:"Hi! I saw a Creaciones Orozco™ design and I want one 😊"}
+  };
+  const coPinta=()=>{
+    const t=coTx[(document.documentElement.lang||"es").slice(0,2)==="en"?"en":"es"];
+    coF.innerHTML=`<span class="co-h">${t.h}</span><span class="co-m">Creaciones Orozco™</span><p class="co-p">${t.p}</p><div class="co-b"><a class="co-v" href="${CO_WEB}" target="_blank" rel="noopener">${t.v}</a>${CO_TEL?`<a class="co-w" href="https://wa.me/${CO_TEL}?text=${encodeURIComponent(t.m)}" target="_blank" rel="noopener">${t.w}</a>`:""}</div>`;
+  };
+  coPinta();
+  const coObs=new MutationObserver(coPinta);
+  coObs.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+}
+</script>
+</body>
+</html>
